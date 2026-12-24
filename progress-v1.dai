@@ -209,7 +209,7 @@
       <bpmn:outgoing>flow_bpcy08sj</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_sk5dh2fv" sourceRef="task_1vb1r23a" targetRef="task_4st6pj4v" />
-    <bpmn:task id="task_45nb8mg7" name="8.2 Verify accessibility" dai:notes="2026-12-24: automated scan, full keyboard pass with a visible focus ring, and reduced motion all pass in three browsers. Still open: a person does the screen reader passes on macOS and Windows.&#10;2026-12-24: the owner&#39;s scan found too little contrast in the name on the DAI Studio badge (3.98:1, needs 4.5:1). Our scan had left it out as a brand name. The purple is now lighter (#8a73eb, 4.84:1) and the scan covers the whole page." dai:agentStatus="in_progress" dai:planRef="task_hmirg5x0">
+    <bpmn:task id="task_45nb8mg7" name="8.2 Verify accessibility" dai:notes="2026-12-24: automated scan, full keyboard pass with a visible focus ring, and reduced motion all pass in three browsers. Still open: a person does the screen reader passes on macOS and Windows.&#10;2026-12-24: the owner&#39;s scan found too little contrast in the name on the DAI Studio badge (3.98:1, needs 4.5:1). Our scan had left it out as a brand name. The purple is now lighter (#8a73eb, 4.84:1) and the scan covers the whole page.&#10;2026-12-24: the owner reports perfect Lighthouse scores in every category for the live site, on desktop and mobile, after pull requests 9 and 10. Still open: the screen reader passes.&#10;2026-12-24: the owner reports the step as done." dai:agentStatus="done" dai:planRef="task_hmirg5x0">
       <bpmn:incoming>flow_bpcy08sj</bpmn:incoming>
       <bpmn:outgoing>flow_rmu8s9i0</bpmn:outgoing>
     </bpmn:task>
@@ -246,8 +246,28 @@
     <bpmn:sequenceFlow id="flow_kb6v9ecl" sourceRef="task_zi8l16up" targetRef="task_4dt1a33l" />
     <bpmn:task id="task_90rritoz" name="8.7 People: final user test" dai:notes="2026-12-24: skipped. One round of 3 to 5 friends in step 4.8 replaces both user tests." dai:agentStatus="skipped" dai:planRef="task_6in02bxb">
       <bpmn:incoming>flow_e7scmsr0</bpmn:incoming>
+      <bpmn:outgoing>flow_yxpz13is</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_e7scmsr0" sourceRef="task_4dt1a33l" targetRef="task_90rritoz" />
+    <bpmn:task id="task_6cfct64e" name="4.8 People: user test" dai:notes="2026-12-24: the owner reports the test as done. The number of people and their answers were not recorded, and no changes were asked for." dai:agentStatus="done" dai:planRef="task_fha47p5c">
+      <bpmn:incoming>flow_yxpz13is</bpmn:incoming>
+      <bpmn:outgoing>flow_dheqhb7a</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_yxpz13is" sourceRef="task_90rritoz" targetRef="task_6cfct64e" />
+    <bpmn:task id="task_8slpyj1t" name="8.6 People: check every browser" dai:notes="2026-12-24: the owner tried Chrome, Firefox and Safari on desktop and mobile. Not tried: Edge and previous major versions; left for the sign-off (9.2)." dai:agentStatus="done" dai:planRef="task_u43pt3y6">
+      <bpmn:incoming>flow_dheqhb7a</bpmn:incoming>
+      <bpmn:outgoing>flow_4bj80f1r</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_dheqhb7a" sourceRef="task_6cfct64e" targetRef="task_8slpyj1t" />
+    <bpmn:task id="task_rtb2ufqn" name="8.1 Owner: final tuning" dai:notes="2026-12-24: the owner approves the look and sound as they are. T-5 passes; visuals and sound are frozen for 1.0." dai:agentStatus="done" dai:planRef="task_rpi0826a">
+      <bpmn:incoming>flow_4bj80f1r</bpmn:incoming>
+      <bpmn:outgoing>flow_qr3w9345</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_4bj80f1r" sourceRef="task_8slpyj1t" targetRef="task_rtb2ufqn" />
+    <bpmn:task id="task_b925v26q" name="9.1 Prepare the release" dai:notes="2026-12-24: version 1.0.0, release notes in CHANGELOG.md, and requirements and tests marked with their evidence. Still open: all checks on the pull request, and NFR-7 (Edge and previous versions), which the owner accepts or closes." dai:agentStatus="in_progress" dai:planRef="task_s8kdsmsm">
+      <bpmn:incoming>flow_qr3w9345</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_qr3w9345" sourceRef="task_rtb2ufqn" targetRef="task_b925v26q" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
@@ -599,6 +619,36 @@
       <bpmndi:BPMNEdge id="flow_e7scmsr0_di" bpmnElement="flow_e7scmsr0">
         <di:waypoint x="1448" y="800" />
         <di:waypoint x="1528" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_6cfct64e_di" bpmnElement="task_6cfct64e">
+        <dc:Bounds x="268" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_yxpz13is_di" bpmnElement="flow_yxpz13is">
+        <di:waypoint x="1578" y="840" />
+        <di:waypoint x="1578" y="870" />
+        <di:waypoint x="318" y="870" />
+        <di:waypoint x="318" y="900" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_8slpyj1t_di" bpmnElement="task_8slpyj1t">
+        <dc:Bounds x="448" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_dheqhb7a_di" bpmnElement="flow_dheqhb7a">
+        <di:waypoint x="368" y="940" />
+        <di:waypoint x="448" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_rtb2ufqn_di" bpmnElement="task_rtb2ufqn">
+        <dc:Bounds x="628" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_4bj80f1r_di" bpmnElement="flow_4bj80f1r">
+        <di:waypoint x="548" y="940" />
+        <di:waypoint x="628" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_b925v26q_di" bpmnElement="task_b925v26q">
+        <dc:Bounds x="808" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_qr3w9345_di" bpmnElement="flow_qr3w9345">
+        <di:waypoint x="728" y="940" />
+        <di:waypoint x="808" y="940" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

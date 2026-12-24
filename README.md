@@ -6,6 +6,7 @@ A low-poly, cartoon-style fireplace to relax beside, in your browser. Built with
 - `plan-v1.dai`: the steps, in order
 - `progress-v1.dai`: what has been done
 - `TESTING.md`: what people test by hand before a release
+- `CHANGELOG.md`: what changed in each version
 
 ## Getting started
 
@@ -53,11 +54,12 @@ In the settings of Workers Builds, leave the build command empty: the deploy com
 
 ## Releasing
 
-1. For changes to the fire or the sound, run `npm run soak` and `npm run e2e:long` on the branch first.
-2. Merge the pull request once its checks have passed. This publishes it.
-3. After a minute or two, update your copy: `git switch main && git pull`.
-4. `npm run e2e:live`. If it fails, or the fire does not burn, roll back.
-5. Tag what you released, for example `git tag -s v1.0.0 -m "Version 1.0.0" && git push origin v1.0.0`.
+1. For a new version, run `npm version <number> --no-git-tag-version` and describe it in `CHANGELOG.md`.
+2. For changes to the fire or the sound, run `npm run soak` and `npm run e2e:long` on the branch first.
+3. Merge the pull request once its checks have passed. This publishes it.
+4. After a minute or two, update your copy: `git switch main && git pull`.
+5. `npm run e2e:live`. If it fails, or the fire does not burn, roll back.
+6. Tag what you released, for example `git tag -s v1.0.0 -m "Version 1.0.0" && git push origin v1.0.0`.
 
 ## Rolling back
 

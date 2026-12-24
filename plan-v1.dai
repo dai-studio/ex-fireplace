@@ -155,7 +155,7 @@
         <bpmn:outgoing>flow_wa2ebsiy</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_4og2cazq" sourceRef="task_vbdxpti2" targetRef="task_jbl7cei6" />
-      <bpmn:task id="task_fha47p5c" name="4.8 People: user test" dai:notes="On 2026-12-24 the owner chose one round of 3 to 5 friends instead of this test and 8.7.&#10;Do: follow TESTING.md with the live site, and turn the findings into fixes or design changes.&#10;Design: T-11 (task_pzvfn884), A fire worth sitting beside (task_a4iyj6ll), The background sitter (task_q1m64opb), The evening unwinder (task_wklardod).&#10;Needed by: 8.1.&#10;Done when: 3 to 5 sessions are written up, both user-test targets are met, and the owner agrees what to change. This completes M2." dai:agentStatus="todo">
+      <bpmn:task id="task_fha47p5c" name="4.8 People: user test" dai:notes="On 2026-12-24 the owner chose one round of 3 to 5 friends instead of this test and 8.7.&#10;Do: follow TESTING.md with the live site, and turn the findings into fixes or design changes.&#10;Design: T-11 (task_pzvfn884), A fire worth sitting beside (task_a4iyj6ll), The background sitter (task_q1m64opb), The evening unwinder (task_wklardod).&#10;Needed by: 8.1.&#10;Done when: 3 to 5 sessions are written up, both user-test targets are met, and the owner agrees what to change. This completes M2." dai:agentStatus="done">
         <bpmn:incoming>flow_wa2ebsiy</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_wa2ebsiy" sourceRef="task_jbl7cei6" targetRef="task_fha47p5c" />
@@ -246,10 +246,10 @@
     <bpmn:subProcess id="task_jti4fz3i" name="Stage 8. Final verification (M4)" dai:notes="Tune first, then measure. Any later change to visuals, motion or sound repeats the checks it affects.">
       <bpmn:incoming>flow_oyh1uyrn</bpmn:incoming>
       <bpmn:outgoing>flow_vpjddwi1</bpmn:outgoing>
-      <bpmn:task id="task_rpi0826a" name="8.1 Owner: final tuning" dai:notes="Do: tune flame, room, light, sound and interface together on the live site, using the user test (4.8). Update changed values in the design and approve new T-5 images.&#10;Design: Art direction (task_5tcmku8a).&#10;Done when: the owner approves, T-5 passes and visuals and sound are frozen." dai:agentStatus="todo">
+      <bpmn:task id="task_rpi0826a" name="8.1 Owner: final tuning" dai:notes="Do: tune flame, room, light, sound and interface together on the live site, using the user test (4.8). Update changed values in the design and approve new T-5 images.&#10;Design: Art direction (task_5tcmku8a).&#10;Done when: the owner approves, T-5 passes and visuals and sound are frozen." dai:agentStatus="done">
         <bpmn:outgoing>flow_z6splzpe</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_hmirg5x0" name="8.2 Verify accessibility" dai:notes="Do: run the automated scan, full keyboard pass and reduced-motion check. A person does the screen reader passes on macOS and Windows, following TESTING.md.&#10;Design: T-7 (task_zvb5d3xe), NFR-4 (task_piym497d).&#10;Done when: these parts of T-7 pass." dai:agentStatus="in_progress">
+      <bpmn:task id="task_hmirg5x0" name="8.2 Verify accessibility" dai:notes="Do: run the automated scan, full keyboard pass and reduced-motion check. A person does the screen reader passes on macOS and Windows, following TESTING.md.&#10;Design: T-7 (task_zvb5d3xe), NFR-4 (task_piym497d).&#10;Done when: these parts of T-7 pass." dai:agentStatus="done">
         <bpmn:incoming>flow_z6splzpe</bpmn:incoming>
         <bpmn:outgoing>flow_bz05yjud</bpmn:outgoing>
       </bpmn:task>
@@ -269,7 +269,7 @@
         <bpmn:outgoing>flow_8t67b9qu</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_q4clk2mm" sourceRef="task_8roaa04t" targetRef="task_tr18rw6w" />
-      <bpmn:task id="task_u43pt3y6" name="8.6 People: check every browser" dai:notes="Do: go through the core journey by hand on every browser in NFR-7, using real iOS and Android devices, following TESTING.md. Include full screen, audible sound, rotation and screen lock. Include a mid-range Android phone and a laptop slower than the reference one.&#10;Design: NFR-7 (task_pocn2rbr), T-4 (task_kynyapw1), Browser audio and timer limits (task_ganx2yk6).&#10;Done when: results are recorded and no critical or high issue is open." dai:agentStatus="todo">
+      <bpmn:task id="task_u43pt3y6" name="8.6 People: check every browser" dai:notes="Do: go through the core journey by hand on every browser in NFR-7, using real iOS and Android devices, following TESTING.md. Include full screen, audible sound, rotation and screen lock. Include a mid-range Android phone and a laptop slower than the reference one.&#10;Design: NFR-7 (task_pocn2rbr), T-4 (task_kynyapw1), Browser audio and timer limits (task_ganx2yk6).&#10;Done when: results are recorded and no critical or high issue is open." dai:agentStatus="done">
         <bpmn:incoming>flow_8t67b9qu</bpmn:incoming>
         <bpmn:outgoing>flow_coqxkh0e</bpmn:outgoing>
       </bpmn:task>
@@ -281,7 +281,7 @@
     </bpmn:subProcess>
     <bpmn:subProcess id="task_8t4s223f" name="Stage 9. Release 1.0 (M4)" dai:notes="Ends milestone M4 (task_p737r3q3).">
       <bpmn:incoming>flow_vpjddwi1</bpmn:incoming>
-      <bpmn:task id="task_s8kdsmsm" name="9.1 Prepare the release" dai:notes="Do: set version 1.0.0, write release notes, rerun the full CI suite on the exact release build, and update the design&#39;s test and requirement statuses.&#10;Design: Release checklist (task_gsdihu1n), Requirements (task_s9coo38m), Tests (task_f0nu16k7).&#10;Done when: every Must requirement is marked verified with evidence." dai:agentStatus="todo">
+      <bpmn:task id="task_s8kdsmsm" name="9.1 Prepare the release" dai:notes="Do: set version 1.0.0, write release notes, rerun the full CI suite on the exact release build, and update the design&#39;s test and requirement statuses.&#10;Design: Release checklist (task_gsdihu1n), Requirements (task_s9coo38m), Tests (task_f0nu16k7).&#10;Done when: every Must requirement is marked verified with evidence." dai:agentStatus="in_progress">
         <bpmn:outgoing>flow_rdlow78v</bpmn:outgoing>
       </bpmn:task>
       <bpmn:task id="task_awnglc5x" name="9.2 Owner: sign off" dai:notes="Do: review the release checklist, any items moved to v1.1, and the result against the original brief.&#10;Design: Release checklist (task_gsdihu1n), M4 Release 1.0 (task_p737r3q3), Product brief (task_3p6be06x).&#10;Done when: every item is ticked and the owner approves going live." dai:agentStatus="todo">
