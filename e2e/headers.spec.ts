@@ -53,3 +53,21 @@ test('stays quiet and private while every control is used', async ({ page, conte
   // The inline styles were allowed.
   await expect(page.locator('#stage')).toHaveCSS('position', 'fixed');
 });
+
+test('links the licences of the bundled code from the settings', async ({ page, request }) => {
+  await preferLowQuality(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: strings.settings }).click();
+  const link = page.getByRole('link', { name: strings.licences });
+  const opened = page.waitForEvent('popup');
+  await link.click();
+  await expect((await opened).locator('body')).toContainText('three.js authors');
+  // The fire is still there.
+  await expect(page.getByRole('group', { name: strings.controls })).toBeVisible();
+
+  const file = await request.get('/licenses.txt');
+  expect(file.headers()['content-type']).toContain('text/plain');
+  const text = await file.text();
+  expect(text).toContain('three - ');
+  expect(text).toContain('Permission is hereby granted');
+});

@@ -57,3 +57,7 @@ If you connect the repository to Workers Builds, leave its build command empty: 
 - `src/scene`: everything drawn with three.js
 - `src/audio`, `src/ui`: sound and controls
 - `e2e`: browser tests
+
+## License
+
+BSD-2-Clause, see [LICENSE](LICENSE).
