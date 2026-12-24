@@ -140,7 +140,7 @@
         <bpmn:outgoing>flow_3eiuekmq</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_97ai8hfl" sourceRef="task_50911dk4" targetRef="task_7pyd59n7" />
-      <bpmn:task id="task_a06u3mx7" name="4.5 Test WebGL failures" dai:notes="Do: automate the WebGL parts of T-6: unsupported, lost and restored, lost for good.&#10;Design: T-6 (task_654np9f2).&#10;Done when: these cases pass in CI." dai:agentStatus="in_progress">
+      <bpmn:task id="task_a06u3mx7" name="4.5 Test WebGL failures" dai:notes="Do: automate the WebGL parts of T-6: unsupported, lost and restored, lost for good.&#10;Design: T-6 (task_654np9f2).&#10;Done when: these cases pass in CI." dai:agentStatus="done">
         <bpmn:incoming>flow_3eiuekmq</bpmn:incoming>
         <bpmn:outgoing>flow_8rhes703</bpmn:outgoing>
       </bpmn:task>
@@ -217,7 +217,7 @@
         <bpmn:outgoing>flow_emf0mlls</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_wsf1ds5y" sourceRef="task_11ihrgsc" targetRef="task_6cs8as14" />
-      <bpmn:task id="task_0w8i3re5" name="6.7 Test the core journey" dai:notes="Do: automate T-4 in all three browser engines, and the audio-failure part of T-6. Check that the still scene hides 3D-only controls.&#10;Design: T-4 (task_kynyapw1), T-6 (task_654np9f2), One evening by the fire (task_d4f53yrm).&#10;Done when: T-4 and all of T-6 pass in CI. This completes M3." dai:agentStatus="in_progress">
+      <bpmn:task id="task_0w8i3re5" name="6.7 Test the core journey" dai:notes="Do: automate T-4 in all three browser engines, and the audio-failure part of T-6. Check that the still scene hides 3D-only controls.&#10;Design: T-4 (task_kynyapw1), T-6 (task_654np9f2), One evening by the fire (task_d4f53yrm).&#10;Done when: T-4 and all of T-6 pass in CI. This completes M3." dai:agentStatus="done">
         <bpmn:incoming>flow_emf0mlls</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_emf0mlls" sourceRef="task_6cs8as14" targetRef="task_0w8i3re5" />
@@ -225,7 +225,7 @@
     <bpmn:subProcess id="task_c67jqy22" name="Stage 7. Hosting (M4)" dai:notes="A production-like staging site, so that later checks run against what will really ship.">
       <bpmn:incoming>flow_fnxyggqp</bpmn:incoming>
       <bpmn:outgoing>flow_oyh1uyrn</bpmn:outgoing>
-      <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="Do: configure the chosen static host over HTTPS with separate staging and production sites. Run &#39;npm ci&#39; and &#39;npm run check&#39; in the chosen CI tool on every change, if not already done, and add preview deployments. Requires the choices from 0.3.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, a merged change reaches staging automatically, and production needs a manual release." dai:agentStatus="todo">
+      <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="Do: configure the chosen static host over HTTPS with separate staging and production sites. Run &#39;npm ci&#39; and &#39;npm run check&#39; in the chosen CI tool on every change, if not already done, and add preview deployments. Requires the choices from 0.3.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, a merged change reaches staging automatically, and production needs a manual release." dai:agentStatus="in_progress">
         <bpmn:outgoing>flow_3nt1rfvf</bpmn:outgoing>
       </bpmn:task>
       <bpmn:task id="task_g152gg9m" name="7.2 Add headers and caching" dai:notes="Do: set the security headers and cache rules, and generate the inline style hash during the build. If embedding was allowed in 0.3, change frame-ancestors to match.&#10;Design: Production (task_703ko1zs), NFR-6 (task_9qvcoffp).&#10;Done when: staging sends every header, the page works with no policy violations in the console, and a new release appears on a normal reload." dai:agentStatus="in_progress">
