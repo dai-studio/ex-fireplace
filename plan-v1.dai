@@ -150,7 +150,7 @@
         <bpmn:outgoing>flow_4og2cazq</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_8rhes703" sourceRef="task_a06u3mx7" targetRef="task_vbdxpti2" />
-      <bpmn:task id="task_jbl7cei6" name="4.7 Measure on real devices" dai:notes="Do: record 5 minutes of frame times on both reference devices. If over the limit, cut embers and room detail first, then shadows.&#10;Design: NFR-1 (task_pudna9lo), Budgets are achievable (task_yo53t406), Heat and battery drain (task_2ypzz07a).&#10;Done when: NFR-1 is met and the assumption is marked validated or invalidated." dai:agentStatus="in_progress">
+      <bpmn:task id="task_jbl7cei6" name="4.7 Measure on real devices" dai:notes="Do: record 5 minutes of frame times on both reference devices. If over the limit, cut embers and room detail first, then shadows.&#10;Design: NFR-1 (task_pudna9lo), Budgets are achievable (task_yo53t406), Heat and battery drain (task_2ypzz07a).&#10;Done when: NFR-1 is met and the assumption is marked validated or invalidated." dai:agentStatus="done">
         <bpmn:incoming>flow_4og2cazq</bpmn:incoming>
         <bpmn:outgoing>flow_wa2ebsiy</bpmn:outgoing>
       </bpmn:task>
@@ -259,7 +259,7 @@
         <bpmn:outgoing>flow_rvu2a3gz</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_bz05yjud" sourceRef="task_hmirg5x0" targetRef="task_sbsw7o9n" />
-      <bpmn:task id="task_8roaa04t" name="8.4 Verify performance" dai:notes="Do: run all of T-8 on staging with both reference devices.&#10;Design: T-8 (task_hbsfcjp5), NFR-1 (task_pudna9lo), NFR-2 (task_drlzroyz).&#10;Done when: every limit is met and the results are recorded." dai:agentStatus="in_progress">
+      <bpmn:task id="task_8roaa04t" name="8.4 Verify performance" dai:notes="Do: run all of T-8 on staging with both reference devices.&#10;Design: T-8 (task_hbsfcjp5), NFR-1 (task_pudna9lo), NFR-2 (task_drlzroyz).&#10;Done when: every limit is met and the results are recorded." dai:agentStatus="done">
         <bpmn:incoming>flow_rvu2a3gz</bpmn:incoming>
         <bpmn:outgoing>flow_q4clk2mm</bpmn:outgoing>
       </bpmn:task>
