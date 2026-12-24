@@ -149,7 +149,7 @@
       <bpmn:outgoing>flow_qn2jy1ex</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_fu6clhkq" sourceRef="task_ii4mn0rv" targetRef="task_l3x3kxdf" />
-    <bpmn:task id="task_1n3o8vch" name="5.4 Keep sound while hidden" dai:notes="Built; a short test with a simulated hidden page passes in all three browsers. Still to do: 15 minutes in a really hidden tab in Chrome, Firefox and Safari, by ear.&#10;2026-12-24: a truly hidden tab showed that crackles nearly stop when the browser slows its timers to once a minute; roar and hiss go on. Fixed: crackles are now planned 90 s ahead while hidden. A 15-minute run in hidden Chrome is under way. Still open: Firefox and Safari, by ear.&#10;2026-12-24: Chrome passes: 15 minutes in a truly hidden tab, no silence, 279 to 458 crackles in every minute, nothing drawn." dai:agentStatus="in_progress" dai:planRef="task_h5b7hk47">
+    <bpmn:task id="task_1n3o8vch" name="5.4 Keep sound while hidden" dai:notes="Built; a short test with a simulated hidden page passes in all three browsers. Still to do: 15 minutes in a really hidden tab in Chrome, Firefox and Safari, by ear.&#10;2026-12-24: a truly hidden tab showed that crackles nearly stop when the browser slows its timers to once a minute; roar and hiss go on. Fixed: crackles are now planned 90 s ahead while hidden. A 15-minute run in hidden Chrome is under way. Still open: Firefox and Safari, by ear.&#10;2026-12-24: Chrome passes: 15 minutes in a truly hidden tab, no silence, 279 to 458 crackles in every minute, nothing drawn.&#10;2026-12-24: the owner listened in mobile and desktop browsers: no gaps, and the sound goes on while other tabs are in use. Together with the measured 15 minutes in hidden Chrome, this completes the step." dai:agentStatus="done" dai:planRef="task_h5b7hk47">
       <bpmn:incoming>flow_qn2jy1ex</bpmn:incoming>
       <bpmn:outgoing>flow_yrrd1gkl</bpmn:outgoing>
     </bpmn:task>
@@ -224,7 +224,7 @@
       <bpmn:outgoing>flow_6wbx4uy7</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_1hrze9u4" sourceRef="task_orkwg0yz" targetRef="task_t7wilymj" />
-    <bpmn:task id="task_6cdwt9o8" name="7.4 Rehearse rollback" dai:notes="2026-12-24: runbook written in README, Rolling back. Still open: the owner rehearses it with two deploys, and chooses an external uptime check." dai:agentStatus="in_progress" dai:planRef="task_7txair12">
+    <bpmn:task id="task_6cdwt9o8" name="7.4 Rehearse rollback" dai:notes="2026-12-24: runbook written in README, Rolling back. Still open: the owner rehearses it with two deploys, and chooses an external uptime check.&#10;2026-12-24: the owner rehearsed a rollback and rolled forward again on Cloudflare; both were instant, as the versions are already stored there (limit 5 minutes). Afterwards the live page equals the newest build and all 27 live tests pass. Still open: an uptime monitor with a tested alert.&#10;2026-12-24: the owner reports the step complete, including the uptime monitor. The service was not named." dai:agentStatus="done" dai:planRef="task_7txair12">
       <bpmn:incoming>flow_6wbx4uy7</bpmn:incoming>
       <bpmn:outgoing>flow_xk20vmv7</bpmn:outgoing>
     </bpmn:task>
