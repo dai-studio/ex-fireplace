@@ -4,8 +4,10 @@ import { createFireSound, type FireSound } from './fireSound';
 const FADE_SECONDS = 2;
 const SLEEP_FADE_SECONDS = 60;
 const TICK_MS = 1000;
-/** Browsers slow down timers in hidden tabs, so crackles are planned this far ahead. */
+/** Crackles are planned this far ahead. */
 const AHEAD_SECONDS = 3;
+/** In a hidden tab, browsers may let timers run only once a minute. */
+const AHEAD_HIDDEN_SECONDS = 90;
 /** How long a browser may take to start audio before we call it unavailable. */
 const START_TIMEOUT_MS = 2000;
 /** Largest error in the end of the sleep fade, for example after the computer slept. */
@@ -102,16 +104,21 @@ export function createSoundscape(seed: number): Soundscape {
       if (now > sleepEnd) return;
     }
     audio.sound.setIntensity(intensity);
-    audio.sound.scheduleUntil(now + AHEAD_SECONDS);
+    audio.sound.scheduleUntil(now + (document.hidden ? AHEAD_HIDDEN_SECONDS : AHEAD_SECONDS));
   };
 
+  const onVisibility = () => {
+    // Plan ahead at once: the next tick may be a minute away.
+    if (document.hidden) tick();
+    else resume();
+  };
   // Phones interrupt audio for calls or when locked.
   const resume = () => {
-    if (!document.hidden && enabled && audio && audio.context.state !== 'running') {
+    if (enabled && audio && audio.context.state !== 'running') {
       audio.context.resume().catch(() => {});
     }
   };
-  document.addEventListener('visibilitychange', resume);
+  document.addEventListener('visibilitychange', onVisibility);
 
   const close = () => {
     clearInterval(timer);
@@ -186,7 +193,7 @@ export function createSoundscape(seed: number): Soundscape {
     },
 
     dispose() {
-      document.removeEventListener('visibilitychange', resume);
+      document.removeEventListener('visibilitychange', onVisibility);
       close();
     },
   };
