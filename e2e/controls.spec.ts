@@ -214,3 +214,65 @@ test('fits a small phone, with targets of at least 44 px', async ({ page }) => {
   const panel = await settingsPanel(page).boundingBox();
   expect(panel?.y).toBeGreaterThanOrEqual(0);
 });
+
+test('everything works by keyboard alone, with a visible focus ring', async ({
+  page,
+  browserName,
+}) => {
+  // Safari tabs to buttons and links only with Option held, unless its settings say otherwise.
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+  await open(page);
+  const focused = page.locator(':focus');
+  const seen = new Set<string>();
+  /** Tabs on until the control has focus; every stop on the way must show where it is. */
+  const reach = async (name: string) => {
+    for (let i = 0; i < 20; i++) {
+      await page.keyboard.press(tab);
+      if ((await focused.count()) === 0) continue;
+      const stop = await focused.evaluate((element) => {
+        // A radio button or checkbox may show the ring on its label.
+        const label = element.closest('label');
+        const ringed = [element, ...(label ? [label] : [])].some((part) => {
+          const { outlineStyle, outlineWidth } = getComputedStyle(part);
+          return outlineStyle !== 'none' && Number.parseFloat(outlineWidth) >= 2;
+        });
+        return { name: element.ariaLabel ?? label?.textContent ?? element.textContent, ringed };
+      });
+      expect(stop.ringed, `focus ring on ${stop.name}`).toBe(true);
+      seen.add(stop.name?.trim() ?? '');
+      if (stop.name?.trim() === name) return;
+    }
+    throw new Error(`${name} cannot be reached; found ${[...seen].join(', ')}`);
+  };
+
+  await reach(strings.soundHint);
+  await page.keyboard.press('Enter');
+  await expect(button(page, strings.soundOff)).toBeVisible();
+  await reach(strings.volume);
+  const volume = page.getByRole('slider', { name: strings.volume });
+  const before = Number(await volume.inputValue());
+  await page.keyboard.press('ArrowLeft');
+  expect(Number(await volume.inputValue())).toBeLessThan(before);
+
+  await reach(strings.timer);
+  await page.keyboard.press('Enter');
+  await reach(strings.timerOff);
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(async () => (await fire(page)).sleepAt).not.toBeNull();
+  await page.keyboard.press('Escape');
+  await expect(button(page, strings.timer)).toBeFocused();
+
+  await reach(strings.settings);
+  await page.keyboard.press('Enter');
+  await reach(strings.keepAwake);
+  await page.keyboard.press('Space');
+  await expect.poll(() => locks(page)).toBe(1);
+  await reach(strings.licences);
+  await page.keyboard.press('Escape');
+  await expect(button(page, strings.settings)).toBeFocused();
+
+  await reach(strings.fullscreen);
+  await page.keyboard.press('Enter');
+  await expect(button(page, strings.exitFullscreen)).toBeFocused();
+  await reach(`${strings.builtWith} ${strings.maker}`);
+});
