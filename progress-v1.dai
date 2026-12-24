@@ -129,7 +129,7 @@
       <bpmn:outgoing>flow_9fhcjbvb</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_gb7vqpjr" sourceRef="task_gk2tgsua" targetRef="task_271b4s0e" />
-    <bpmn:task id="task_ehinq705" name="4.7 Measure on real devices" dai:notes="Measuring tool built: test build with ?measure=300; instructions in README. A 20 s trial on an Apple M4 at 1920x1080, High quality: 95% of frame intervals at or below 16.8 ms (limit 17.5). That is much faster than the reference laptop, so it does not validate the assumption. Waiting for the reference devices (0.4)." dai:agentStatus="in_progress" dai:planRef="task_jbl7cei6">
+    <bpmn:task id="task_ehinq705" name="4.7 Measure on real devices" dai:notes="Measuring tool built: test build with ?measure=300; instructions in README. A 20 s trial on an Apple M4 at 1920x1080, High quality: 95% of frame intervals at or below 16.8 ms (limit 17.5). That is much faster than the reference laptop, so it does not validate the assumption. Waiting for the reference devices (0.4).&#10;2026-12-24, by the owner. MacBook Air M4: 95% at or below 33.7 ms at low quality, over the 17.5 ms limit, but on an external screen of 30 Hz, which allows no less than 33.3 ms. It uncovered a bug: a 30 Hz screen was taken for a slow device and got low quality. Fixed. Without the limit of the screen, the same Mac measures 16.7 ms at high quality, 1920x1080 at pixel ratio 2, in a 40 s headless run. iPhone: 95% at or below 17.0 ms at medium quality (limit 34.5 ms), but the page was hidden once, so the run is not valid. Still open: a valid run on the phone, a laptop from 2023 on a 60 Hz screen, and the exact models." dai:agentStatus="in_progress" dai:planRef="task_jbl7cei6">
       <bpmn:incoming>flow_9fhcjbvb</bpmn:incoming>
       <bpmn:outgoing>flow_1nlx0xc1</bpmn:outgoing>
     </bpmn:task>
@@ -149,7 +149,7 @@
       <bpmn:outgoing>flow_qn2jy1ex</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_fu6clhkq" sourceRef="task_ii4mn0rv" targetRef="task_l3x3kxdf" />
-    <bpmn:task id="task_1n3o8vch" name="5.4 Keep sound while hidden" dai:notes="Built; a short test with a simulated hidden page passes in all three browsers. Still to do: 15 minutes in a really hidden tab in Chrome, Firefox and Safari, by ear." dai:agentStatus="in_progress" dai:planRef="task_h5b7hk47">
+    <bpmn:task id="task_1n3o8vch" name="5.4 Keep sound while hidden" dai:notes="Built; a short test with a simulated hidden page passes in all three browsers. Still to do: 15 minutes in a really hidden tab in Chrome, Firefox and Safari, by ear.&#10;2026-12-24: a truly hidden tab showed that crackles nearly stop when the browser slows its timers to once a minute; roar and hiss go on. Fixed: crackles are now planned 90 s ahead while hidden. A 15-minute run in hidden Chrome is under way. Still open: Firefox and Safari, by ear.&#10;2026-12-24: Chrome passes: 15 minutes in a truly hidden tab, no silence, 279 to 458 crackles in every minute, nothing drawn." dai:agentStatus="in_progress" dai:planRef="task_h5b7hk47">
       <bpmn:incoming>flow_qn2jy1ex</bpmn:incoming>
       <bpmn:outgoing>flow_yrrd1gkl</bpmn:outgoing>
     </bpmn:task>
@@ -189,20 +189,60 @@
       <bpmn:outgoing>flow_aputf05c</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_er4r2moa" sourceRef="task_50dw27q1" targetRef="task_4rhlue4h" />
-    <bpmn:task id="task_5pd85qie" name="7.2 Add headers and caching" dai:notes="wrangler.jsonc added for fireplace.by.dai.studio (Wrangler does not read YAML). The build writes the headers and cache rules; the production browser tests now run on Cloudflare&#39;s local server and pass with every header and no policy violations. Still to do: check on a deployed site. Nothing has been deployed." dai:agentStatus="in_progress" dai:planRef="task_g152gg9m">
+    <bpmn:task id="task_5pd85qie" name="7.2 Add headers and caching" dai:notes="wrangler.jsonc added for fireplace.by.dai.studio (Wrangler does not read YAML). The build writes the headers and cache rules; the production browser tests now run on Cloudflare&#39;s local server and pass with every header and no policy violations. Still to do: check on a deployed site. Nothing has been deployed.&#10;2026-12-24: the live site sends every header and cache rule. But Cloudflare adds its analytics script to the page, which the policy blocks with an error in the console. Fixed in the code with Cache-Control: no-transform. Still open: deploy, then npm run e2e:live." dai:agentStatus="in_progress" dai:planRef="task_g152gg9m">
       <bpmn:incoming>flow_aputf05c</bpmn:incoming>
       <bpmn:outgoing>flow_xej78jxn</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_aputf05c" sourceRef="task_4rhlue4h" targetRef="task_5pd85qie" />
-    <bpmn:task id="task_83zmje7y" name="7.1 Set up staging" dai:notes="2026-12-24: GitHub Actions runs all checks on every pull request (.github/workflows/checks.yml). Still open: require &#34;All checks&#34; in the branch protection of main, staging site, preview deployments. The owner does all deploys." dai:agentStatus="in_progress" dai:planRef="task_lk78fx8m">
+    <bpmn:task id="task_83zmje7y" name="7.1 Set up staging" dai:notes="2026-12-24: GitHub Actions runs all checks on every pull request (.github/workflows/checks.yml). Still open: require &#34;All checks&#34; in the branch protection of main, staging site, preview deployments. The owner does all deploys.&#10;2026-12-24: the owner decided against a staging site and previews. Still open: require &#34;All checks&#34; for main on GitHub." dai:agentStatus="in_progress" dai:planRef="task_lk78fx8m">
       <bpmn:incoming>flow_xej78jxn</bpmn:incoming>
       <bpmn:outgoing>flow_fykcpbpt</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_xej78jxn" sourceRef="task_5pd85qie" targetRef="task_83zmje7y" />
-    <bpmn:task id="task_1vb1r23a" name="7.3 Check privacy and security" dai:notes="2026-12-24: the build writes licenses.txt with the licences of everything it bundles, linked from the settings panel. T-10 is automated against Cloudflare&#39;s local server, and CI audits the runtime dependencies. Still open: run T-10 against a deployed site." dai:agentStatus="in_progress" dai:planRef="task_m2wdk6tk">
+    <bpmn:task id="task_1vb1r23a" name="7.3 Check privacy and security" dai:notes="2026-12-24: the build writes licenses.txt with the licences of everything it bundles, linked from the settings panel. T-10 is automated against Cloudflare&#39;s local server, and CI audits the runtime dependencies. Still open: run T-10 against a deployed site.&#10;2026-12-24: T-10 on the live site: no cookies, licences reachable, no vulnerable dependencies. It fails only on the analytics script of Cloudflare (see 7.2). Still open: deploy the fix and repeat with npm run e2e:live." dai:agentStatus="in_progress" dai:planRef="task_m2wdk6tk">
       <bpmn:incoming>flow_fykcpbpt</bpmn:incoming>
+      <bpmn:outgoing>flow_sk5dh2fv</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_fykcpbpt" sourceRef="task_83zmje7y" targetRef="task_1vb1r23a" />
+    <bpmn:task id="task_4st6pj4v" name="8.3 Verify flicker safety" dai:notes="2026-12-24: every frame of 60 s measured (e2e/long/flicker.spec.ts, npm run e2e:long) for a full fire, the sleep fade and the stove. General brightness: no part of the picture flashes more than three times in any second. Saturated red: at most 10 cells; the WCAG 2.3.1 area limit is 84." dai:agentStatus="done" dai:planRef="task_sbsw7o9n">
+      <bpmn:incoming>flow_sk5dh2fv</bpmn:incoming>
+      <bpmn:outgoing>flow_bpcy08sj</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_sk5dh2fv" sourceRef="task_1vb1r23a" targetRef="task_4st6pj4v" />
+    <bpmn:task id="task_45nb8mg7" name="8.2 Verify accessibility" dai:notes="2026-12-24: automated scan, full keyboard pass with a visible focus ring, and reduced motion all pass in three browsers. Still open: a person does the screen reader passes on macOS and Windows." dai:agentStatus="in_progress" dai:planRef="task_hmirg5x0">
+      <bpmn:incoming>flow_bpcy08sj</bpmn:incoming>
+      <bpmn:outgoing>flow_rmu8s9i0</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_bpcy08sj" sourceRef="task_4st6pj4v" targetRef="task_45nb8mg7" />
+    <bpmn:task id="task_orkwg0yz" name="8.4 Verify performance" dai:notes="2026-12-24, live site from an Apple Silicon Mac, 10 Mbit/s and 40 ms: first fire after 0.49 s (median of 5 cold loads, limit 2.0 s), 179 kB transferred (limit 350 kB). Triangles and draw calls are tested in CI. Still open: both reference devices (0.4)." dai:agentStatus="in_progress" dai:planRef="task_8roaa04t">
+      <bpmn:incoming>flow_rmu8s9i0</bpmn:incoming>
+      <bpmn:outgoing>flow_1hrze9u4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_rmu8s9i0" sourceRef="task_45nb8mg7" targetRef="task_orkwg0yz" />
+    <bpmn:task id="task_t7wilymj" name="8.5 Run the two-hour soak" dai:notes="2026-12-24: T-9 is automated (scripts/soak.mjs, npm run soak) with a truly hidden tab, and scheduled nightly (.github/workflows/nightly.yml). The first two-hour run is under way.&#10;2026-12-24: the first run was stopped to fix the crackles (see 5.4) and started again on the fixed build." dai:agentStatus="in_progress" dai:planRef="task_tr18rw6w">
+      <bpmn:incoming>flow_1hrze9u4</bpmn:incoming>
+      <bpmn:outgoing>flow_6wbx4uy7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_1hrze9u4" sourceRef="task_orkwg0yz" targetRef="task_t7wilymj" />
+    <bpmn:task id="task_6cdwt9o8" name="7.4 Rehearse rollback" dai:notes="2026-12-24: runbook written in README, Rolling back. Still open: the owner rehearses it with two deploys, and chooses an external uptime check." dai:agentStatus="in_progress" dai:planRef="task_7txair12">
+      <bpmn:incoming>flow_6wbx4uy7</bpmn:incoming>
+      <bpmn:outgoing>flow_xk20vmv7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_6wbx4uy7" sourceRef="task_t7wilymj" targetRef="task_6cdwt9o8" />
+    <bpmn:task id="task_e4wbz15u" name="9.4 Hand over" dai:notes="2026-12-24: README now covers running, testing, releasing, rolling back, upgrading three.js and ideas for v1.1. Still open: follow it from a fresh copy.&#10;2026-12-24: a fresh copy installs, builds and passes every check by following the README." dai:agentStatus="done" dai:planRef="task_farogjxf">
+      <bpmn:incoming>flow_xk20vmv7</bpmn:incoming>
+      <bpmn:outgoing>flow_vsva6635</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_xk20vmv7" sourceRef="task_6cdwt9o8" targetRef="task_e4wbz15u" />
+    <bpmn:task id="task_zi8l16up" name="0.3 Owner: choose hosting and CI" dai:notes="Chosen by the owner: GitHub, GitHub Actions, Cloudflare Workers, fireplace.by.dai.studio. Still open: may other sites embed the page? Until answered, the default (no) applies.&#10;2026-12-24: the owner decided that other sites may not embed the page. Both questions are answered in the design." dai:agentStatus="done" dai:planRef="task_jaasiime">
+      <bpmn:incoming>flow_vsva6635</bpmn:incoming>
+      <bpmn:outgoing>flow_kb6v9ecl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_vsva6635" sourceRef="task_e4wbz15u" targetRef="task_zi8l16up" />
+    <bpmn:task id="task_4dt1a33l" name="0.4 Owner: name reference devices" dai:notes="2026-12-24: the owner chose a mid-range laptop and a mid-range phone, both from 2023; the design and NFR-1 are updated. Still open: the exact models, and having both to hand." dai:agentStatus="in_progress" dai:planRef="task_9jfgtc77">
+      <bpmn:incoming>flow_kb6v9ecl</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_kb6v9ecl" sourceRef="task_zi8l16up" targetRef="task_4dt1a33l" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
@@ -489,6 +529,64 @@
       <bpmndi:BPMNEdge id="flow_fykcpbpt_di" bpmnElement="flow_fykcpbpt">
         <di:waypoint x="1268" y="660" />
         <di:waypoint x="1348" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_4st6pj4v_di" bpmnElement="task_4st6pj4v">
+        <dc:Bounds x="1528" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_sk5dh2fv_di" bpmnElement="flow_sk5dh2fv">
+        <di:waypoint x="1448" y="660" />
+        <di:waypoint x="1528" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_45nb8mg7_di" bpmnElement="task_45nb8mg7">
+        <dc:Bounds x="268" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_bpcy08sj_di" bpmnElement="flow_bpcy08sj">
+        <di:waypoint x="1578" y="700" />
+        <di:waypoint x="1578" y="730" />
+        <di:waypoint x="318" y="730" />
+        <di:waypoint x="318" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_orkwg0yz_di" bpmnElement="task_orkwg0yz">
+        <dc:Bounds x="448" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_rmu8s9i0_di" bpmnElement="flow_rmu8s9i0">
+        <di:waypoint x="368" y="800" />
+        <di:waypoint x="448" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_t7wilymj_di" bpmnElement="task_t7wilymj">
+        <dc:Bounds x="628" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_1hrze9u4_di" bpmnElement="flow_1hrze9u4">
+        <di:waypoint x="548" y="800" />
+        <di:waypoint x="628" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_6cdwt9o8_di" bpmnElement="task_6cdwt9o8">
+        <dc:Bounds x="808" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_6wbx4uy7_di" bpmnElement="flow_6wbx4uy7">
+        <di:waypoint x="728" y="800" />
+        <di:waypoint x="808" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_e4wbz15u_di" bpmnElement="task_e4wbz15u">
+        <dc:Bounds x="988" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_xk20vmv7_di" bpmnElement="flow_xk20vmv7">
+        <di:waypoint x="908" y="800" />
+        <di:waypoint x="988" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_zi8l16up_di" bpmnElement="task_zi8l16up">
+        <dc:Bounds x="1168" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_vsva6635_di" bpmnElement="flow_vsva6635">
+        <di:waypoint x="1088" y="800" />
+        <di:waypoint x="1168" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_4dt1a33l_di" bpmnElement="task_4dt1a33l">
+        <dc:Bounds x="1348" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_kb6v9ecl_di" bpmnElement="flow_kb6v9ecl">
+        <di:waypoint x="1268" y="800" />
+        <di:waypoint x="1348" y="800" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
