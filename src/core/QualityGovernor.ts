@@ -4,8 +4,9 @@ export type Tier = 'low' | 'medium' | 'high';
 
 const WARM_UP_MS = 2000;
 const WINDOW_MS = 3000;
-/** Longer gaps are pauses, such as a hidden tab, not slow drawing. */
+/** A longer gap is a pause, such as a hidden tab, unless it keeps happening. */
 const PAUSE_MS = 250;
+const PAUSES_IN_A_ROW = 2;
 const SLOW_MS = 22;
 const SLOW_SHARE = 0.05;
 
@@ -25,6 +26,7 @@ export function createQualityGovernor(startTier: Tier): QualityGovernor {
   let elapsed = 0;
   let frames = 0;
   let slow = 0;
+  let pauses = 0;
   let listener: ((tier: Tier) => void) | undefined;
 
   const change = (next: Tier) => {
@@ -46,8 +48,12 @@ export function createQualityGovernor(startTier: Tier): QualityGovernor {
       else if (!wasAutomatic) change(startTier);
     },
 
-    sample(frameMs) {
-      if (!automatic || tier === 'low' || frameMs > PAUSE_MS) return;
+    sample(intervalMs) {
+      if (!automatic || tier === 'low') return;
+      // A third long gap in a row means the device really is that slow.
+      pauses = intervalMs > PAUSE_MS ? pauses + 1 : 0;
+      if (pauses > 0 && pauses <= PAUSES_IN_A_ROW) return;
+      const frameMs = Math.min(intervalMs, PAUSE_MS);
       if (warmUp > 0) {
         warmUp -= frameMs;
         return;
