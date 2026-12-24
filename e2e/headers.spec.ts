@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { strings } from '../src/strings';
+import { preferLowQuality } from './helpers';
 
 // T-10, the part that needs no deployed site: runs against Cloudflare's local server.
 test('sends the security and cache headers', async ({ request }) => {
@@ -30,6 +31,7 @@ test('stays quiet and private while every control is used', async ({ page, conte
   page.on('console', (m) => {
     if (/Content.Security.Policy/i.test(m.text())) problems.push(m.text());
   });
+  await preferLowQuality(page);
   await page.goto('/');
   await page.getByRole('button', { name: strings.soundHint }).waitFor();
   const requests: string[] = [];
@@ -41,7 +43,7 @@ test('stays quiet and private while every control is used', async ({ page, conte
   await page.getByRole('radio', { name: '30 minutes' }).check();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: strings.settings }).click();
-  await page.getByRole('radio', { name: strings.qualityLow }).check();
+  await page.getByRole('radio', { name: strings.qualityMedium }).check();
   await page.waitForTimeout(500);
 
   expect(requests).toEqual([]);
