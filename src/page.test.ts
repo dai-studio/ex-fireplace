@@ -13,6 +13,7 @@ test('index.html uses the shared colours and strings', () => {
   expect(html).toContain(`aria-label="${strings.canvasLabel}"`);
   expect(html).toContain(`aria-label="${strings.stillLabel}"`);
   expect(html).toContain(strings.noScript);
+  expect(html).toContain(`>${strings.builtWith} <b>${strings.maker}</b></a`);
 
   const drawing = html.slice(html.indexOf('<svg viewBox'), html.lastIndexOf('</svg>'));
   const colors: string[] = Object.values(palette);

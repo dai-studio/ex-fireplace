@@ -1,8 +1,7 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { strings } from '../src/strings';
 import type { FireState } from '../src/types';
-import { preferLowQuality } from './helpers';
+import { findViolations, preferLowQuality } from './helpers';
 
 const testBuild = 'http://localhost:4174/?seed=1';
 
@@ -102,7 +101,7 @@ test('one evening by the fire', async ({ page }) => {
   await panel.getByRole('checkbox', { name: strings.keepAwake }).check();
   expect((await fire(page)).tier).toBe('medium');
   await expect.poll(() => locks(page)).toBe(1);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await findViolations(page)).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(button(page, strings.settings)).toBeFocused();

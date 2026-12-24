@@ -145,7 +145,7 @@
         <bpmn:outgoing>flow_8rhes703</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_3eiuekmq" sourceRef="task_7pyd59n7" targetRef="task_a06u3mx7" />
-      <bpmn:task id="task_vbdxpti2" name="4.6 Add visual snapshots" dai:notes="Do: capture the T-5 images with one pinned browser and software renderer; the owner approves the first set.&#10;Design: T-5 (task_u4hribku), FR-1 to FR-3.&#10;Done when: T-5 passes twice in a row in CI." dai:agentStatus="in_progress">
+      <bpmn:task id="task_vbdxpti2" name="4.6 Add visual snapshots" dai:notes="Do: capture the T-5 images with one pinned browser and software renderer; the owner approves the first set.&#10;Design: T-5 (task_u4hribku), FR-1 to FR-3.&#10;Done when: T-5 passes twice in a row in CI." dai:agentStatus="done">
         <bpmn:incoming>flow_8rhes703</bpmn:incoming>
         <bpmn:outgoing>flow_4og2cazq</bpmn:outgoing>
       </bpmn:task>

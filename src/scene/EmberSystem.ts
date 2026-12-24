@@ -11,6 +11,8 @@ import type { FireState } from '../types';
 
 export const EMBER_POOL = 60;
 const EMBERS_PER_SECOND = 6;
+/** Embers burn out below the top of the hearth opening, at 1.1 m, so none pass through the stone. */
+const CEILING = 1;
 
 export interface EmberSystem {
   readonly root: InstancedMesh;
@@ -54,7 +56,8 @@ export function createEmberSystem(seed: number): EmberSystem {
       ember.x = between(random, -0.42, 0.42);
       ember.y = between(random, 0.1, 0.45) * intensity;
       ember.z = between(random, -0.18, 0.18);
-      ember.rise = between(random, 0.3, 0.7);
+      ember.rise = between(random, 0.22, 0.52);
+      ember.life = Math.min(ember.life, (CEILING - ember.y) / ember.rise);
       ember.wander = between(random, 0.04, 0.12);
       ember.phase = between(random, 0, Math.PI * 2);
       ember.size = between(random, 0.008, 0.017);
