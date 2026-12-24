@@ -30,11 +30,15 @@ npm run dev
 | `npm run size`          | Check the built files against the download limits                    |
 | `npm run e2e`           | Build, then test in Chromium, Firefox and WebKit                     |
 | `npm run e2e:approve`   | Replace the approved pictures after an intended change of look       |
+| `npm run e2e:live`      | Test the headers, privacy and page of the deployed site              |
+| `npm run e2e:long`      | Count flashes in a minute of fire, to protect people with epilepsy   |
+| `npm run measure`       | Serve the test build to devices in your network, to measure speed    |
+| `npm run soak`          | Let the fire burn for two hours and check memory, speed and sound    |
 | `npm run audit:runtime` | Check shipped dependencies for known vulnerabilities                 |
 
 ## Changes
 
-Every change goes through a pull request to `main`. GitHub Actions runs all checks on it (`.github/workflows/checks.yml`). To make them block a merge, require the check named `All checks` in the branch protection of `main`.
+Every change goes through a pull request to `main`. GitHub Actions runs all checks on it (`.github/workflows/checks.yml`). Every night, `.github/workflows/nightly.yml` runs the slow measurements and tests the deployed site. To make the checks block a merge, require the check named `All checks` in the branch protection of `main`.
 
 ## Hosting
 
@@ -45,10 +49,41 @@ The site is static and runs on Cloudflare at https://fireplace.by.dai.studio. `w
 
 If you connect the repository to Workers Builds, leave its build command empty: the deploy command, `npx wrangler deploy`, already builds.
 
+## Releasing
+
+1. Merge the pull requests and wait for the checks on `main` to pass.
+2. Update your copy: `git switch main && git pull`. Then run `npm run soak` and `npm run e2e:long`, or look at last night's results under Actions, Nightly.
+3. `npm run deploy`.
+4. `npm run e2e:live`. If it fails, or the fire does not burn, roll back.
+5. Tag what you released, for example `git tag -s v1.0.0 -m "Version 1.0.0" && git push origin v1.0.0`.
+
+## Rolling back
+
+Takes a minute or two, and needs no build. Browsers ask for the page anew on every visit, so visitors get the old version on their next load.
+
+1. `npx wrangler deployments list` shows the latest releases. Note the version ID of the last good one.
+2. `npx wrangler rollback <version-id> -m "Why"`.
+3. `npm run e2e:live`, and look at the site yourself. A test that is newer than the old version may fail.
+4. Revert or fix the change on `main` through a pull request. Otherwise the next deploy brings the problem back.
+
+Without a terminal: Cloudflare dashboard, Workers & Pages, `ex-fireplace`, Deployments, then Rollback next to the version.
+
+## Upgrading three.js
+
+An upgrade can change how the fire looks or break its shaders, so give it a pull request of its own.
+
+1. Read the [migration guide](https://github.com/mrdoob/three.js/wiki/Migration-Guide) for every version in between.
+2. `npm install --save-exact three@<version>` and `npm install --save-dev --save-exact @types/three@<version>`.
+3. `npm run check`. If only the pictures differ, compare them in `test-results` with those in `e2e/pictures`.
+4. Run `npm run e2e:approve` only when the owner accepts the new look.
+5. `npm run soak`, as memory leaks show only after a while.
+
 ## Measuring speed on a device
 
-1. Run `npm run build:test`, then `npm run preview -- --outDir dist-test --host`.
-2. On the device, open the network address it prints, with `/?measure=300` added.
+The live site ignores `?measure`; only the test build has it.
+
+1. Run `npm run measure` on your computer.
+2. On a device in the same network, open the network address it prints for `en0` (Wi-Fi), with `/?measure=300` added.
 3. Keep the page in view for 5 minutes. The frame times then appear on the page.
 
 ## Layout
@@ -57,6 +92,12 @@ If you connect the repository to Workers Builds, leave its build command empty: 
 - `src/scene`: everything drawn with three.js
 - `src/audio`, `src/ui`: sound and controls
 - `e2e`: browser tests
+
+## Ideas for version 1.1
+
+- Home-screen icons and a web app manifest
+- A new still picture for browsers that cannot show the 3D fire; the present one shows the old look
+- A way to reach the second scene without a keyboard
 
 ## License
 

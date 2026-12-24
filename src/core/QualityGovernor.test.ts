@@ -42,7 +42,7 @@ test('a fixed choice stays, and auto starts over', () => {
   expect(governor.tier).toBe('high');
   governor.setQuality('auto');
   expect(governor.tier).toBe('medium');
-  feed(governor, 40, 30);
+  feed(governor, 60, 30);
   expect(governor.tier).toBe('low');
 });
 
@@ -50,4 +50,43 @@ test('steps down on a device that needs longer than a pause for every frame', ()
   const governor = createQualityGovernor('high');
   feed(governor, 400, 30);
   expect(governor.tier).toBe('low');
+});
+
+/** Feeds frames for a while; how long each takes may depend on the tier. */
+function run(
+  governor: ReturnType<typeof createQualityGovernor>,
+  seconds: number,
+  frameMs: (tier: string) => number,
+) {
+  for (let t = 0; t < seconds * 1000; ) {
+    const ms = frameMs(governor.tier);
+    governor.sample(ms);
+    t += ms;
+  }
+}
+
+test('a 30 Hz screen gets its full quality back, as lower quality is no faster', () => {
+  for (const start of ['high', 'medium'] as const) {
+    const governor = createQualityGovernor(start);
+    const seen: string[] = [];
+    governor.onChange((tier) => seen.push(tier));
+    run(governor, 60, () => 1000 / 30);
+    expect(governor.tier).toBe(start);
+    // It tried the lower tiers once.
+    expect(seen).toEqual(start === 'high' ? ['medium', 'low', 'high'] : ['low', 'medium']);
+    // Later slowness still counts.
+    run(governor, 10, () => 60);
+    expect(governor.tier).not.toBe(start);
+  }
+});
+
+test('a slow device keeps the low quality that helps it', () => {
+  // Drawing takes too long for 60 Hz at any tier but the lowest.
+  const waits = createQualityGovernor('high');
+  run(waits, 60, (tier) => (tier === 'low' ? 1000 / 60 : 1000 / 30));
+  expect(waits.tier).toBe('low');
+  // Far too slow at every tier: no screen is this slow.
+  const crawls = createQualityGovernor('high');
+  run(crawls, 60, () => 100);
+  expect(crawls.tier).toBe('low');
 });

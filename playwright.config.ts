@@ -5,6 +5,7 @@ const testUrl = 'http://localhost:4174';
 /** Small, so that machines without a graphics card draw it quickly. */
 const viewport = { width: 800, height: 600 };
 const visual = '**/visual.spec.ts';
+const long = '**/long/**';
 
 export default defineConfig({
   testDir: 'e2e',
@@ -20,10 +21,14 @@ export default defineConfig({
   // One set of approved pictures for every computer; the software renderer draws alike on each.
   snapshotPathTemplate: 'e2e/pictures/{arg}{ext}',
   projects: [
-    { name: 'chromium', testIgnore: visual, use: { ...devices['Desktop Chrome'], viewport } },
+    {
+      name: 'chromium',
+      testIgnore: [visual, long],
+      use: { ...devices['Desktop Chrome'], viewport },
+    },
     {
       name: 'firefox',
-      testIgnore: visual,
+      testIgnore: [visual, long],
       use: {
         ...devices['Desktop Firefox'],
         viewport,
@@ -31,7 +36,7 @@ export default defineConfig({
         launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
       },
     },
-    { name: 'webkit', testIgnore: visual, use: { ...devices['Desktop Safari'], viewport } },
+    { name: 'webkit', testIgnore: [visual, long], use: { ...devices['Desktop Safari'], viewport } },
     {
       name: 'visual',
       testMatch: visual,

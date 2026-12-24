@@ -14,6 +14,15 @@ type TestWindow = typeof window & {
 async function open(page: Page) {
   await preferLowQuality(page);
   await page.addInitScript(() => {
+    const appTimers: number[] = [];
+    const startTimer = window.setInterval;
+    window.setInterval = ((run: TimerHandler, ms?: number) => {
+      const id = startTimer(run, ms);
+      appTimers.push(id);
+      return id;
+    }) as typeof window.setInterval;
+    Object.assign(window, { appTimers });
+
     let peak = 0;
     const connect = AudioNode.prototype.connect as (target: AudioNode) => AudioNode;
     AudioNode.prototype.connect = function (this: AudioNode, target: AudioNode) {
@@ -25,7 +34,7 @@ async function open(page: Page) {
       connect.call(meter, mute);
       connect.call(mute, target);
       const samples = new Float32Array(meter.fftSize);
-      setInterval(() => {
+      startTimer(() => {
         meter.getFloatTimeDomainData(samples);
         for (const s of samples) peak = Math.max(peak, Math.abs(s));
       }, 100);
@@ -94,6 +103,20 @@ test('sound starts when asked, keeps going while hidden, and stops', async ({ pa
   await setSound(page, false);
   await page.waitForTimeout(1700);
   expect(await listen(page, 0.5)).toBeLessThan(1e-4);
+});
+
+test('crackles go on in a hidden tab whose timers barely run', async ({ page }) => {
+  await open(page);
+  await setSound(page, true);
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    // As if the browser held back every timer of the app. The meter reads by its own.
+    for (const id of (window as unknown as { appTimers: number[] }).appTimers) clearInterval(id);
+  });
+  await page.waitForTimeout(6000);
+  await hearCrackle(page);
 });
 
 test('sound reaches silence at the sleep time and comes back', async ({ page }) => {
