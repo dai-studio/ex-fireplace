@@ -57,37 +57,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - name: Temporary Firefox probe
-        if: matrix.project == 'firefox'
-        run: |
-          npm run build:test >/dev/null
-          npx vite preview --outDir dist-test --port 4174 --strictPort &
-          sleep 3
-          cat > probe.mjs <<'JS'
-          import { firefox } from '@playwright/test';
-          const b = await firefox.launch();
-          const p = await b.newPage({ viewport: { width: 800, height: 600 } });
-          p.on('console', (m) => console.log('PROBE', m.type(), m.text().slice(0, 1500)));
-          p.on('pageerror', (e) => console.log('PROBE pageerror', e.message));
-          await p.addInitScript(() => {
-            const P = WebGL2RenderingContext.prototype;
-            const { getContext } = HTMLCanvasElement.prototype;
-            HTMLCanvasElement.prototype.getContext = function (t, a) {
-              this.addEventListener('webglcontextcreationerror', (x) => console.log('creation error', x.statusMessage));
-              const r = getContext.call(this, t, a); console.log('getContext', t, JSON.stringify(a), r ? 'ok' : 'null'); return r;
-            };
-            const { linkProgram } = P;
-            P.linkProgram = function (x) { linkProgram.call(this, x); if (!this.getProgramParameter(x, this.LINK_STATUS)) console.log('LINK', this.getProgramInfoLog(x), ...this.getAttachedShaders(x).map((s) => this.getShaderInfoLog(s))); };
-          });
-          await p.goto('http://localhost:4174/?seed=1');
-          await p.waitForTimeout(8000);
-          console.log('PROBE lit', await p.locator('#fire.lit').count(), await p.locator('.message').allTextContents());
-          await b.close();
-          JS
-          node probe.mjs
-          rm probe.mjs
-          exit 1
-      - run: npx playwright test --project=${{ matrix.project }}
+      # Without a display, Firefox on Linux turns WebGL 2 off, even when headless.
+      - run: xvfb-run -a npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
