@@ -241,8 +241,13 @@
     <bpmn:sequenceFlow id="flow_vsva6635" sourceRef="task_e4wbz15u" targetRef="task_zi8l16up" />
     <bpmn:task id="task_4dt1a33l" name="0.4 Owner: name reference devices" dai:notes="2026-12-24: the owner chose a mid-range laptop and a mid-range phone, both from 2023; the design and NFR-1 are updated. Still open: the exact models, and having both to hand.&#10;2026-12-24: phone: iPhone 13. Still open: the model of the laptop.&#10;2026-12-24: laptop: MacBook Air, Apple M4, 32 GB. The owner has both devices; the design and NFR-1 name them." dai:agentStatus="done" dai:planRef="task_9jfgtc77">
       <bpmn:incoming>flow_kb6v9ecl</bpmn:incoming>
+      <bpmn:outgoing>flow_e7scmsr0</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_kb6v9ecl" sourceRef="task_zi8l16up" targetRef="task_4dt1a33l" />
+    <bpmn:task id="task_90rritoz" name="8.7 People: final user test" dai:notes="2026-12-24: skipped. One round of 3 to 5 friends in step 4.8 replaces both user tests." dai:agentStatus="skipped" dai:planRef="task_6in02bxb">
+      <bpmn:incoming>flow_e7scmsr0</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_e7scmsr0" sourceRef="task_4dt1a33l" targetRef="task_90rritoz" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
@@ -587,6 +592,13 @@
       <bpmndi:BPMNEdge id="flow_kb6v9ecl_di" bpmnElement="flow_kb6v9ecl">
         <di:waypoint x="1268" y="800" />
         <di:waypoint x="1348" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_90rritoz_di" bpmnElement="task_90rritoz">
+        <dc:Bounds x="1528" y="760" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_e7scmsr0_di" bpmnElement="flow_e7scmsr0">
+        <di:waypoint x="1448" y="800" />
+        <di:waypoint x="1528" y="800" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
