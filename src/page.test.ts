@@ -1,0 +1,36 @@
+import { expect, test } from 'vitest';
+import html from '../index.html?raw';
+import { palette } from './palette';
+import { strings } from './strings';
+import controls from './ui/controls.css?raw';
+
+test('index.html uses the shared colours and strings', () => {
+  expect(html).toContain(`--background: ${palette.background.toLowerCase()};`);
+  expect(html).toContain(`--text: ${palette.uiText.toLowerCase()};`);
+  expect(html).toContain(`--panel: ${palette.uiPanel.toLowerCase()};`);
+  expect(html).toContain(`<meta name="theme-color" content="${palette.background}"`);
+  expect(html).toContain(`<title>${strings.title}</title>`);
+  expect(html).toContain(`aria-label="${strings.canvasLabel}"`);
+  expect(html).toContain(`aria-label="${strings.stillLabel}"`);
+  expect(html).toContain(strings.noScript);
+
+  const drawing = html.slice(html.indexOf('<svg viewBox'), html.lastIndexOf('</svg>'));
+  const colors: string[] = Object.values(palette);
+  const used = drawing.match(/#[0-9A-F]{6}/gi) ?? [];
+  expect(used.length).toBeGreaterThan(50);
+  expect(used.filter((color) => !colors.includes(color))).toEqual([]);
+});
+
+test('index.html has no inline style attributes, which the security policy blocks', () => {
+  expect(html).not.toMatch(/\sstyle=/);
+});
+
+test('controls.css uses the shared colours', () => {
+  const colors = Object.values(palette).map((color) => color.toLowerCase());
+  const used = controls.match(/#[0-9a-f]{6}\b/gi) ?? [];
+  expect(used.filter((color) => !colors.includes(color))).toEqual([]);
+  const text = palette.uiText.match(/[0-9A-F]{2}/g)?.map((pair) => Number.parseInt(pair, 16));
+  const mixed = controls.match(/(?<=rgb\()[\d ]+(?= \/)/g) ?? [];
+  expect(mixed.length).toBeGreaterThan(0);
+  expect(new Set(mixed)).toEqual(new Set([text?.join(' ')]));
+});

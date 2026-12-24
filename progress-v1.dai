@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dai="https://dai.studio/schema/dai/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1" targetNamespace="https://dai.studio/workflow">
+  <bpmn:process id="Process_1" name="Virtual Fireplace: Build Progress v1" isExecutable="false">
+    <bpmn:extensionElements>
+      <dai:workflowMeta description="" version="0.1.0" docId="6daf5f59-cca3-4190-8b9c-f66406d8ab9c" role="progress" planDoc="459ab1b3-dd7c-4f58-9dce-a4d4cf952d7b" planPath="/Users/ted/Dev/_dai/ex-fireplace/plan-v1.dai">
+        <dai:taskTypeEntry stepType="" description="A generic work item or activity in the process flow." />
+      </dai:workflowMeta>
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>flow_2k2tg020</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="task_voybdz60" name="1.1 Create the project" dai:notes="Git repository initialised (nothing committed). Exact versions pinned, strict TypeScript, Vite build, README. Clean install, type check and production build succeed." dai:agentStatus="done" dai:planRef="task_xa3z60zg">
+      <bpmn:incoming>flow_2k2tg020</bpmn:incoming>
+      <bpmn:outgoing>flow_z6xgrwl8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_2k2tg020" sourceRef="StartEvent_1" targetRef="task_voybdz60" />
+    <bpmn:task id="task_t00e5llx" name="1.2 Add lint and test tools" dai:notes="Vitest, Playwright (Chromium, Firefox, WebKit), Biome and axe set up. Proved in a throwaway copy that lint rejects &#39;any&#39; and a three.js import in FireSimulation. Design updated: Biome and axe added to Development tools." dai:agentStatus="done" dai:planRef="task_m3imai45">
+      <bpmn:incoming>flow_z6xgrwl8</bpmn:incoming>
+      <bpmn:outgoing>flow_25w07wx9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_z6xgrwl8" sourceRef="task_voybdz60" targetRef="task_t00e5llx" />
+    <bpmn:task id="task_mx2v7fp4" name="1.3 Add shared foundations" dai:notes="Types, palette, strings, seeded random generator and smooth noise. Unit tests cover repeatability, range and smoothness, including positions as large as epoch time." dai:agentStatus="done" dai:planRef="task_uu4z11ft">
+      <bpmn:incoming>flow_25w07wx9</bpmn:incoming>
+      <bpmn:outgoing>flow_4ez7t9x5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_25w07wx9" sourceRef="task_t00e5llx" targetRef="task_mx2v7fp4" />
+    <bpmn:task id="task_cdv1eqic" name="1.4 Build the page shell" dai:notes="index.html with inline background, labelled canvas, live region and noscript message. Background confirmed with scripts on and off in three browsers; no console errors or accessibility violations. Design updated: noScript string added to Interface copy." dai:agentStatus="done" dai:planRef="task_tzkv3zyp">
+      <bpmn:incoming>flow_4ez7t9x5</bpmn:incoming>
+      <bpmn:outgoing>flow_2y0fhoml</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_4ez7t9x5" sourceRef="task_mx2v7fp4" targetRef="task_cdv1eqic" />
+    <bpmn:task id="task_42ovnhec" name="1.5 Set up CI" dai:notes="No CI tool is chosen yet (0.3), so this uses the fallback in the plan: &#39;npm run check&#39; runs the full sequence locally. Proved that a failing test and an oversized bundle are blocked. Still to do once 0.3 is answered: run it automatically on every change (added to step 7.1)." dai:agentStatus="done" dai:planRef="task_wu52j26l">
+      <bpmn:incoming>flow_2y0fhoml</bpmn:incoming>
+      <bpmn:outgoing>flow_mgqzi2kj</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_2y0fhoml" sourceRef="task_cdv1eqic" targetRef="task_42ovnhec" />
+    <bpmn:task id="task_4i500n6k" name="2.1 Build FireSimulation" dai:notes="Slow drift, smoothing and sleep phases. T-1 passes, including an hour untouched, a 15 minute jump, falling asleep and waking." dai:agentStatus="done" dai:planRef="task_7vl1rvoc">
+      <bpmn:incoming>flow_mgqzi2kj</bpmn:incoming>
+      <bpmn:outgoing>flow_4mtrbrsb</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_mgqzi2kj" sourceRef="task_42ovnhec" targetRef="task_4i500n6k" />
+    <bpmn:task id="task_eoa7hegd" name="2.2 Build Stage" dai:notes="Renderer, camera framing and idle drift. Instead of drawing a placeholder box, a unit test projects the corners of the hearth opening: fully visible and undistorted at 7 sizes from 320x480 to 3840x2160, at both ends of the camera drift." dai:agentStatus="done" dai:planRef="task_292aywen">
+      <bpmn:incoming>flow_4mtrbrsb</bpmn:incoming>
+      <bpmn:outgoing>flow_l37w47kc</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_4mtrbrsb" sourceRef="task_4i500n6k" targetRef="task_eoa7hegd" />
+    <bpmn:task id="task_uym7h3pb" name="2.3 Build App and frame loop" dai:notes="Same test options give identical pictures in Chromium, Firefox and WebKit; the production build ignores them. The 60 fps cap is proved by unit test for 50 to 240 Hz displays, not yet on a real 120 Hz screen. Design updated: ?intensity option, Stage.warmUp, resize ownership." dai:agentStatus="done" dai:planRef="task_35y9sifz">
+      <bpmn:incoming>flow_l37w47kc</bpmn:incoming>
+      <bpmn:outgoing>flow_6uieb9ks</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_l37w47kc" sourceRef="task_eoa7hegd" targetRef="task_uym7h3pb" />
+    <bpmn:task id="task_hws3mdg3" name="2.4 Build FlameMesh" dai:notes="Seven faceted tongues in one draw call, plus the glow. Movement per frame is the same after 3 simulated hours as after 5 seconds. The noise clock cannot repeat by design; nobody has watched a full 10 minutes yet, which is part of 2.8." dai:agentStatus="done" dai:planRef="task_jdo6afsz">
+      <bpmn:incoming>flow_6uieb9ks</bpmn:incoming>
+      <bpmn:outgoing>flow_8ess4ou9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_6uieb9ks" sourceRef="task_uym7h3pb" targetRef="task_hws3mdg3" />
+    <bpmn:task id="task_n6rcgnih" name="2.5 Build EmberSystem" dai:notes="Fixed pool of 60, limits proved by unit test. Profiling: our code creates no objects per frame, but the page still allocates about 0.4 MB per second of short-lived memory, mostly inside three.js. That is not strictly zero as the plan asks; the two-hour soak (8.5) decides whether it matters." dai:agentStatus="done" dai:planRef="task_5xb76fqh">
+      <bpmn:incoming>flow_8ess4ou9</bpmn:incoming>
+      <bpmn:outgoing>flow_wdw1vl5k</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_8ess4ou9" sourceRef="task_hws3mdg3" targetRef="task_n6rcgnih" />
+    <bpmn:task id="task_8fdxibbx" name="2.6 Add tuning panel" dai:notes="Shown by &#39;npm run dev&#39; only. Sliders change the flame live; no panel code in the production bundle." dai:agentStatus="done" dai:planRef="task_snah2icb">
+      <bpmn:incoming>flow_wdw1vl5k</bpmn:incoming>
+      <bpmn:outgoing>flow_4eobebn9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_wdw1vl5k" sourceRef="task_n6rcgnih" targetRef="task_8fdxibbx" />
+    <bpmn:task id="task_poi58juk" name="2.7 Check bundle size" dai:notes="138 kB of 250 kB JavaScript, 139 kB of 350 kB in total, gzipped. Recorded in the design assumption." dai:agentStatus="done" dai:planRef="task_p6bccd5v">
+      <bpmn:incoming>flow_4eobebn9</bpmn:incoming>
+      <bpmn:outgoing>flow_quibyc23</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_4eobebn9" sourceRef="task_8fdxibbx" targetRef="task_poi58juk" />
+    <bpmn:task id="task_lf2ig205" name="2.8 Owner: approve the flame" dai:notes="Ready for the owner to judge with &#39;npm run dev&#39;. Waiting for approval or tuning values.&#10;Round 1 feedback (2026-12-23): too boxy and angular. Changed to curved teardrop tongues, smoother bends and tapering colour bands; design updated. Waiting for the owner to look again.&#10;Round 2 feedback (2026-12-23): better, but needs more volume, more width and more flames. Changed from 7 to 14 plumper tongues in three rows, about 1.1 m wide; glow and embers widened; design updated. Waiting for the owner to look again.&#10;Approved by the owner on 2026-12-23. Milestone M1 is complete." dai:agentStatus="done" dai:planRef="task_6dqlhnnb">
+      <bpmn:incoming>flow_quibyc23</bpmn:incoming>
+      <bpmn:outgoing>flow_0zquf5yf</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_quibyc23" sourceRef="task_poi58juk" targetRef="task_lf2ig205" />
+    <bpmn:task id="task_wmg6vi87" name="3.1 Build HearthScene" dai:notes="Stone surround, brick firebox, mantel, burning logs, ember bed, log pile, floor and wall. Same seed, same room; within 15,000 triangles. Owner feedback on 2026-12-23: rug removed, and the camera moved in so the fireplace nearly fills the window (Stage changed too).&#10;Owner feedback on 2026-12-23: added smoke stains to the back and side walls of the firebox, with lighter clean bricks and dark mortar so they stand out. Whole scene now 23,448 triangles of 25,000, shadow pass included. All checks pass." dai:agentStatus="done" dai:planRef="task_sxavcdd0">
+      <bpmn:incoming>flow_0zquf5yf</bpmn:incoming>
+      <bpmn:outgoing>flow_shnj5yyk</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_0zquf5yf" sourceRef="task_lf2ig205" targetRef="task_wmg6vi87" />
+    <bpmn:task id="task_gww5grle" name="3.2 Build FireLight" dai:notes="Unit tests prove flicker within 4% and below 2.5 Hz, and brightness following intensity. A faint glow from the coals remains when the fire sleeps. Shadow sway is built in but has only been seen in still pictures." dai:agentStatus="done" dai:planRef="task_oz6q9y1d">
+      <bpmn:incoming>flow_shnj5yyk</bpmn:incoming>
+      <bpmn:outgoing>flow_uwwr73ul</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_shnj5yyk" sourceRef="task_wmg6vi87" targetRef="task_gww5grle" />
+    <bpmn:task id="task_7t5zcb1a" name="3.3 Build SettingsStore" dai:notes="T-2 passes: missing, broken, outdated and blocked storage all give working settings." dai:agentStatus="done" dai:planRef="task_uic708yx">
+      <bpmn:incoming>flow_uwwr73ul</bpmn:incoming>
+      <bpmn:outgoing>flow_nuupvue4</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_uwwr73ul" sourceRef="task_gww5grle" targetRef="task_7t5zcb1a" />
+    <bpmn:task id="task_wh3cvsvl" name="3.4 Build QualityGovernor" dai:notes="T-3 passes. Design changed: threshold 22 ms instead of 20, and frames are timed before the cap, so 50 Hz and 144 Hz displays are not mistaken for slow ones." dai:agentStatus="done" dai:planRef="task_helo5tao">
+      <bpmn:incoming>flow_nuupvue4</bpmn:incoming>
+      <bpmn:outgoing>flow_eks5zfur</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_nuupvue4" sourceRef="task_7t5zcb1a" targetRef="task_wh3cvsvl" />
+    <bpmn:task id="task_ooaikmos" name="3.5 Apply quality and motion" dai:notes="All three tiers and reduced motion tested in Chromium, Firefox and WebKit. High tier: 21,012 triangles and 6 draw calls, shadow pass included. The live change of the system motion setting is wired but has no automated test. Speed on real devices is measured in 4.7." dai:agentStatus="done" dai:planRef="task_nz54x3pp">
+      <bpmn:incoming>flow_eks5zfur</bpmn:incoming>
+      <bpmn:outgoing>flow_4dm4xc9k</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_eks5zfur" sourceRef="task_wh3cvsvl" targetRef="task_ooaikmos" />
+    <bpmn:task id="task_05wsazy5" name="4.1 Build StillFireplace" dai:notes="Appears with WebGL 2 off, JavaScript off and a forced shader error; tested in Chromium, Firefox and WebKit, with no accessibility violations." dai:agentStatus="done" dai:planRef="task_cfftef5v">
+      <bpmn:incoming>flow_4dm4xc9k</bpmn:incoming>
+      <bpmn:outgoing>flow_a6umxxx8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_4dm4xc9k" sourceRef="task_ooaikmos" targetRef="task_05wsazy5" />
+    <bpmn:task id="task_tlm9hniv" name="4.2 Pause when hidden" dai:notes="No frames are drawn while hidden. On return the fire continues where it was and eases to its new level; unit tests cover long jumps. The browser tests simulate hiding the page. The 1 s timer for sound comes with sound in stage 5." dai:agentStatus="done" dai:planRef="task_6q4qbdx5">
+      <bpmn:incoming>flow_a6umxxx8</bpmn:incoming>
+      <bpmn:outgoing>flow_vi143rko</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_a6umxxx8" sourceRef="task_05wsazy5" targetRef="task_tlm9hniv" />
+    <bpmn:task id="task_okto8gfl" name="4.3 Survive context loss" dai:notes="Resumes within 2 s of restoration, three times in a row, with unchanged geometry and texture counts, in all three browsers." dai:agentStatus="done" dai:planRef="task_50911dk4">
+      <bpmn:incoming>flow_vi143rko</bpmn:incoming>
+      <bpmn:outgoing>flow_pn2mis1w</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_vi143rko" sourceRef="task_tlm9hniv" targetRef="task_okto8gfl" />
+    <bpmn:task id="task_vngdy3v4" name="4.4 Clean up on close" dai:notes="Geometry and texture counts return to zero on close; pausing and resuming for the back/forward cache tested with simulated page events. Closing the audio context comes with sound in stage 5." dai:agentStatus="done" dai:planRef="task_7pyd59n7">
+      <bpmn:incoming>flow_pn2mis1w</bpmn:incoming>
+      <bpmn:outgoing>flow_g547znda</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_pn2mis1w" sourceRef="task_okto8gfl" targetRef="task_vngdy3v4" />
+    <bpmn:task id="task_gk2tgsua" name="4.5 Test WebGL failures" dai:notes="The WebGL cases of T-6 are automated in e2e/failure.spec.ts and pass locally in all three browsers. Still to do: run them in CI, which waits for the decision in 0.3." dai:agentStatus="in_progress" dai:planRef="task_a06u3mx7">
+      <bpmn:incoming>flow_g547znda</bpmn:incoming>
+      <bpmn:outgoing>flow_gb7vqpjr</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_g547znda" sourceRef="task_vngdy3v4" targetRef="task_gk2tgsua" />
+    <bpmn:task id="task_271b4s0e" name="4.6 Add visual snapshots" dai:notes="Nine pictures recorded in e2e/pictures and matched twice in a row locally. Waiting for the owner to approve this first set, and for CI (0.3)." dai:agentStatus="in_progress" dai:planRef="task_vbdxpti2">
+      <bpmn:incoming>flow_gb7vqpjr</bpmn:incoming>
+      <bpmn:outgoing>flow_9fhcjbvb</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_gb7vqpjr" sourceRef="task_gk2tgsua" targetRef="task_271b4s0e" />
+    <bpmn:task id="task_ehinq705" name="4.7 Measure on real devices" dai:notes="Measuring tool built: test build with ?measure=300; instructions in README. A 20 s trial on an Apple M4 at 1920x1080, High quality: 95% of frame intervals at or below 16.8 ms (limit 17.5). That is much faster than the reference laptop, so it does not validate the assumption. Waiting for the reference devices (0.4)." dai:agentStatus="in_progress" dai:planRef="task_jbl7cei6">
+      <bpmn:incoming>flow_9fhcjbvb</bpmn:incoming>
+      <bpmn:outgoing>flow_1nlx0xc1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_9fhcjbvb" sourceRef="task_271b4s0e" targetRef="task_ehinq705" />
+    <bpmn:task id="task_rum8wlkz" name="5.1 Prototype the crackle" dai:notes="Listening page at /src/dev/sound.html in development; not part of a build. A rendered 5 minute sample at intensity 0.8 peaks at -6 dBFS, and the limiter keeps everything below -3. The roar uses three layers of 23 s noise at different speeds. Measured similarity after a repeat: 0.34 in the waveform and 0.11 in loudness (1 would be an exact repeat), so no loop is expected to be heard. Nobody has listened to it yet; that is step 5.2." dai:agentStatus="done" dai:planRef="task_doq55sb9">
+      <bpmn:incoming>flow_1nlx0xc1</bpmn:incoming>
+      <bpmn:outgoing>flow_xb0nzwyn</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_1nlx0xc1" sourceRef="task_ehinq705" targetRef="task_rum8wlkz" />
+    <bpmn:task id="task_ii4mn0rv" name="5.2 Owner: approve the sound" dai:notes="Owner chose the synthesised sound with this mix on 2026-12-24: roar 0.10, hiss 1.20, crackles 1.25, heard at intensity 0.66. The mix is now the default, and a normal fire (intensity 0.8) sounds as chosen." dai:agentStatus="done" dai:planRef="task_za134rmu">
+      <bpmn:incoming>flow_xb0nzwyn</bpmn:incoming>
+      <bpmn:outgoing>flow_fu6clhkq</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_xb0nzwyn" sourceRef="task_rum8wlkz" targetRef="task_ii4mn0rv" />
+    <bpmn:task id="task_l3x3kxdf" name="5.3 Build Soundscape" dai:notes="Tested in Chromium, Firefox and WebKit: silent until asked, 2 s fades, volume, and false without an error when audio is unavailable or never starts. Until the real controls exist, the development panel has a Sound switch. For stage 6: sound must also be available beside the still picture when 3D cannot start; today it is created together with the 3D scene." dai:agentStatus="done" dai:planRef="task_ja96vruw">
+      <bpmn:incoming>flow_fu6clhkq</bpmn:incoming>
+      <bpmn:outgoing>flow_qn2jy1ex</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_fu6clhkq" sourceRef="task_ii4mn0rv" targetRef="task_l3x3kxdf" />
+    <bpmn:task id="task_1n3o8vch" name="5.4 Keep sound while hidden" dai:notes="Built; a short test with a simulated hidden page passes in all three browsers. Still to do: 15 minutes in a really hidden tab in Chrome, Firefox and Safari, by ear." dai:agentStatus="in_progress" dai:planRef="task_h5b7hk47">
+      <bpmn:incoming>flow_qn2jy1ex</bpmn:incoming>
+      <bpmn:outgoing>flow_yrrd1gkl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_qn2jy1ex" sourceRef="task_l3x3kxdf" targetRef="task_1n3o8vch" />
+    <bpmn:task id="task_xo763s2c" name="5.5 Add the sleep fade" dai:notes="The fade is planned on the audio clock, so it does not depend on tab timers. Unit tests cover the 60 s curve and cancelling halfway without a jump; browser tests confirm silence at the set time and sound returning after cancelling, with the page visible." dai:agentStatus="done" dai:planRef="task_kiubwr66">
+      <bpmn:incoming>flow_yrrd1gkl</bpmn:incoming>
+      <bpmn:outgoing>flow_l7ix86js</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_yrrd1gkl" sourceRef="task_1n3o8vch" targetRef="task_xo763s2c" />
+    <bpmn:task id="task_0xjqw1rz" name="6.1 Build the ControlBar" dai:notes="Hides after 4 s and returns on input; stays while a panel is open or a control has keyboard focus. Tested in Chromium, Firefox and WebKit, including a 320 px wide phone with 44 px targets. The 3D picture is now separate from the app (FireView), so controls and sound work without it." dai:agentStatus="done" dai:planRef="task_4ougmghh">
+      <bpmn:incoming>flow_l7ix86js</bpmn:incoming>
+      <bpmn:outgoing>flow_k0ou9w53</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_l7ix86js" sourceRef="task_xo763s2c" targetRef="task_0xjqw1rz" />
+    <bpmn:task id="task_b5pd57mk" name="6.2 Add sound controls" dai:notes="Sound button with hint, volume slider and &#39;Sound unavailable&#39;. Sound is off after a reload and volume is remembered. Also works beside the still picture." dai:agentStatus="done" dai:planRef="task_qe3a76po">
+      <bpmn:incoming>flow_k0ou9w53</bpmn:incoming>
+      <bpmn:outgoing>flow_us03vtzj</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_k0ou9w53" sourceRef="task_0xjqw1rz" targetRef="task_b5pd57mk" />
+    <bpmn:task id="task_jxm674ms" name="6.4 Add the sleep timer" dai:notes="Off, 15, 30 and 60 minutes, announced to screen readers. Tested with a simulated hidden tab and clock: the fire is asleep on return, and any choice wakes it, also the same one again." dai:agentStatus="done" dai:planRef="task_hmlje1tn">
+      <bpmn:incoming>flow_us03vtzj</bpmn:incoming>
+      <bpmn:outgoing>flow_u1vnemjp</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_us03vtzj" sourceRef="task_b5pd57mk" targetRef="task_jxm674ms" />
+    <bpmn:task id="task_46rl2490" name="6.5 Add settings and shortcuts" dai:notes="Quality, motion, keep the screen on, and shortcuts M and F with a switch. Changes apply at once and are remembered; focus returns to the button, also in Safari&#39;s engine." dai:agentStatus="done" dai:planRef="task_11ihrgsc">
+      <bpmn:incoming>flow_u1vnemjp</bpmn:incoming>
+      <bpmn:outgoing>flow_beqhpsao</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_u1vnemjp" sourceRef="task_jxm674ms" targetRef="task_46rl2490" />
+    <bpmn:task id="task_50dw27q1" name="6.6 Add full screen, keep awake" dai:notes="Each is hidden where unsupported, and refusals are ignored. The screen lock is released once the fire sleeps. Automated tests use stand-ins for both; the real ones need a check by hand on real devices, as T-4 says. Not tested: a refused request, and asking for the lock again on return." dai:agentStatus="done" dai:planRef="task_6cs8as14">
+      <bpmn:incoming>flow_beqhpsao</bpmn:incoming>
+      <bpmn:outgoing>flow_er4r2moa</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_beqhpsao" sourceRef="task_46rl2490" targetRef="task_50dw27q1" />
+    <bpmn:task id="task_4rhlue4h" name="6.7 Test the core journey" dai:notes="T-4 and all of T-6 are automated and pass locally in Chromium, Firefox and WebKit. Still to do: run them in CI, which waits for 0.3, and the hand checks of full screen and sound on real devices." dai:agentStatus="in_progress" dai:planRef="task_0w8i3re5">
+      <bpmn:incoming>flow_er4r2moa</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_er4r2moa" sourceRef="task_50dw27q1" targetRef="task_4rhlue4h" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="82" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_voybdz60_di" bpmnElement="task_voybdz60">
+        <dc:Bounds x="268" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_2k2tg020_di" bpmnElement="flow_2k2tg020">
+        <di:waypoint x="188" y="100" />
+        <di:waypoint x="268" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_t00e5llx_di" bpmnElement="task_t00e5llx">
+        <dc:Bounds x="448" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_z6xgrwl8_di" bpmnElement="flow_z6xgrwl8">
+        <di:waypoint x="368" y="100" />
+        <di:waypoint x="448" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_mx2v7fp4_di" bpmnElement="task_mx2v7fp4">
+        <dc:Bounds x="628" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_25w07wx9_di" bpmnElement="flow_25w07wx9">
+        <di:waypoint x="548" y="100" />
+        <di:waypoint x="628" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_cdv1eqic_di" bpmnElement="task_cdv1eqic">
+        <dc:Bounds x="808" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_4ez7t9x5_di" bpmnElement="flow_4ez7t9x5">
+        <di:waypoint x="728" y="100" />
+        <di:waypoint x="808" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_42ovnhec_di" bpmnElement="task_42ovnhec">
+        <dc:Bounds x="988" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_2y0fhoml_di" bpmnElement="flow_2y0fhoml">
+        <di:waypoint x="908" y="100" />
+        <di:waypoint x="988" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_4i500n6k_di" bpmnElement="task_4i500n6k">
+        <dc:Bounds x="1168" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_mgqzi2kj_di" bpmnElement="flow_mgqzi2kj">
+        <di:waypoint x="1088" y="100" />
+        <di:waypoint x="1168" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_eoa7hegd_di" bpmnElement="task_eoa7hegd">
+        <dc:Bounds x="1348" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_4mtrbrsb_di" bpmnElement="flow_4mtrbrsb">
+        <di:waypoint x="1268" y="100" />
+        <di:waypoint x="1348" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_uym7h3pb_di" bpmnElement="task_uym7h3pb">
+        <dc:Bounds x="1528" y="60" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_l37w47kc_di" bpmnElement="flow_l37w47kc">
+        <di:waypoint x="1448" y="100" />
+        <di:waypoint x="1528" y="100" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_hws3mdg3_di" bpmnElement="task_hws3mdg3">
+        <dc:Bounds x="268" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_6uieb9ks_di" bpmnElement="flow_6uieb9ks">
+        <di:waypoint x="1578" y="140" />
+        <di:waypoint x="1578" y="170" />
+        <di:waypoint x="318" y="170" />
+        <di:waypoint x="318" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_n6rcgnih_di" bpmnElement="task_n6rcgnih">
+        <dc:Bounds x="448" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_8ess4ou9_di" bpmnElement="flow_8ess4ou9">
+        <di:waypoint x="368" y="240" />
+        <di:waypoint x="448" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_8fdxibbx_di" bpmnElement="task_8fdxibbx">
+        <dc:Bounds x="628" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_wdw1vl5k_di" bpmnElement="flow_wdw1vl5k">
+        <di:waypoint x="548" y="240" />
+        <di:waypoint x="628" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_poi58juk_di" bpmnElement="task_poi58juk">
+        <dc:Bounds x="808" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_4eobebn9_di" bpmnElement="flow_4eobebn9">
+        <di:waypoint x="728" y="240" />
+        <di:waypoint x="808" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_lf2ig205_di" bpmnElement="task_lf2ig205">
+        <dc:Bounds x="988" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_quibyc23_di" bpmnElement="flow_quibyc23">
+        <di:waypoint x="908" y="240" />
+        <di:waypoint x="988" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_wmg6vi87_di" bpmnElement="task_wmg6vi87">
+        <dc:Bounds x="1168" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_0zquf5yf_di" bpmnElement="flow_0zquf5yf">
+        <di:waypoint x="1088" y="240" />
+        <di:waypoint x="1168" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_gww5grle_di" bpmnElement="task_gww5grle">
+        <dc:Bounds x="1348" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_shnj5yyk_di" bpmnElement="flow_shnj5yyk">
+        <di:waypoint x="1268" y="240" />
+        <di:waypoint x="1348" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_7t5zcb1a_di" bpmnElement="task_7t5zcb1a">
+        <dc:Bounds x="1528" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_uwwr73ul_di" bpmnElement="flow_uwwr73ul">
+        <di:waypoint x="1448" y="240" />
+        <di:waypoint x="1528" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_wh3cvsvl_di" bpmnElement="task_wh3cvsvl">
+        <dc:Bounds x="268" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_nuupvue4_di" bpmnElement="flow_nuupvue4">
+        <di:waypoint x="1578" y="280" />
+        <di:waypoint x="1578" y="310" />
+        <di:waypoint x="318" y="310" />
+        <di:waypoint x="318" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_ooaikmos_di" bpmnElement="task_ooaikmos">
+        <dc:Bounds x="448" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_eks5zfur_di" bpmnElement="flow_eks5zfur">
+        <di:waypoint x="368" y="380" />
+        <di:waypoint x="448" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_05wsazy5_di" bpmnElement="task_05wsazy5">
+        <dc:Bounds x="628" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_4dm4xc9k_di" bpmnElement="flow_4dm4xc9k">
+        <di:waypoint x="548" y="380" />
+        <di:waypoint x="628" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_tlm9hniv_di" bpmnElement="task_tlm9hniv">
+        <dc:Bounds x="808" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_a6umxxx8_di" bpmnElement="flow_a6umxxx8">
+        <di:waypoint x="728" y="380" />
+        <di:waypoint x="808" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_okto8gfl_di" bpmnElement="task_okto8gfl">
+        <dc:Bounds x="988" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_vi143rko_di" bpmnElement="flow_vi143rko">
+        <di:waypoint x="908" y="380" />
+        <di:waypoint x="988" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_vngdy3v4_di" bpmnElement="task_vngdy3v4">
+        <dc:Bounds x="1168" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_pn2mis1w_di" bpmnElement="flow_pn2mis1w">
+        <di:waypoint x="1088" y="380" />
+        <di:waypoint x="1168" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_gk2tgsua_di" bpmnElement="task_gk2tgsua">
+        <dc:Bounds x="1348" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_g547znda_di" bpmnElement="flow_g547znda">
+        <di:waypoint x="1268" y="380" />
+        <di:waypoint x="1348" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_271b4s0e_di" bpmnElement="task_271b4s0e">
+        <dc:Bounds x="1528" y="340" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_gb7vqpjr_di" bpmnElement="flow_gb7vqpjr">
+        <di:waypoint x="1448" y="380" />
+        <di:waypoint x="1528" y="380" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_ehinq705_di" bpmnElement="task_ehinq705">
+        <dc:Bounds x="268" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_9fhcjbvb_di" bpmnElement="flow_9fhcjbvb">
+        <di:waypoint x="1578" y="420" />
+        <di:waypoint x="1578" y="450" />
+        <di:waypoint x="318" y="450" />
+        <di:waypoint x="318" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_rum8wlkz_di" bpmnElement="task_rum8wlkz">
+        <dc:Bounds x="448" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_1nlx0xc1_di" bpmnElement="flow_1nlx0xc1">
+        <di:waypoint x="368" y="520" />
+        <di:waypoint x="448" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_ii4mn0rv_di" bpmnElement="task_ii4mn0rv">
+        <dc:Bounds x="628" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_xb0nzwyn_di" bpmnElement="flow_xb0nzwyn">
+        <di:waypoint x="548" y="520" />
+        <di:waypoint x="628" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_l3x3kxdf_di" bpmnElement="task_l3x3kxdf">
+        <dc:Bounds x="808" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_fu6clhkq_di" bpmnElement="flow_fu6clhkq">
+        <di:waypoint x="728" y="520" />
+        <di:waypoint x="808" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_1n3o8vch_di" bpmnElement="task_1n3o8vch">
+        <dc:Bounds x="988" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_qn2jy1ex_di" bpmnElement="flow_qn2jy1ex">
+        <di:waypoint x="908" y="520" />
+        <di:waypoint x="988" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_xo763s2c_di" bpmnElement="task_xo763s2c">
+        <dc:Bounds x="1168" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_yrrd1gkl_di" bpmnElement="flow_yrrd1gkl">
+        <di:waypoint x="1088" y="520" />
+        <di:waypoint x="1168" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_0xjqw1rz_di" bpmnElement="task_0xjqw1rz">
+        <dc:Bounds x="1348" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_l7ix86js_di" bpmnElement="flow_l7ix86js">
+        <di:waypoint x="1268" y="520" />
+        <di:waypoint x="1348" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_b5pd57mk_di" bpmnElement="task_b5pd57mk">
+        <dc:Bounds x="1528" y="480" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_k0ou9w53_di" bpmnElement="flow_k0ou9w53">
+        <di:waypoint x="1448" y="520" />
+        <di:waypoint x="1528" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_jxm674ms_di" bpmnElement="task_jxm674ms">
+        <dc:Bounds x="268" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_us03vtzj_di" bpmnElement="flow_us03vtzj">
+        <di:waypoint x="1578" y="560" />
+        <di:waypoint x="1578" y="590" />
+        <di:waypoint x="318" y="590" />
+        <di:waypoint x="318" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_46rl2490_di" bpmnElement="task_46rl2490">
+        <dc:Bounds x="448" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_u1vnemjp_di" bpmnElement="flow_u1vnemjp">
+        <di:waypoint x="368" y="660" />
+        <di:waypoint x="448" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_50dw27q1_di" bpmnElement="task_50dw27q1">
+        <dc:Bounds x="628" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_beqhpsao_di" bpmnElement="flow_beqhpsao">
+        <di:waypoint x="548" y="660" />
+        <di:waypoint x="628" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_4rhlue4h_di" bpmnElement="task_4rhlue4h">
+        <dc:Bounds x="808" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_er4r2moa_di" bpmnElement="flow_er4r2moa">
+        <di:waypoint x="728" y="660" />
+        <di:waypoint x="808" y="660" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

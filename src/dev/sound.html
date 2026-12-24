@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fire sound test</title>
+    <style>
+      body { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; background: #1a1014; color: #ffe9d0; font: 1rem/1.5 system-ui, sans-serif; }
+      label { display: block; margin: 0.75rem 0; }
+      input[type="range"] { display: block; width: 100%; accent-color: #ff8a2b; }
+      button { min-height: 2.75rem; margin: 0.25rem 0.5rem 0.25rem 0; padding: 0 1.25rem; border: 0; border-radius: 0.5rem; background: #ffe9d0; color: #1a1014; font: inherit; cursor: pointer; }
+      button[aria-pressed="true"] { background: #ff8a2b; }
+      button:disabled { opacity: 0.4; cursor: default; }
+      section { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #5b4746; }
+    </style>
+  </head>
+  <body>
+    <h1>Fire sound test</h1>
+    <p>For judging the sound only; not part of the app. Headphones or good speakers help.</p>
+    <button id="play" type="button" aria-pressed="false">Play</button>
+    <button id="copy" type="button">Copy values</button>
+    <div id="sliders"></div>
+    <section>
+      <h2>Blind comparison</h2>
+      <p>Choose a recording of a real fire. It stays on this computer. A and B are then the recording and our sound, in random order and equally loud.</p>
+      <input id="file" type="file" accept="audio/*" aria-label="Recording of a real fire" />
+      <p>
+        <button id="a" type="button" disabled>A</button>
+        <button id="b" type="button" disabled>B</button>
+        <button id="reveal" type="button" disabled>Reveal</button>
+      </p>
+      <p id="result" role="status"></p>
+    </section>
+    <script type="module" src="./sound.ts"></script>
+  </body>
+</html>

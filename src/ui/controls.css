@@ -1,0 +1,129 @@
+#controls {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: var(--panel);
+  transform: translateX(-50%);
+  transition: opacity 0.4s;
+}
+
+.idle {
+  cursor: none;
+}
+
+.idle #controls {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    visibility 0s 0.4s;
+}
+
+#controls button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#controls button:hover {
+  background: rgb(255 233 208 / 12%);
+}
+
+#controls button:has(+ :popover-open),
+#controls button.active {
+  background: rgb(255 233 208 / 20%);
+}
+
+#controls button svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#controls button span:empty {
+  display: none;
+}
+
+#controls :focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+#volume,
+.panel label input {
+  accent-color: #ff8a2b;
+  cursor: pointer;
+}
+
+#volume {
+  width: 6rem;
+  height: 2.75rem;
+  margin: 0 0.5rem;
+}
+
+#volume[hidden] {
+  display: none;
+}
+
+.panel {
+  position: fixed;
+  inset: auto 0 calc(max(1rem, env(safe-area-inset-bottom)) + 3.75rem);
+  box-sizing: border-box;
+  width: 17rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 6.5rem);
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.panel fieldset {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+}
+
+.panel legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.panel label {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.panel label input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+
+/* Above the controls. */
+.message[role="status"] {
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem);
+}
