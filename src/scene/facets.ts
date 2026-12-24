@@ -81,6 +81,8 @@ export function createFacets(random: () => number) {
   };
 }
 
+export type Facets = ReturnType<typeof createFacets>;
+
 /** A block with worn, rounded corners. */
 export function createStone(
   width: number,

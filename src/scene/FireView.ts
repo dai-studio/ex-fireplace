@@ -4,7 +4,8 @@ import { createEmberSystem } from './EmberSystem';
 import { createFireLight } from './FireLight';
 import { createFlameMesh, type FlameTuning } from './FlameMesh';
 import { createHearthScene } from './HearthScene';
-import { createStage, type StageStats } from './Stage';
+import { createStage, type Place, type StageStats } from './Stage';
+import { createStoveScene, type StoveScene } from './StoveScene';
 
 export const tiers: Record<
   Tier,
@@ -19,6 +20,9 @@ export const tiers: Record<
 export interface FireView {
   readonly flame: FlameTuning;
   readonly graphics: string;
+  readonly place: Place;
+  /** moves the same fire to the fireplace or the stove */
+  setPlace(place: Place): void;
   configure(tier: Tier, reducedMotion: boolean): void;
   /** fits the picture to its container */
   fit(): void;
@@ -42,6 +46,9 @@ export function createFireView(
   const embers = createEmberSystem(seed);
   stage.scene.add(hearth.root, light.root, flame.root, embers.root);
 
+  // Built when it is first asked for: most visitors never see it.
+  let stove: StoveScene | undefined;
+  let place: Place = 'fireplace';
   let time = 0;
   let maxPixelRatio = 1;
   let reduced = false;
@@ -58,6 +65,23 @@ export function createFireView(
       return stage.graphics;
     },
     fit,
+
+    get place() {
+      return place;
+    },
+
+    setPlace(next) {
+      place = next;
+      const inStove = place === 'stove';
+      if (inStove && !stove) {
+        stove = createStoveScene(seed);
+        stage.scene.add(stove.root);
+      }
+      if (stove) stove.root.visible = inStove;
+      hearth.surround.visible = !inStove;
+      flame.enclose(inStove);
+      stage.setPlace(place);
+    },
 
     configure(tier, reducedMotion) {
       const { pixelRatio, shadow, embers: count } = tiers[tier];
@@ -83,6 +107,7 @@ export function createFireView(
 
     dispose() {
       hearth.dispose();
+      stove?.dispose();
       light.dispose();
       flame.dispose();
       embers.dispose();
