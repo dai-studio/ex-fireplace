@@ -16,12 +16,12 @@
         <bpmn:outgoing>flow_zn4rgypj</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_9qybgedk" sourceRef="task_sjgevo05" targetRef="task_qa2rpdhq" />
-      <bpmn:task id="task_jaasiime" name="0.3 Owner: choose hosting and CI" dai:notes="Do: choose the repository host, CI tool, static host and domain. The static host must allow custom response headers. Also confirm whether other sites may embed the page; the default is no.&#10;Design: Where will it be hosted? (task_odeeynv9), Should it be embeddable? (task_386z6p0r).&#10;Needed by: CI tool in 1.5, static host and domain in 7.1, embedding in 7.2.&#10;Done when: both questions are marked answered in the design." dai:agentStatus="todo">
+      <bpmn:task id="task_jaasiime" name="0.3 Owner: choose hosting and CI" dai:notes="Do: choose the repository host, CI tool, static host and domain. The static host must allow custom response headers. Also confirm whether other sites may embed the page; the default is no.&#10;Design: Where will it be hosted? (task_odeeynv9), Should it be embeddable? (task_386z6p0r).&#10;Needed by: CI tool in 1.5, static host and domain in 7.1, embedding in 7.2.&#10;Done when: both questions are marked answered in the design." dai:agentStatus="done">
         <bpmn:incoming>flow_zn4rgypj</bpmn:incoming>
         <bpmn:outgoing>flow_v995i361</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_zn4rgypj" sourceRef="task_qa2rpdhq" targetRef="task_jaasiime" />
-      <bpmn:task id="task_9jfgtc77" name="0.4 Owner: name reference devices" dai:notes="Do: pick one laptop and one phone that fit NFR-1, and record model, OS and browser in the design.&#10;Design: Which reference devices? (task_1xh7k70q), NFR-1 (task_pudna9lo).&#10;Needed by: 4.7.&#10;Done when: the question is marked answered in the design and someone has both devices to hand." dai:agentStatus="todo">
+      <bpmn:task id="task_9jfgtc77" name="0.4 Owner: name reference devices" dai:notes="Do: pick one laptop and one phone that fit NFR-1, and record model, OS and browser in the design.&#10;Design: Which reference devices? (task_1xh7k70q), NFR-1 (task_pudna9lo).&#10;Needed by: 4.7.&#10;Done when: the question is marked answered in the design and someone has both devices to hand." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_v995i361</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_v995i361" sourceRef="task_jaasiime" targetRef="task_9jfgtc77" />
@@ -225,7 +225,7 @@
     <bpmn:subProcess id="task_c67jqy22" name="Stage 7. Hosting (M4)" dai:notes="A production-like staging site, so that later checks run against what will really ship.">
       <bpmn:incoming>flow_fnxyggqp</bpmn:incoming>
       <bpmn:outgoing>flow_oyh1uyrn</bpmn:outgoing>
-      <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="Do: configure the chosen static host over HTTPS with separate staging and production sites. Run &#39;npm ci&#39; and &#39;npm run check&#39; in the chosen CI tool on every change, if not already done, and add preview deployments. Requires the choices from 0.3.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, a merged change reaches staging automatically, and production needs a manual release." dai:agentStatus="in_progress">
+      <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="The owner decided on 2026-12-24 to have no staging site and no preview deployments. Every change is tested on Cloudflare&#39;s local server instead, and the owner deploys by hand. Where later steps say staging, use the live site.&#10;Do: run every check in GitHub Actions on each change, and make &#39;All checks&#39; required for main.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, and production needs a manual release." dai:agentStatus="in_progress">
         <bpmn:outgoing>flow_3nt1rfvf</bpmn:outgoing>
       </bpmn:task>
       <bpmn:task id="task_g152gg9m" name="7.2 Add headers and caching" dai:notes="Do: set the security headers and cache rules, and generate the inline style hash during the build. If embedding was allowed in 0.3, change frame-ancestors to match.&#10;Design: Production (task_703ko1zs), NFR-6 (task_9qvcoffp).&#10;Done when: staging sends every header, the page works with no policy violations in the console, and a new release appears on a normal reload." dai:agentStatus="in_progress">
@@ -238,7 +238,7 @@
         <bpmn:outgoing>flow_v7kf1fd5</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_zlpszs5x" sourceRef="task_g152gg9m" targetRef="task_m2wdk6tk" />
-      <bpmn:task id="task_7txair12" name="7.4 Rehearse rollback" dai:notes="Do: write a short runbook, release two builds to staging, then return to the first. Set up the external uptime check.&#10;Design: Production (task_703ko1zs).&#10;Done when: rollback takes under 5 minutes, and a simulated outage raises an alert." dai:agentStatus="todo">
+      <bpmn:task id="task_7txair12" name="7.4 Rehearse rollback" dai:notes="Do: write a short runbook, release two builds, then return to the first on the live site (there is no staging site). Set up the external uptime check.&#10;Design: Production (task_703ko1zs).&#10;Done when: rollback takes under 5 minutes, and a simulated outage raises an alert." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_v7kf1fd5</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_v7kf1fd5" sourceRef="task_m2wdk6tk" targetRef="task_7txair12" />
@@ -249,22 +249,22 @@
       <bpmn:task id="task_rpi0826a" name="8.1 Owner: final tuning" dai:notes="Do: tune flame, room, light, sound and interface together on staging, using the first user test. Update changed values in the design and approve new T-5 images.&#10;Design: Art direction (task_5tcmku8a).&#10;Done when: the owner approves, T-5 passes and visuals and sound are frozen." dai:agentStatus="todo">
         <bpmn:outgoing>flow_z6splzpe</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_hmirg5x0" name="8.2 Verify accessibility" dai:notes="Do: run the automated scan, full keyboard pass and reduced-motion check. A person does the screen reader passes on macOS and Windows.&#10;Design: T-7 (task_zvb5d3xe), NFR-4 (task_piym497d).&#10;Done when: these parts of T-7 pass." dai:agentStatus="todo">
+      <bpmn:task id="task_hmirg5x0" name="8.2 Verify accessibility" dai:notes="Do: run the automated scan, full keyboard pass and reduced-motion check. A person does the screen reader passes on macOS and Windows.&#10;Design: T-7 (task_zvb5d3xe), NFR-4 (task_piym497d).&#10;Done when: these parts of T-7 pass." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_z6splzpe</bpmn:incoming>
         <bpmn:outgoing>flow_bz05yjud</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_z6splzpe" sourceRef="task_rpi0826a" targetRef="task_hmirg5x0" />
-      <bpmn:task id="task_sbsw7o9n" name="8.3 Verify flicker safety" dai:notes="Do: measure relative luminance per frame over 60 s at full intensity and during the 60 s sleep fade.&#10;Design: T-7 (task_zvb5d3xe), Calm motion (task_v25qdf5m), Flicker triggers photosensitivity (task_f8z25n36).&#10;Done when: there are no more than three flashes in any second. Failure blocks the release." dai:agentStatus="todo">
+      <bpmn:task id="task_sbsw7o9n" name="8.3 Verify flicker safety" dai:notes="Do: measure relative luminance per frame over 60 s at full intensity and during the 60 s sleep fade.&#10;Design: T-7 (task_zvb5d3xe), Calm motion (task_v25qdf5m), Flicker triggers photosensitivity (task_f8z25n36).&#10;Done when: there are no more than three flashes in any second. Failure blocks the release." dai:agentStatus="done">
         <bpmn:incoming>flow_bz05yjud</bpmn:incoming>
         <bpmn:outgoing>flow_rvu2a3gz</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_bz05yjud" sourceRef="task_hmirg5x0" targetRef="task_sbsw7o9n" />
-      <bpmn:task id="task_8roaa04t" name="8.4 Verify performance" dai:notes="Do: run all of T-8 on staging with both reference devices.&#10;Design: T-8 (task_hbsfcjp5), NFR-1 (task_pudna9lo), NFR-2 (task_drlzroyz).&#10;Done when: every limit is met and the results are recorded." dai:agentStatus="todo">
+      <bpmn:task id="task_8roaa04t" name="8.4 Verify performance" dai:notes="Do: run all of T-8 on staging with both reference devices.&#10;Design: T-8 (task_hbsfcjp5), NFR-1 (task_pudna9lo), NFR-2 (task_drlzroyz).&#10;Done when: every limit is met and the results are recorded." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_rvu2a3gz</bpmn:incoming>
         <bpmn:outgoing>flow_q4clk2mm</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_rvu2a3gz" sourceRef="task_sbsw7o9n" targetRef="task_8roaa04t" />
-      <bpmn:task id="task_tr18rw6w" name="8.5 Run the two-hour soak" dai:notes="Do: automate T-9, run it on the release build and add it to the nightly schedule.&#10;Design: T-9 (task_kse1l6wq), NFR-3 (task_aygqfn13).&#10;Done when: T-9 passes." dai:agentStatus="todo">
+      <bpmn:task id="task_tr18rw6w" name="8.5 Run the two-hour soak" dai:notes="Do: automate T-9, run it on the release build and add it to the nightly schedule.&#10;Design: T-9 (task_kse1l6wq), NFR-3 (task_aygqfn13).&#10;Done when: T-9 passes." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_q4clk2mm</bpmn:incoming>
         <bpmn:outgoing>flow_8t67b9qu</bpmn:outgoing>
       </bpmn:task>
@@ -294,7 +294,7 @@
         <bpmn:outgoing>flow_lcvux72t</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_2vo433zp" sourceRef="task_awnglc5x" targetRef="task_sdle2kfz" />
-      <bpmn:task id="task_farogjxf" name="9.4 Hand over" dai:notes="Do: finish the README (run, test, release, roll back, upgrade three.js), and list v1.1 candidates.&#10;Design: three.js upgrades break shaders (task_kb1rou8i), Out of scope for v1 (task_7ulq88xu).&#10;Done when: someone new can build and test the project from the README alone." dai:agentStatus="todo">
+      <bpmn:task id="task_farogjxf" name="9.4 Hand over" dai:notes="Do: finish the README (run, test, release, roll back, upgrade three.js), and list v1.1 candidates.&#10;Design: three.js upgrades break shaders (task_kb1rou8i), Out of scope for v1 (task_7ulq88xu).&#10;Done when: someone new can build and test the project from the README alone." dai:agentStatus="done">
         <bpmn:incoming>flow_lcvux72t</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_lcvux72t" sourceRef="task_sdle2kfz" targetRef="task_farogjxf" />
