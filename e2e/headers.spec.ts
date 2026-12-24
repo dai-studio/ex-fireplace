@@ -71,3 +71,13 @@ test('links the licences of the bundled code from the settings', async ({ page, 
   expect(text).toContain('three - ');
   expect(text).toContain('Permission is hereby granted');
 });
+
+test('serves the picture for preview cards at the size the page promises', async ({ request }) => {
+  const image = await request.get('/og-image.jpg');
+  expect(image.ok()).toBe(true);
+  expect(image.headers()['content-type']).toBe('image/jpeg');
+  const bytes = await image.body();
+  // The frame header of a JPEG holds its height and width.
+  const frame = bytes.indexOf(Buffer.from([0xff, 0xc0]));
+  expect([bytes.readUInt16BE(frame + 7), bytes.readUInt16BE(frame + 5)]).toEqual([1200, 630]);
+});
