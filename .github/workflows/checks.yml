@@ -57,6 +57,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Temporary Firefox probe
+        if: matrix.project == 'firefox'
+        run: |
+          cat > probe.mjs <<'JS'
+          import { firefox } from '@playwright/test';
+          const page = '<canvas></canvas>';
+          for (const headless of [true, false]) for (const force of [false, true]) {
+            try {
+              const b = await firefox.launch({ headless, firefoxUserPrefs: force ? { 'webgl.force-enabled': true } : {} });
+              const p = await b.newPage(); await p.setContent(page);
+              console.log(process.argv[2], JSON.stringify({ headless, force }), await p.evaluate(() => new Promise((r) => {
+                const c = document.querySelector('canvas'); let e = 'no reason';
+                c.addEventListener('webglcontextcreationerror', (x) => { e = x.statusMessage; });
+                const gl = c.getContext('webgl2'); r(gl ? gl.getParameter(gl.RENDERER) : 'NONE: ' + e);
+              })));
+              await b.close();
+            } catch (x) { console.log(process.argv[2], headless, force, 'ERR', String(x).slice(0, 200)); }
+          }
+          JS
+          xvfb-run -a node probe.mjs before
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          xvfb-run -a node probe.mjs after
+          rm probe.mjs
       - run: npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

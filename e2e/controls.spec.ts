@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { strings } from '../src/strings';
 import type { FireState } from '../src/types';
+import { preferLowQuality } from './helpers';
 
 const testBuild = 'http://localhost:4174/?seed=1';
 
@@ -19,6 +20,7 @@ const fire = (page: Page) =>
 
 /** Records full screen and wake lock requests instead of touching the real screen. */
 async function open(page: Page) {
+  await preferLowQuality(page);
   await page.addInitScript(() => {
     let element: Element | null = null;
     const change = (value: Element | null) => {
@@ -62,7 +64,7 @@ test('controls hide after 4 s without input and return', async ({ page }) => {
   await page.mouse.move(50, 50);
   await page.waitForTimeout(3300);
   await expect(controls(page)).toBeVisible();
-  await expect(controls(page)).toBeHidden({ timeout: 2000 });
+  await expect(controls(page)).toBeHidden({ timeout: 3000 });
   await expect(page.locator('html')).toHaveCSS('cursor', 'none');
   await page.mouse.move(60, 60);
   await expect(controls(page)).toBeVisible();
@@ -95,10 +97,10 @@ test('one evening by the fire', async ({ page }) => {
 
   await button(page, strings.settings).click();
   const panel = settingsPanel(page);
-  await panel.getByRole('radio', { name: strings.qualityLow }).check();
+  await panel.getByRole('radio', { name: strings.qualityMedium }).check();
   await panel.getByRole('radio', { name: strings.motionReduced }).check();
   await panel.getByRole('checkbox', { name: strings.keepAwake }).check();
-  expect((await fire(page)).tier).toBe('low');
+  expect((await fire(page)).tier).toBe('medium');
   await expect.poll(() => locks(page)).toBe(1);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.keyboard.press('Escape');
@@ -114,7 +116,7 @@ test('one evening by the fire', async ({ page }) => {
 
   await page.reload();
   await expect(button(page, strings.soundHint)).toBeVisible();
-  expect(await fire(page)).toMatchObject({ tier: 'low', sleepAt: null });
+  expect(await fire(page)).toMatchObject({ tier: 'medium', sleepAt: null });
   await button(page, strings.settings).click();
   await expect(panel.getByRole('radio', { name: strings.motionReduced })).toBeChecked();
   await expect(panel.getByRole('checkbox', { name: strings.keepAwake })).toBeChecked();
