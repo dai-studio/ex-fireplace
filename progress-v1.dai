@@ -196,8 +196,13 @@
     <bpmn:sequenceFlow id="flow_aputf05c" sourceRef="task_4rhlue4h" targetRef="task_5pd85qie" />
     <bpmn:task id="task_83zmje7y" name="7.1 Set up staging" dai:notes="2026-12-24: GitHub Actions runs all checks on every pull request (.github/workflows/checks.yml). Still open: require &#34;All checks&#34; in the branch protection of main, staging site, preview deployments. The owner does all deploys." dai:agentStatus="in_progress" dai:planRef="task_lk78fx8m">
       <bpmn:incoming>flow_xej78jxn</bpmn:incoming>
+      <bpmn:outgoing>flow_fykcpbpt</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_xej78jxn" sourceRef="task_5pd85qie" targetRef="task_83zmje7y" />
+    <bpmn:task id="task_1vb1r23a" name="7.3 Check privacy and security" dai:notes="2026-12-24: the build writes licenses.txt with the licences of everything it bundles, linked from the settings panel. T-10 is automated against Cloudflare&#39;s local server, and CI audits the runtime dependencies. Still open: run T-10 against a deployed site." dai:agentStatus="in_progress" dai:planRef="task_m2wdk6tk">
+      <bpmn:incoming>flow_fykcpbpt</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_fykcpbpt" sourceRef="task_83zmje7y" targetRef="task_1vb1r23a" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
@@ -477,6 +482,13 @@
       <bpmndi:BPMNEdge id="flow_xej78jxn_di" bpmnElement="flow_xej78jxn">
         <di:waypoint x="1088" y="660" />
         <di:waypoint x="1168" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_1vb1r23a_di" bpmnElement="task_1vb1r23a">
+        <dc:Bounds x="1348" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_fykcpbpt_di" bpmnElement="flow_fykcpbpt">
+        <di:waypoint x="1268" y="660" />
+        <di:waypoint x="1348" y="660" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

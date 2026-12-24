@@ -116,6 +116,13 @@
   cursor: pointer;
 }
 
+.panel a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+}
+
 .panel label input {
   flex: none;
   width: 1.25rem;

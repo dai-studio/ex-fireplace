@@ -233,7 +233,7 @@
         <bpmn:outgoing>flow_zlpszs5x</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_3nt1rfvf" sourceRef="task_lk78fx8m" targetRef="task_g152gg9m" />
-      <bpmn:task id="task_m2wdk6tk" name="7.3 Check privacy and security" dai:notes="Do: automate T-10 against staging, audit runtime dependencies, and ship third-party licence notices.&#10;Design: T-10 (task_ivwn6t2y), NFR-6 (task_9qvcoffp).&#10;Done when: T-10 passes and the notices are reachable on the site." dai:agentStatus="todo">
+      <bpmn:task id="task_m2wdk6tk" name="7.3 Check privacy and security" dai:notes="Do: automate T-10 against staging, audit runtime dependencies, and ship third-party licence notices.&#10;Design: T-10 (task_ivwn6t2y), NFR-6 (task_9qvcoffp).&#10;Done when: T-10 passes and the notices are reachable on the site." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_zlpszs5x</bpmn:incoming>
         <bpmn:outgoing>flow_v7kf1fd5</bpmn:outgoing>
       </bpmn:task>

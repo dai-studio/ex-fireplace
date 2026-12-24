@@ -167,7 +167,19 @@ export function createControlBar(
       ),
     );
   }
-  const settingsPanel = createPanel(settings, strings.settings, ...viewChoices, ...switches);
+  // Only the build writes this file (vite.config.ts), so the link does not work in development.
+  const licences = create(
+    'a',
+    { href: '/licenses.txt', target: '_blank', rel: 'license noopener' },
+    strings.licences,
+  );
+  const settingsPanel = createPanel(
+    settings,
+    strings.settings,
+    ...viewChoices,
+    ...switches,
+    licences,
+  );
 
   const bar = create(
     'div',

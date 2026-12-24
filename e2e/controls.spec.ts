@@ -206,7 +206,7 @@ test('fits a small phone, with targets of at least 44 px', async ({ page }) => {
   expect(bar?.x).toBeGreaterThanOrEqual(0);
   expect((bar?.x ?? 0) + (bar?.width ?? 0)).toBeLessThanOrEqual(320);
   await button(page, strings.settings).click();
-  for (const target of await controls(page).locator('button, label, #volume').all()) {
+  for (const target of await controls(page).locator('button, label, a, #volume').all()) {
     if (!(await target.isVisible())) continue;
     const box = await target.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
