@@ -8,9 +8,12 @@ A low-poly, cartoon-style fireplace to relax beside, in your browser. Built with
 
 ## Getting started
 
+The Node.js version is set in `.nvmrc`; keep `engines` in `package.json` the same.
+
 Needs Node.js 24 or newer.
 
 ```sh
+nvm install
 npm ci
 npx playwright install chromium firefox webkit
 npm run dev
