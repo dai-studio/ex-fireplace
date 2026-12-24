@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page, test } from '@playwright/test';
 import { strings } from '../src/strings';
+import { findViolations } from './helpers';
 
 const testBuild = 'http://localhost:4174/?seed=1';
 
@@ -66,7 +66,7 @@ test('without WebGL 2, shows the still fireplace and says why', async ({ page })
   await expect(still(page)).toBeVisible();
   await expect(animated(page)).toBeHidden();
   await expect(page.locator('.message[role=status]')).toHaveText(strings.fallback);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await findViolations(page)).toEqual([]);
 });
 
 test('with a broken shader, shows the still fireplace', async ({ page }) => {
@@ -106,7 +106,7 @@ test('a context lost for good offers a reload', async ({ page }) => {
   await expect(page.locator('.message[role=status]')).toBeHidden();
   await page.clock.fastForward(1100);
   await expect(page.locator('.message[role=status]')).toContainText(strings.lost);
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await findViolations(page)).toEqual([]);
 
   await page.getByRole('button', { name: strings.reload }).click();
   await expect(animated(page)).toBeVisible();

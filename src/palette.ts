@@ -7,6 +7,8 @@ export const palette = {
   mantelWood: '#7A4526',
   logBark: '#5A3420',
   logEnd: '#C98F56',
+  iron: '#2B2830',
+  rust: '#54301F',
   flameCore: '#FFF1B8',
   flameInner: '#FFC247',
   flameMiddle: '#FF8A2B',

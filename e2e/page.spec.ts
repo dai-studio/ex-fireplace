@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { strings } from '../src/strings';
+import { findViolations } from './helpers';
 
 const background = 'rgb(26, 16, 20)'; // palette.background
 
@@ -24,8 +24,7 @@ test('opens on a warm background with no errors', async ({ page }) => {
 
 test('has no accessibility violations', async ({ page }) => {
   await page.goto('/');
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations).toEqual([]);
+  expect(await findViolations(page)).toEqual([]);
 });
 
 test.describe('without JavaScript', () => {
@@ -41,3 +40,24 @@ test.describe('without JavaScript', () => {
     await expect(page.getByRole('img', { name: strings.stillLabel })).toBeVisible();
   });
 });
+
+for (const [width, height] of [
+  [1440, 900],
+  [320, 568],
+] as const) {
+  test(`credits DAI Studio at the top right, clear of the controls, at ${width}x${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const credit = page.getByRole('link', { name: `${strings.builtWith} ${strings.maker}` });
+    await expect(credit).toBeVisible();
+    await expect(credit).toHaveAttribute('href', 'https://dai.studio');
+    await expect(credit).toHaveAttribute('target', '_blank');
+    const box = await credit.boundingBox();
+    const controls = await page.getByRole('group', { name: strings.controls }).boundingBox();
+    if (!box || !controls) throw new Error('The credit or the controls have no size.');
+    expect(width - box.x - box.width).toBeCloseTo(width > 560 ? 12 : 8, 0);
+    expect(box.y + box.height).toBeLessThan(controls.y);
+  });
+}

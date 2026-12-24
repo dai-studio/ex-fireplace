@@ -20,6 +20,9 @@ const corners = [
   [0.8, 1.1],
 ] as const;
 
+/** Places all along the camera's oval. */
+const around = Array.from({ length: 16 }, (_, i) => (i / 16) * Math.PI * 2);
+
 test.each(sizes)(
   'the hearth opening is fully visible and undistorted at %dx%d',
   (width, height) => {
@@ -27,8 +30,8 @@ test.each(sizes)(
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
 
-    for (const angle of [-0.0262, 0, 0.0262]) {
-      placeCamera(camera, angle);
+    for (const phase of [undefined, ...around]) {
+      placeCamera(camera, phase);
       camera.updateMatrixWorld();
       for (const [x, y] of corners) {
         const p = new Vector3(x, y, 0.45).project(camera);
@@ -38,13 +41,13 @@ test.each(sizes)(
     }
 
     // A small square facing the camera covers as many pixels across as up.
-    placeCamera(camera, 0);
+    placeCamera(camera);
     camera.updateMatrixWorld();
-    const centre = new Vector3(0, 0.77, 0).project(camera);
-    const right = new Vector3(0.01, 0.77, 0).project(camera);
+    const centre = new Vector3(0, 0.57, 0).project(camera);
+    const right = new Vector3(0.01, 0.57, 0).project(camera);
     const up = new Vector3(0, 0.01, 0)
       .applyQuaternion(camera.quaternion)
-      .add(new Vector3(0, 0.77, 0));
+      .add(new Vector3(0, 0.57, 0));
     up.project(camera);
     const across = (right.x - centre.x) * width;
     const upward = (up.y - centre.y) * height;
@@ -61,15 +64,38 @@ test.each([
   const camera = createCamera();
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
-  placeCamera(camera, 0);
-  camera.updateMatrixWorld();
+  for (const phase of [undefined, ...around]) {
+    placeCamera(camera, phase);
+    camera.updateMatrixWorld();
+    // Hearth stones at the bottom, mantel beam (2.92 m wide) at the top.
+    const bottom = new Vector3(0, 0, 0.6).project(camera).y;
+    const top = new Vector3(0, 1.56, 0.6).project(camera).y;
+    expect(bottom).toBeGreaterThan(-1);
+    expect(top).toBeLessThan(1);
+    for (const x of [-1.46, 1.46]) {
+      expect(Math.abs(new Vector3(x, 1.5, 0.6).project(camera).x)).toBeLessThan(1);
+    }
+    expect((top - bottom) / 2).toBeGreaterThan(0.7);
+  }
+});
 
-  // Hearth stones at the bottom, mantel beam (2.92 m wide) at the top.
-  const bottom = new Vector3(0, 0, 0.6).project(camera).y;
-  const top = new Vector3(0, 1.56, 0.6).project(camera).y;
-  const side = new Vector3(1.46, 1.5, 0.6).project(camera).x;
-  expect(bottom).toBeGreaterThan(-1);
-  expect(top).toBeLessThan(1);
-  expect(side).toBeLessThan(1);
-  expect((top - bottom) / 2).toBeGreaterThan(0.8);
+test('the fire stays in the middle of the window while the camera moves in an oval', () => {
+  const camera = createCamera();
+  camera.aspect = 1.6;
+  camera.updateProjectionMatrix();
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (const phase of around) {
+    placeCamera(camera, phase);
+    camera.updateMatrixWorld();
+    const fire = new Vector3(0, 0.57, 0).project(camera);
+    expect(fire.x).toBeCloseTo(0, 6);
+    expect(fire.y).toBeCloseTo(0, 6);
+    xs.push(camera.position.x);
+    ys.push(camera.position.y);
+  }
+  const width = Math.max(...xs) - Math.min(...xs);
+  const height = Math.max(...ys) - Math.min(...ys);
+  expect(width).toBeGreaterThan(height * 2);
+  expect(height).toBeGreaterThan(0.2);
 });
