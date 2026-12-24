@@ -45,3 +45,9 @@ test('a fixed choice stays, and auto starts over', () => {
   feed(governor, 40, 30);
   expect(governor.tier).toBe('low');
 });
+
+test('steps down on a device that needs longer than a pause for every frame', () => {
+  const governor = createQualityGovernor('high');
+  feed(governor, 400, 30);
+  expect(governor.tier).toBe('low');
+});

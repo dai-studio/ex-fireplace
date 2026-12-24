@@ -37,7 +37,8 @@ export function watchIdle(
     'pointermove',
     (event) => {
       // Browsers also send this when the page changes under a pointer that lies still.
-      const next = `${event.screenX},${event.screenY}`;
+      // Not the screen position: some browsers always report the same one.
+      const next = `${event.clientX},${event.clientY}`;
       if (next === position) return;
       position = next;
       wake();

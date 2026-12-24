@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { strings } from '../src/strings';
+import { preferLowQuality } from './helpers';
 
 type TestWindow = typeof window & {
   fireApp: {
@@ -11,6 +12,7 @@ type TestWindow = typeof window & {
 
 /** Opens the test build with a meter in place of the speakers, so tests are silent. */
 async function open(page: Page) {
+  await preferLowQuality(page);
   await page.addInitScript(() => {
     let peak = 0;
     const connect = AudioNode.prototype.connect as (target: AudioNode) => AudioNode;
