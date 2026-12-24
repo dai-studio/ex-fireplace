@@ -26,6 +26,7 @@ export const strings = {
   motionReduced: 'Reduced',
   keepAwake: 'Keep the screen on',
   shortcuts: 'Shortcuts: M sound, F full screen',
+  licences: 'Open-source licences',
   fullscreen: 'Full screen',
   exitFullscreen: 'Exit full screen',
   fallback: "Your browser can't show the animated fire, so here is a still one.",
