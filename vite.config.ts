@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config';
+import { headersPlugin } from './scripts/headers';
 
 export default defineConfig({
+  plugins: [headersPlugin()],
   build: {
     // All supported browsers preload modules natively, and the page must not fetch after load (NFR-6).
     modulePreload: { polyfill: false },

@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test';
+import { strings } from '../src/strings';
+
+// T-10, the part that needs no deployed site: runs against Cloudflare's local server.
+test('sends the security and cache headers', async ({ request }) => {
+  const page = await request.get('/');
+  const headers = page.headers();
+  const policy = headers['content-security-policy'] ?? '';
+  for (const part of ["default-src 'none'", "script-src 'self'", "connect-src 'none'"]) {
+    expect(policy).toContain(part);
+  }
+  expect(policy).toContain("frame-ancestors 'none'");
+  expect(policy).not.toContain('unsafe');
+  expect(headers).toMatchObject({
+    'x-content-type-options': 'nosniff',
+    'referrer-policy': 'no-referrer',
+    'permissions-policy': 'camera=(), microphone=(), geolocation=()',
+    'strict-transport-security': 'max-age=31536000',
+    'cache-control': 'no-cache',
+  });
+
+  const script = (await page.text()).match(/\/assets\/[^"]+\.js/)?.[0] ?? 'missing';
+  const asset = await request.get(script);
+  expect(asset.ok()).toBe(true);
+  expect(asset.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+});
+
+test('stays quiet and private while every control is used', async ({ page, context }) => {
+  const problems: string[] = [];
+  page.on('console', (m) => {
+    if (/Content.Security.Policy/i.test(m.text())) problems.push(m.text());
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: strings.soundHint }).waitFor();
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+
+  await page.getByRole('button', { name: strings.soundHint }).click();
+  await page.getByRole('slider', { name: strings.volume }).fill('30');
+  await page.getByRole('button', { name: strings.timer }).click();
+  await page.getByRole('radio', { name: '30 minutes' }).check();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: strings.settings }).click();
+  await page.getByRole('radio', { name: strings.qualityLow }).check();
+  await page.waitForTimeout(500);
+
+  expect(requests).toEqual([]);
+  expect(problems).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['fireplace.settings']);
+  // The inline styles were allowed.
+  await expect(page.locator('#stage')).toHaveCSS('position', 'fixed');
+});

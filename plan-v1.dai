@@ -228,7 +228,7 @@
       <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="Do: configure the chosen static host over HTTPS with separate staging and production sites. Run &#39;npm ci&#39; and &#39;npm run check&#39; in the chosen CI tool on every change, if not already done, and add preview deployments. Requires the choices from 0.3.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, a merged change reaches staging automatically, and production needs a manual release." dai:agentStatus="todo">
         <bpmn:outgoing>flow_3nt1rfvf</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_g152gg9m" name="7.2 Add headers and caching" dai:notes="Do: set the security headers and cache rules, and generate the inline style hash during the build. If embedding was allowed in 0.3, change frame-ancestors to match.&#10;Design: Production (task_703ko1zs), NFR-6 (task_9qvcoffp).&#10;Done when: staging sends every header, the page works with no policy violations in the console, and a new release appears on a normal reload." dai:agentStatus="todo">
+      <bpmn:task id="task_g152gg9m" name="7.2 Add headers and caching" dai:notes="Do: set the security headers and cache rules, and generate the inline style hash during the build. If embedding was allowed in 0.3, change frame-ancestors to match.&#10;Design: Production (task_703ko1zs), NFR-6 (task_9qvcoffp).&#10;Done when: staging sends every header, the page works with no policy violations in the console, and a new release appears on a normal reload." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_3nt1rfvf</bpmn:incoming>
         <bpmn:outgoing>flow_zlpszs5x</bpmn:outgoing>
       </bpmn:task>

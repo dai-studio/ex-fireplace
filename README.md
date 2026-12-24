@@ -31,6 +31,15 @@ npm run dev
 | `npm run e2e:approve`   | Replace the approved pictures after an intended change of look       |
 | `npm run audit:runtime` | Check shipped dependencies for known vulnerabilities                 |
 
+## Hosting
+
+The site is static and runs on Cloudflare at https://fireplace.by.dai.studio. `wrangler.jsonc` holds the build command and the domain; the build writes the security and cache headers to `dist/_headers`.
+
+- `npm run preview:cloudflare` builds the site and serves it locally with those headers.
+- `npm run deploy` builds and publishes it. This changes the live site. It needs a Cloudflare login with access to the `dai.studio` zone.
+
+If you connect the repository to Workers Builds, leave its build command empty: the deploy command, `npx wrangler deploy`, already builds.
+
 ## Measuring speed on a device
 
 1. Run `npm run build:test`, then `npm run preview -- --outDir dist-test --host`.

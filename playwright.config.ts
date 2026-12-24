@@ -26,10 +26,10 @@ export default defineConfig({
     },
   ],
   // Vite allows one preview server per project unless told otherwise; these use separate folders.
-  // 4173 serves the production build. 4174 serves the test build, which accepts test options.
+  // 4173 serves the production build the way Cloudflare does, headers included. 4174 serves the test build, which accepts test options.
   webServer: [
     {
-      command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+      command: 'npm run preview:cloudflare -- --port 4173',
       url,
     },
     {
