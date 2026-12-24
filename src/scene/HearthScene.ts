@@ -19,9 +19,22 @@ import { createRandom } from '../core/random';
 import { palette } from '../palette';
 import type { FireState } from '../types';
 import { createBar, createFacets, createLog, createStone } from './facets';
+import {
+  along,
+  at,
+  BOARD,
+  dimmed,
+  layFloor,
+  logColor,
+  ROOM_HALF,
+  ROOM_TOP,
+  stackPile,
+} from './room';
 
 export interface HearthScene {
   readonly root: Group;
+  /** the room and the fireplace, without the fire; hidden while the fire burns in the stove */
+  readonly surround: Group;
   update(state: Readonly<FireState>, time: number, reducedMotion: boolean): void;
   dispose(): void;
 }
@@ -34,30 +47,8 @@ const SURROUND_FRONT = 0.42;
 const SURROUND_TOP = 1.42;
 /** The hearth stones reach this far into the room. */
 const HEARTH_DEPTH = 0.44;
-const BOARD = 0.24;
-const BOARD_LENGTH = 2.4;
-const SEAM = 0.014;
 const FIREBOX_BACK = -0.55;
-const ROOM_HALF = 6.5;
-const ROOM_TOP = 4.2;
 const COAL_PULSE_SECONDS = 5;
-
-const upright = new Quaternion();
-const one = new Vector3(1, 1, 1);
-
-function at(x: number, y: number, z: number, turn?: Euler): Matrix4 {
-  const rotation = turn ? new Quaternion().setFromEuler(turn) : upright;
-  return new Matrix4().compose(new Vector3(x, y, z), rotation, one);
-}
-
-/** Places a piece built along the y axis so that it runs from one point to another. */
-function along(from: Vector3, to: Vector3): Matrix4 {
-  const direction = new Vector3().subVectors(to, from).normalize();
-  const rotation = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), direction);
-  return new Matrix4().compose(new Vector3().lerpVectors(from, to, 0.5), rotation, one);
-}
-
-const dimmed = (hex: string, amount: number) => new Color(hex).multiplyScalar(amount);
 
 /**
  * Smoke stains: a plume that rises behind the fire and spreads out under the roof,
@@ -155,10 +146,14 @@ export function stackLogs(random: () => number): Log[] {
   ];
 }
 
-/** `shell` surrounds the light and casts no shadow, so it need not be drawn for the shadows. */
+/**
+ * `shell` surrounds the light and casts no shadow, so it need not be drawn for the shadows.
+ * `bed` is the grate with the logs, which burns in the stove as well.
+ */
 function buildRoom(random: () => number, seed: number, logs: Log[]) {
   const shell = createFacets(random);
   const facets = createFacets(random);
+  const bed = createFacets(random);
   const between = (min: number, max: number) => min + (max - min) * random();
 
   const stoneLight = new Color(palette.stoneLight);
@@ -166,14 +161,11 @@ function buildRoom(random: () => number, seed: number, logs: Log[]) {
   const stoneColor = () => new Color().lerpColors(stoneDark, stoneLight, random());
   const soot = dimmed(palette.stoneDark, 0.55);
   const mortar = dimmed(palette.stoneDark, 0.45);
-  const bark = new Color(palette.logBark);
-  const cut = new Color(palette.logEnd);
   const smoke = (place: Vector3) => smokeStain(place, seed);
   const scorch = (place: Vector3) => scorchMark(place, seed);
   // Only the faces of the pillars that look into the hearth.
   const smokeInside = (place: Vector3) =>
     Math.abs(place.x) < OPENING_HALF + 0.05 ? smoke(place) : 0;
-  const logColor = (normal: Vector3) => (Math.abs(normal.y) > 0.9 ? cut : bark);
 
   // Wall and floor.
   // Three wall panels leave the hearth opening free; their inner edges hide behind the surround.
@@ -192,25 +184,8 @@ function buildRoom(random: () => number, seed: number, logs: Log[]) {
     matrix: at(0, (ROOM_TOP + OPENING_TOP + 0.15) / 2, -0.03),
     rough: 0.022,
   });
-  // One flat floor: seams are dark strips between the boards. Real gaps this thin would shimmer
-  // while the camera moves.
-  const seam = dimmed(palette.mantelWood, 0.16);
-  const lie = (x: number, z: number, width: number, depth: number, color: Color) =>
-    shell.add(new PlaneGeometry(width, depth), {
-      color,
-      matrix: at(x + width / 2, 0, z + depth / 2, new Euler(-Math.PI / 2, 0, 0)),
-    });
   // The hearth ends halfway across a board, never on a seam.
-  const firstBoard = SURROUND_FRONT + HEARTH_DEPTH - 4.5 * BOARD;
-  for (let z = firstBoard, row = 0; z < 5.4; z += BOARD, row++) {
-    const left = -ROOM_HALF - (row % 3) * 0.8;
-    lie(left, z, ROOM_HALF - left + BOARD_LENGTH, SEAM, seam);
-    for (let x = left; x < ROOM_HALF; x += BOARD_LENGTH) {
-      lie(x, z + SEAM, SEAM, BOARD - SEAM, seam);
-      const wood = dimmed(palette.mantelWood, between(0.5, 0.68));
-      lie(x + SEAM, z + SEAM, BOARD_LENGTH - SEAM, BOARD - SEAM, wood);
-    }
-  }
+  layFloor(shell, random, SURROUND_FRONT + HEARTH_DEPTH - 4.5 * BOARD);
   for (const side of [-1, 1]) {
     shell.add(new BoxGeometry(ROOM_HALF - SURROUND_HALF, 0.16, 0.05, 8, 1, 1), {
       color: dimmed(palette.mantelWood, 0.7),
@@ -344,7 +319,7 @@ function buildRoom(random: () => number, seed: number, logs: Log[]) {
   });
 
   for (const { from, to, radius, taper } of logs) {
-    facets.add(createLog(radius, from.distanceTo(to), 9, taper), {
+    bed.add(createLog(radius, from.distanceTo(to), 9, taper), {
       color: logColor,
       matrix: along(from, to),
       soot: (place) => charMark(place, seed),
@@ -356,7 +331,7 @@ function buildRoom(random: () => number, seed: number, logs: Log[]) {
   const iron = new Color(palette.iron);
   const rust = new Color(palette.rust);
   const bar = (from: Vector3, to: Vector3, radius: number) =>
-    facets.add(createBar(radius, from.distanceTo(to)), {
+    bed.add(createBar(radius, from.distanceTo(to)), {
       color: iron.clone().lerp(rust, 0.5 * random() ** 2),
       matrix: along(from, to),
       rough: 0.004,
@@ -379,22 +354,9 @@ function buildRoom(random: () => number, seed: number, logs: Log[]) {
     bar(front, new Vector3(x + between(-0.02, 0.02), between(0.33, 0.38), 0.36), 0.019);
   }
 
-  // Log pile beside the hearth, cut ends toward the room.
-  const pileRadius = 0.125;
-  for (let row = 0; row < 3; row++) {
-    for (let i = 0; i < 3 - row; i++) {
-      const x = 1.62 + (i + row / 2) * pileRadius * 2.04;
-      const y = pileRadius + row * pileRadius * 1.76;
-      const front = 0.62 + between(-0.05, 0.05);
-      facets.add(createLog(pileRadius * between(0.92, 1), 0.55, 2), {
-        color: logColor,
-        matrix: along(new Vector3(x, y, front), new Vector3(x + between(-0.01, 0.01), y, 0.07)),
-        rough: 0.008,
-      });
-    }
-  }
+  stackPile(facets, random, 1.62, 0, 0.62);
 
-  return { shell: shell.build(), solid: facets.build() };
+  return { shell: shell.build(), solid: facets.build(), bed: bed.build() };
 }
 
 function buildCoals(random: () => number, logs: Log[]) {
@@ -476,7 +438,7 @@ export function createHearthScene(seed: number): HearthScene {
   const random = createRandom(seed);
 
   const logs = stackLogs(random);
-  const { shell, solid } = buildRoom(random, seed, logs);
+  const { shell, solid, bed } = buildRoom(random, seed, logs);
   const roomMaterial = new MeshLambertMaterial({ vertexColors: true });
   const walls = new Mesh(shell, roomMaterial);
   walls.receiveShadow = true;
@@ -484,15 +446,22 @@ export function createHearthScene(seed: number): HearthScene {
   room.castShadow = true;
   room.receiveShadow = true;
 
+  const grate = new Mesh(bed, roomMaterial);
+  grate.castShadow = true;
+  grate.receiveShadow = true;
+
   const coalGeometry = buildCoals(random, logs);
   const coalMaterial = new MeshBasicMaterial({ vertexColors: true });
   const coals = new Mesh(coalGeometry, coalMaterial);
 
   const root = new Group();
-  root.add(walls, room, coals);
+  const surround = new Group();
+  surround.add(walls, room);
+  root.add(surround, grate, coals);
 
   return {
     root,
+    surround,
 
     update(state, time, reducedMotion) {
       const pulse = reducedMotion ? 0 : Math.sin((time / COAL_PULSE_SECONDS) * Math.PI * 2);
@@ -502,6 +471,7 @@ export function createHearthScene(seed: number): HearthScene {
     dispose() {
       shell.dispose();
       solid.dispose();
+      bed.dispose();
       roomMaterial.dispose();
       coalGeometry.dispose();
       coalMaterial.dispose();

@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import { expect, test } from 'vitest';
-import { createCamera, placeCamera } from './Stage';
+import { createCamera, fits, placeCamera } from './Stage';
 
 const sizes = [
   [320, 480],
@@ -98,4 +98,25 @@ test('the fire stays in the middle of the window while the camera moves in an ov
   const height = Math.max(...ys) - Math.min(...ys);
   expect(width).toBeGreaterThan(height * 2);
   expect(height).toBeGreaterThan(0.2);
+});
+
+test.each(sizes)('the whole stove is visible at %dx%d', (width, height) => {
+  const camera = createCamera();
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+  for (const phase of [undefined, ...around]) {
+    placeCamera(camera, phase, fits.stove);
+    camera.updateMatrixWorld();
+    // The feet and the corners of the top plate.
+    for (const [x, y] of [
+      [-0.95, -0.36],
+      [0.95, -0.36],
+      [-1.03, 1.27],
+      [1.03, 1.27],
+    ] as const) {
+      const p = new Vector3(x, y, 0.66).project(camera);
+      expect(Math.abs(p.x)).toBeLessThan(1);
+      expect(Math.abs(p.y)).toBeLessThan(1);
+    }
+  }
 });

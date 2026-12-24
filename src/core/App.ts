@@ -5,6 +5,7 @@ import { strings } from '../strings';
 import type { FireState } from '../types';
 import { type ControlBar, createControlBar } from '../ui/ControlBar';
 import type { StillFireplace } from '../ui/StillFireplace';
+import { listenForWord } from '../ui/secretWord';
 import { createFireSimulation } from './FireSimulation';
 import { createFrameLimiter } from './frameLimiter';
 import { createQualityGovernor, type Tier } from './QualityGovernor';
@@ -16,6 +17,10 @@ import { createWakeLock } from './wakeLock';
 const MAX_STEP = 0.1;
 /** How long to wait for a lost graphics context before offering a reload. */
 const CONTEXT_WAIT_MS = 10_000;
+/** The picture fades out, and in again, within this time each, as in index.html. */
+const FADE_MS = 400;
+/** For a friend who loves wood-burning stoves. */
+const STOVE_WORD = 'alan';
 /** Test pictures are stepped at this rate. */
 const FREEZE_FPS = 60;
 
@@ -75,6 +80,7 @@ export function createApp(
   let away = false;
   let contextTimer: ReturnType<typeof setTimeout> | undefined;
   let unseenTimer: ReturnType<typeof setInterval> | undefined;
+  let fadeTimer: ReturnType<typeof setTimeout> | undefined;
   let watchDraw: ((now: number) => void) | undefined;
   let shouldDraw = createFrameLimiter(tiers[quality.tier].fps);
 
@@ -232,6 +238,26 @@ export function createApp(
     updateRunning();
   };
 
+  /** Moves the fire from the fireplace to the wood stove, or back, while the picture is dark. */
+  const togglePlace = () => {
+    if (!view || lost || fadeTimer !== undefined) return;
+    canvas.classList.remove('lit');
+    fadeTimer = setTimeout(() => {
+      if (view) {
+        view.setPlace(view.place === 'stove' ? 'fireplace' : 'stove');
+        const label = view.place === 'stove' ? strings.stoveLabel : strings.canvasLabel;
+        canvas.ariaLabel = label;
+        announce(label);
+        if (!lost) draw();
+      }
+      canvas.classList.add('lit');
+      // Ready for the next change once the picture is back.
+      fadeTimer = setTimeout(() => {
+        fadeTimer = undefined;
+      }, FADE_MS);
+    }, FADE_MS);
+  };
+
   const startView = async () => {
     try {
       view = createFireView(canvas, container, seed);
@@ -266,6 +292,7 @@ export function createApp(
     updateRunning();
     events.abort();
     clearTimeout(contextTimer);
+    clearTimeout(fadeTimer);
     resizes.disconnect();
     settings.flush();
     bar?.dispose();
@@ -309,6 +336,7 @@ export function createApp(
       started = true;
       updateRunning();
       updateWakeLock();
+      listenForWord(STOVE_WORD, togglePlace, signal);
 
       // Test pictures show the fire alone.
       if (options.freeze !== undefined) return;

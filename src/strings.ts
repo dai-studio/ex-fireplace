@@ -2,6 +2,7 @@
 export const strings = {
   title: 'Fireplace',
   canvasLabel: 'A low-poly cartoon fireplace burning in a cosy room',
+  stoveLabel: 'A low-poly cartoon wood-burning stove in a cosy room',
   stillLabel: 'A still drawing of a low-poly fireplace',
   soundHint: 'Turn on sound',
   soundOn: 'Turn sound on',
