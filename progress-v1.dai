@@ -124,7 +124,7 @@
       <bpmn:outgoing>flow_gb7vqpjr</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_g547znda" sourceRef="task_vngdy3v4" targetRef="task_gk2tgsua" />
-    <bpmn:task id="task_271b4s0e" name="4.6 Add visual snapshots" dai:notes="Nine pictures recorded in e2e/pictures and matched twice in a row locally. Waiting for the owner to approve this first set, and for CI (0.3).&#10;2026-12-24: the nine pictures passed several times in a row in CI. Still open: the owner&#39;s approval of the first set." dai:agentStatus="in_progress" dai:planRef="task_vbdxpti2">
+    <bpmn:task id="task_271b4s0e" name="4.6 Add visual snapshots" dai:notes="Nine pictures recorded in e2e/pictures and matched twice in a row locally. Waiting for the owner to approve this first set, and for CI (0.3).&#10;2026-12-24: the nine pictures passed several times in a row in CI. Still open: the owner&#39;s approval of the first set.&#10;2026-12-24: the owner approved the new look (see-through flames, iron grate, light inside the flames, darker room, slow camera oval, DAI Studio badge). The nine pictures were replaced to match." dai:agentStatus="done" dai:planRef="task_vbdxpti2">
       <bpmn:incoming>flow_gb7vqpjr</bpmn:incoming>
       <bpmn:outgoing>flow_9fhcjbvb</bpmn:outgoing>
     </bpmn:task>

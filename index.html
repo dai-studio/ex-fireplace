@@ -75,6 +75,57 @@
         outline: 3px solid var(--text);
         outline-offset: 3px;
       }
+      /* The same badge as on the other DAI Studio sites, with the brand's own colours. */
+      #built-with {
+        position: fixed;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(12px, env(safe-area-inset-right));
+        z-index: 20;
+        padding: 5px 12px;
+        border: 1px solid #2b3445;
+        border-radius: 999px;
+        background: #121826;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+        color: #c3c9d4;
+        font:
+          500 12px / 1.2 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+      #built-with b {
+        color: #7b61e8;
+        font-weight: 700;
+      }
+      /* Invisible, but makes the badge easy to tap. */
+      #built-with::after {
+        position: absolute;
+        inset: -11px;
+        content: "";
+      }
+      #built-with:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 2px;
+      }
+      @media (hover: hover) {
+        #built-with:hover {
+          border-color: #7b61e8;
+          background: #161d2e;
+        }
+      }
+      @media (max-width: 560px) {
+        #built-with {
+          top: max(8px, env(safe-area-inset-top));
+          right: max(8px, env(safe-area-inset-right));
+          padding: 4px 10px;
+          font-size: 11px;
+        }
+      }
       .visually-hidden {
         position: absolute;
         width: 1px;
@@ -292,6 +343,9 @@
           <path fill="#E8481F" d="M44 -2L45 -5L48 -5L49 -1L46 0z" />
         </svg>
       </div>
+      <a id="built-with" href="https://dai.studio" target="_blank" rel="noopener"
+        >Built with <b>DAI Studio</b></a
+      >
       <div id="announcer" class="visually-hidden" aria-live="polite"></div>
       <noscript><p class="message">The fire needs JavaScript to burn.</p></noscript>
     </main>
