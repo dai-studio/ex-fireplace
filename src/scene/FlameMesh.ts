@@ -29,6 +29,8 @@ export interface FlameMesh {
   readonly root: Group;
   /** starting values are the approved look; only the development panel changes them */
   readonly tuning: FlameTuning;
+  /** keeps the glow behind the flames inside the stove */
+  enclose(enclosed: boolean): void;
   update(state: Readonly<FireState>, time: number, reducedMotion: boolean): void;
   dispose(): void;
 }
@@ -505,7 +507,12 @@ export function createFlameMesh(seed: number): FlameMesh {
   });
   const glow = new Sprite(glowMaterial);
   glow.position.set(0, 0.4, -0.4);
-  glow.scale.set(3.4, 2.8, 1);
+
+  const enclose = (enclosed: boolean) => {
+    if (enclosed) glow.scale.set(1.6, 1.4, 1);
+    else glow.scale.set(3.4, 2.8, 1);
+  };
+  enclose(false);
 
   // At the undersides of the logs, which lie on the grate.
   flames.position.y = 0.19;
@@ -526,6 +533,7 @@ export function createFlameMesh(seed: number): FlameMesh {
   return {
     root,
     tuning,
+    enclose,
 
     update(state, time, reducedMotion) {
       clock += (time - lastTime) * tuning.speed * (reducedMotion ? REDUCED_SPEED : 1);

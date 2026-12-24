@@ -92,6 +92,10 @@ test.each([
   ['hearth stone', [0.2, 0.065, 0.65], [0, 1, 0]],
   ['wooden floor', [0.3, 0, 1.3], [0, 1, 0]],
   ['front of a pillar', [1, 0.6, 0.43], [0, 0, 1]],
+  ['stove doors', [0.7, 0.5, 0.61], [0, 0, 1]],
+  ['side of the stove', [0.88, 0.5, 0.2], [-1, 0, 0]],
+  ['slab under the stove', [0.3, -0.29, 0.9], [0, 1, 0]],
+  ['wall behind the stove', [1.1, 0.8, -1.1], [0, 0, 1]],
 ] as const)('all light together adds up to within 4%% on the %s', (_name, place, normal) => {
   const state: FireState = { phase: 'burning', intensity: 0.8, sleepAt: null };
   for (const seed of [1, 2, 3]) {

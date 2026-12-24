@@ -1,4 +1,4 @@
-import { type Mesh, Vector3 } from 'three';
+import { Mesh, Vector3 } from 'three';
 import { expect, test } from 'vitest';
 import { createRandom } from '../core/random';
 import {
@@ -10,7 +10,13 @@ import {
   stackLogs,
 } from './HearthScene';
 
-const meshes = (seed: number) => createHearthScene(seed).root.children as Mesh[];
+const meshes = (seed: number) => {
+  const found: Mesh[] = [];
+  createHearthScene(seed).root.traverse((part) => {
+    if (part instanceof Mesh) found.push(part);
+  });
+  return found;
+};
 const corners = (mesh: Mesh) => mesh.geometry.getAttribute('position').array;
 
 test('the same seed builds the same room', () => {
