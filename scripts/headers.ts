@@ -6,6 +6,7 @@ import type { Plugin } from 'vite';
 /**
  * The Cloudflare `_headers` file for a built page. Inline styles are allowed by their hash.
  * `no-transform` keeps Cloudflare from adding its analytics script to the page.
+ * The page itself fetches nothing; `connect-src 'self'` lets Lighthouse read robots.txt from inside it.
  */
 export function createHeaders(html: string): string {
   const hashes = Array.from(
@@ -17,7 +18,7 @@ export function createHeaders(html: string): string {
     "script-src 'self'",
     ["style-src 'self'", ...hashes].join(' '),
     "img-src 'self' data:",
-    "connect-src 'none'",
+    "connect-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
     "frame-ancestors 'none'",
