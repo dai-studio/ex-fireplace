@@ -110,6 +110,16 @@ export function createStone(
 }
 
 /** A log lying along the y axis. */
-export function createLog(radius: number, length: number): BufferGeometry {
-  return new CylinderGeometry(radius * 0.94, radius, length, 9, 3);
+export function createLog(
+  radius: number,
+  length: number,
+  segments = 3,
+  taper = 0.94,
+): BufferGeometry {
+  return new CylinderGeometry(radius * taper, radius, length, 9, segments);
+}
+
+/** A forged bar along the y axis, five-sided. */
+export function createBar(radius: number, length: number): BufferGeometry {
+  return new CylinderGeometry(radius * 0.9, radius, length, 5, 1);
 }

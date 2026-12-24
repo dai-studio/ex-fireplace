@@ -1,4 +1,4 @@
-/** Every string the user can see or hear. index.html repeats `title`, `canvasLabel`, `stillLabel` and `noScript`; a test keeps them equal. */
+/** Every string the user can see or hear. index.html repeats `title`, `canvasLabel`, `stillLabel`, `builtWith`, `maker` and `noScript`; a test keeps them equal. */
 export const strings = {
   title: 'Fireplace',
   canvasLabel: 'A low-poly cartoon fireplace burning in a cosy room',
@@ -32,5 +32,7 @@ export const strings = {
   fallback: "Your browser can't show the animated fire, so here is a still one.",
   lost: 'The fire stopped. Reload to light it again.',
   reload: 'Reload',
+  builtWith: 'Built with',
+  maker: 'DAI Studio',
   noScript: 'The fire needs JavaScript to burn.',
 } as const;

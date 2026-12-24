@@ -2,18 +2,19 @@ import { Color, MathUtils, PerspectiveCamera, Scene, WebGLRenderer } from 'three
 import { palette } from '../palette';
 
 const FIELD_OF_VIEW = 35;
-/** The middle of the fireplace, which reaches from the floor to the top of the mantel. */
-const LOOK_HEIGHT = 0.77;
+/** The middle of the flames, which is also the middle of the window. */
+const LOOK_HEIGHT = 0.57;
 /** The eye is this much higher than the middle, per metre of distance. */
-const EYE_RISE = 0.07;
+const EYE_RISE = 0.08;
 /** Front of the stonework, nearest to the camera. The fireplace is fitted to the window here. */
 const FRONT = 0.45;
-const FIT_HEIGHT = 1.82;
+/** Reaches from the middle of the flames to just above the mantel, and as far down. */
+const FIT_HEIGHT = 2.14;
 /** Mantel included in wide windows; hearth opening and most of the pillars in tall ones. */
 const FIT_WIDTH_WIDE = 3.22;
 const FIT_WIDTH_TALL = 2.4;
-const DRIFT_ANGLE = MathUtils.degToRad(1.5);
-const DRIFT_SECONDS = 40;
+/** The camera follows a slow oval around the fire, wide and low, which shows the depth of the room. */
+export const OVAL = { turn: MathUtils.degToRad(8), rise: 0.045, seconds: 80 } as const;
 
 export interface StageStats {
   triangles: number;
@@ -26,7 +27,7 @@ export interface Stage {
   readonly scene: Scene;
   readonly camera: PerspectiveCamera;
   resize(width: number, height: number, pixelRatio: number): void;
-  /** idle camera drift; still when reduced motion is on */
+  /** moves the camera along its oval; still when reduced motion is on */
   update(time: number, reducedMotion: boolean): void;
   /** compiles shaders ahead of the first render, to avoid a stutter */
   warmUp(): Promise<void>;
@@ -40,9 +41,11 @@ export interface Stage {
 
 /**
  * Moves the camera as close as it can be while the fireplace still fits the window.
- * `angle` orbits around the hearth, in radians.
+ * `phase` is the place on the oval, in radians; without it the camera is in the middle.
  */
-export function placeCamera(camera: PerspectiveCamera, angle: number): void {
+export function placeCamera(camera: PerspectiveCamera, phase?: number): void {
+  const angle = phase === undefined ? 0 : Math.sin(phase) * OVAL.turn;
+  const rise = EYE_RISE + (phase === undefined ? 0 : Math.cos(phase) * OVAL.rise);
   const { aspect } = camera;
   const wide = MathUtils.clamp((aspect - 1) / 0.5, 0, 1);
   const width = MathUtils.lerp(FIT_WIDTH_TALL, FIT_WIDTH_WIDE, wide);
@@ -50,7 +53,7 @@ export function placeCamera(camera: PerspectiveCamera, angle: number): void {
   const distance = FRONT + halfHeight / Math.tan(MathUtils.degToRad(FIELD_OF_VIEW / 2));
   camera.position.set(
     Math.sin(angle) * distance,
-    LOOK_HEIGHT + EYE_RISE * distance,
+    LOOK_HEIGHT + rise * distance,
     Math.cos(angle) * distance,
   );
   camera.lookAt(0, LOOK_HEIGHT, 0);
@@ -71,7 +74,7 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
   const scene = new Scene();
   scene.background = new Color(palette.background);
   const camera = createCamera();
-  let angle = 0;
+  let phase: number | undefined;
 
   return {
     scene,
@@ -82,12 +85,12 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      placeCamera(camera, angle);
+      placeCamera(camera, phase);
     },
 
     update(time, reducedMotion) {
-      angle = reducedMotion ? 0 : Math.sin((time / DRIFT_SECONDS) * Math.PI * 2) * DRIFT_ANGLE;
-      placeCamera(camera, angle);
+      phase = reducedMotion ? undefined : (time / OVAL.seconds) * Math.PI * 2;
+      placeCamera(camera, phase);
     },
 
     async warmUp() {

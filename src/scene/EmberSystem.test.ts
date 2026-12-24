@@ -37,3 +37,23 @@ test('a limit of 0 shows none', () => {
   for (let i = 0; i < 300; i++) embers.update(full, 1 / 60);
   expect(visible(embers)).toBe(0);
 });
+
+test('no ember rises past the top of the hearth opening', () => {
+  const matrix = new Matrix4();
+  const place = new Vector3();
+  const scale = new Vector3();
+  for (const seed of [1, 2, 3]) {
+    const embers = createEmberSystem(seed);
+    let highest = 0;
+    for (let i = 0; i < 3600; i++) {
+      embers.update(full, 1 / 60);
+      for (let n = 0; n < EMBER_POOL; n++) {
+        embers.root.getMatrixAt(n, matrix);
+        if (scale.setFromMatrixScale(matrix).x <= 1e-6) continue;
+        highest = Math.max(highest, place.setFromMatrixPosition(matrix).y);
+      }
+    }
+    expect(highest).toBeGreaterThan(0.8);
+    expect(highest).toBeLessThanOrEqual(1);
+  }
+});
