@@ -38,22 +38,23 @@ npm run dev
 
 ## Changes
 
-Every change goes through a pull request to `main`. GitHub Actions runs all checks on it (`.github/workflows/checks.yml`). Every night, `.github/workflows/nightly.yml` runs the slow measurements and tests the deployed site. To make the checks block a merge, require the check named `All checks` in the branch protection of `main`.
+Every change goes through a pull request to `main`. GitHub Actions runs all checks on it (`.github/workflows/checks.yml`). Every night, `.github/workflows/nightly.yml` runs the slow measurements and tests the deployed site. A rule on GitHub lets nothing into `main` until these checks pass. It names the jobs, so change it when you rename one. Do not add `Workers Builds` to it: Cloudflare builds only `main`, so every pull request would wait for ever.
 
 ## Hosting
 
 The site is static and runs on Cloudflare at https://fireplace.by.dai.studio. `wrangler.jsonc` holds the build command and the domain; the build writes the security and cache headers to `dist/_headers`.
 
 - `npm run preview:cloudflare` builds the site and serves it locally with those headers.
-- `npm run deploy` builds and publishes it. This changes the live site. It needs a Cloudflare login with access to the `dai.studio` zone.
+- Cloudflare Workers Builds publishes every merge to `main` within about a minute. It does not wait for the checks on `main`, only for those on the pull request.
+- `npm run deploy` publishes by hand, if that ever fails. It needs a Cloudflare login with access to the `dai.studio` zone.
 
-If you connect the repository to Workers Builds, leave its build command empty: the deploy command, `npx wrangler deploy`, already builds.
+In the settings of Workers Builds, leave the build command empty: the deploy command, `npx wrangler deploy`, already builds.
 
 ## Releasing
 
-1. Merge the pull requests and wait for the checks on `main` to pass.
-2. Update your copy: `git switch main && git pull`. Then run `npm run soak` and `npm run e2e:long`, or look at last night's results under Actions, Nightly.
-3. `npm run deploy`.
+1. For changes to the fire or the sound, run `npm run soak` and `npm run e2e:long` on the branch first.
+2. Merge the pull request once its checks have passed. This publishes it.
+3. After a minute or two, update your copy: `git switch main && git pull`.
 4. `npm run e2e:live`. If it fails, or the fire does not burn, roll back.
 5. Tag what you released, for example `git tag -s v1.0.0 -m "Version 1.0.0" && git push origin v1.0.0`.
 
@@ -64,7 +65,7 @@ Takes a minute or two, and needs no build. Browsers ask for the page anew on eve
 1. `npx wrangler deployments list` shows the latest releases. Note the version ID of the last good one.
 2. `npx wrangler rollback <version-id> -m "Why"`.
 3. `npm run e2e:live`, and look at the site yourself. A test that is newer than the old version may fail.
-4. Revert or fix the change on `main` through a pull request. Otherwise the next deploy brings the problem back.
+4. Revert or fix the change on `main` through a pull request. Otherwise the next merge brings the problem back.
 
 Without a terminal: Cloudflare dashboard, Workers & Pages, `ex-fireplace`, Deployments, then Rollback next to the version.
 
