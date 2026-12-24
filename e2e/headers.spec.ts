@@ -17,7 +17,7 @@ test('sends the security and cache headers', async ({ request }) => {
     'referrer-policy': 'no-referrer',
     'permissions-policy': 'camera=(), microphone=(), geolocation=()',
     'strict-transport-security': 'max-age=31536000',
-    'cache-control': 'no-cache',
+    'cache-control': 'no-cache, no-transform',
   });
 
   const script = (await page.text()).match(/\/assets\/[^"]+\.js/)?.[0] ?? 'missing';

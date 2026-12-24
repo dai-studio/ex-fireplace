@@ -3,7 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
-/** The Cloudflare `_headers` file for a built page. Inline styles are allowed by their hash. */
+/**
+ * The Cloudflare `_headers` file for a built page. Inline styles are allowed by their hash.
+ * `no-transform` keeps Cloudflare from adding its analytics script to the page.
+ */
 export function createHeaders(html: string): string {
   const hashes = Array.from(
     html.matchAll(/<style>(.*?)<\/style>/gs),
@@ -28,7 +31,7 @@ export function createHeaders(html: string): string {
   Strict-Transport-Security: max-age=31536000
 
 /
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
