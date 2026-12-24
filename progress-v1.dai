@@ -209,7 +209,7 @@
       <bpmn:outgoing>flow_bpcy08sj</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_sk5dh2fv" sourceRef="task_1vb1r23a" targetRef="task_4st6pj4v" />
-    <bpmn:task id="task_45nb8mg7" name="8.2 Verify accessibility" dai:notes="2026-12-24: automated scan, full keyboard pass with a visible focus ring, and reduced motion all pass in three browsers. Still open: a person does the screen reader passes on macOS and Windows." dai:agentStatus="in_progress" dai:planRef="task_hmirg5x0">
+    <bpmn:task id="task_45nb8mg7" name="8.2 Verify accessibility" dai:notes="2026-12-24: automated scan, full keyboard pass with a visible focus ring, and reduced motion all pass in three browsers. Still open: a person does the screen reader passes on macOS and Windows.&#10;2026-12-24: the owner&#39;s scan found too little contrast in the name on the DAI Studio badge (3.98:1, needs 4.5:1). Our scan had left it out as a brand name. The purple is now lighter (#8a73eb, 4.84:1) and the scan covers the whole page." dai:agentStatus="in_progress" dai:planRef="task_hmirg5x0">
       <bpmn:incoming>flow_bpcy08sj</bpmn:incoming>
       <bpmn:outgoing>flow_rmu8s9i0</bpmn:outgoing>
     </bpmn:task>
