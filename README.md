@@ -5,6 +5,7 @@ A low-poly, cartoon-style fireplace to relax beside, in your browser. Built with
 - `design-v1.dai`: what to build
 - `plan-v1.dai`: the steps, in order
 - `progress-v1.dai`: what has been done
+- `TESTING.md`: what people test by hand before a release
 
 ## Getting started
 

@@ -150,12 +150,12 @@
         <bpmn:outgoing>flow_4og2cazq</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_8rhes703" sourceRef="task_a06u3mx7" targetRef="task_vbdxpti2" />
-      <bpmn:task id="task_jbl7cei6" name="4.7 Measure on real devices" dai:notes="Do: record 5 minutes of frame times on both reference devices. If over the limit, cut embers and room detail first, then shadows.&#10;Design: NFR-1 (task_pudna9lo), Budgets are achievable (task_yo53t406), Heat and battery drain (task_2ypzz07a).&#10;Done when: NFR-1 is met and the assumption is marked validated or invalidated." dai:agentStatus="in_progress">
+      <bpmn:task id="task_jbl7cei6" name="4.7 Measure on real devices" dai:notes="Do: record 5 minutes of frame times on both reference devices. If over the limit, cut embers and room detail first, then shadows.&#10;Design: NFR-1 (task_pudna9lo), Budgets are achievable (task_yo53t406), Heat and battery drain (task_2ypzz07a).&#10;Done when: NFR-1 is met and the assumption is marked validated or invalidated." dai:agentStatus="done">
         <bpmn:incoming>flow_4og2cazq</bpmn:incoming>
         <bpmn:outgoing>flow_wa2ebsiy</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_4og2cazq" sourceRef="task_vbdxpti2" targetRef="task_jbl7cei6" />
-      <bpmn:task id="task_fha47p5c" name="4.8 People: first user test" dai:notes="Do: recruit people who resemble the two personas, run T-11 with the silent build, and turn the findings into fixes or design changes.&#10;Design: T-11 (task_pzvfn884), A fire worth sitting beside (task_a4iyj6ll), The background sitter (task_q1m64opb), The evening unwinder (task_wklardod).&#10;Done when: 8 sessions are written up, T-2, T-3 and T-5 pass, and the owner agrees what to change. This completes M2." dai:agentStatus="todo">
+      <bpmn:task id="task_fha47p5c" name="4.8 People: user test" dai:notes="On 2026-12-24 the owner chose one round of 3 to 5 friends instead of this test and 8.7.&#10;Do: follow TESTING.md with the live site, and turn the findings into fixes or design changes.&#10;Design: T-11 (task_pzvfn884), A fire worth sitting beside (task_a4iyj6ll), The background sitter (task_q1m64opb), The evening unwinder (task_wklardod).&#10;Needed by: 8.1.&#10;Done when: 3 to 5 sessions are written up, both user-test targets are met, and the owner agrees what to change. This completes M2." dai:agentStatus="todo">
         <bpmn:incoming>flow_wa2ebsiy</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_wa2ebsiy" sourceRef="task_jbl7cei6" targetRef="task_fha47p5c" />
@@ -176,7 +176,7 @@
         <bpmn:outgoing>flow_7zqz7rd3</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_d3ty9uka" sourceRef="task_za134rmu" targetRef="task_ja96vruw" />
-      <bpmn:task id="task_h5b7hk47" name="5.4 Keep sound while hidden" dai:notes="Do: schedule crackles 3 s ahead from a 1 s timer, keep the simulation updated while hidden, and resume interrupted audio on return.&#10;Design: Sound continues in hidden tabs (task_gf425r06), Browser audio and timer limits (task_ganx2yk6), Pause while hidden (task_5q0snyvc).&#10;Done when: sound plays without gaps for 15 minutes in a hidden tab in Chrome, Firefox and Safari." dai:agentStatus="in_progress">
+      <bpmn:task id="task_h5b7hk47" name="5.4 Keep sound while hidden" dai:notes="Do: schedule crackles 3 s ahead from a 1 s timer, keep the simulation updated while hidden, and resume interrupted audio on return.&#10;Design: Sound continues in hidden tabs (task_gf425r06), Browser audio and timer limits (task_ganx2yk6), Pause while hidden (task_5q0snyvc).&#10;Done when: sound plays without gaps for 15 minutes in a hidden tab in Chrome, Firefox and Safari." dai:agentStatus="done">
         <bpmn:incoming>flow_7zqz7rd3</bpmn:incoming>
         <bpmn:outgoing>flow_bvzjd3n4</bpmn:outgoing>
       </bpmn:task>
@@ -238,7 +238,7 @@
         <bpmn:outgoing>flow_v7kf1fd5</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_zlpszs5x" sourceRef="task_g152gg9m" targetRef="task_m2wdk6tk" />
-      <bpmn:task id="task_7txair12" name="7.4 Rehearse rollback" dai:notes="Do: write a short runbook, release two builds, then return to the first on the live site (there is no staging site). Set up the external uptime check.&#10;Design: Production (task_703ko1zs).&#10;Done when: rollback takes under 5 minutes, and a simulated outage raises an alert." dai:agentStatus="in_progress">
+      <bpmn:task id="task_7txair12" name="7.4 Rehearse rollback" dai:notes="Do: write a short runbook, release two builds, then return to the first on the live site (there is no staging site). Set up the external uptime check.&#10;Design: Production (task_703ko1zs).&#10;Done when: rollback takes under 5 minutes, and a simulated outage raises an alert." dai:agentStatus="done">
         <bpmn:incoming>flow_v7kf1fd5</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_v7kf1fd5" sourceRef="task_m2wdk6tk" targetRef="task_7txair12" />
@@ -246,10 +246,10 @@
     <bpmn:subProcess id="task_jti4fz3i" name="Stage 8. Final verification (M4)" dai:notes="Tune first, then measure. Any later change to visuals, motion or sound repeats the checks it affects.">
       <bpmn:incoming>flow_oyh1uyrn</bpmn:incoming>
       <bpmn:outgoing>flow_vpjddwi1</bpmn:outgoing>
-      <bpmn:task id="task_rpi0826a" name="8.1 Owner: final tuning" dai:notes="Do: tune flame, room, light, sound and interface together on staging, using the first user test. Update changed values in the design and approve new T-5 images.&#10;Design: Art direction (task_5tcmku8a).&#10;Done when: the owner approves, T-5 passes and visuals and sound are frozen." dai:agentStatus="todo">
+      <bpmn:task id="task_rpi0826a" name="8.1 Owner: final tuning" dai:notes="Do: tune flame, room, light, sound and interface together on the live site, using the user test (4.8). Update changed values in the design and approve new T-5 images.&#10;Design: Art direction (task_5tcmku8a).&#10;Done when: the owner approves, T-5 passes and visuals and sound are frozen." dai:agentStatus="todo">
         <bpmn:outgoing>flow_z6splzpe</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_hmirg5x0" name="8.2 Verify accessibility" dai:notes="Do: run the automated scan, full keyboard pass and reduced-motion check. A person does the screen reader passes on macOS and Windows.&#10;Design: T-7 (task_zvb5d3xe), NFR-4 (task_piym497d).&#10;Done when: these parts of T-7 pass." dai:agentStatus="in_progress">
+      <bpmn:task id="task_hmirg5x0" name="8.2 Verify accessibility" dai:notes="Do: run the automated scan, full keyboard pass and reduced-motion check. A person does the screen reader passes on macOS and Windows, following TESTING.md.&#10;Design: T-7 (task_zvb5d3xe), NFR-4 (task_piym497d).&#10;Done when: these parts of T-7 pass." dai:agentStatus="in_progress">
         <bpmn:incoming>flow_z6splzpe</bpmn:incoming>
         <bpmn:outgoing>flow_bz05yjud</bpmn:outgoing>
       </bpmn:task>
@@ -259,7 +259,7 @@
         <bpmn:outgoing>flow_rvu2a3gz</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_bz05yjud" sourceRef="task_hmirg5x0" targetRef="task_sbsw7o9n" />
-      <bpmn:task id="task_8roaa04t" name="8.4 Verify performance" dai:notes="Do: run all of T-8 on staging with both reference devices.&#10;Design: T-8 (task_hbsfcjp5), NFR-1 (task_pudna9lo), NFR-2 (task_drlzroyz).&#10;Done when: every limit is met and the results are recorded." dai:agentStatus="in_progress">
+      <bpmn:task id="task_8roaa04t" name="8.4 Verify performance" dai:notes="Do: run all of T-8 on staging with both reference devices.&#10;Design: T-8 (task_hbsfcjp5), NFR-1 (task_pudna9lo), NFR-2 (task_drlzroyz).&#10;Done when: every limit is met and the results are recorded." dai:agentStatus="done">
         <bpmn:incoming>flow_rvu2a3gz</bpmn:incoming>
         <bpmn:outgoing>flow_q4clk2mm</bpmn:outgoing>
       </bpmn:task>
@@ -269,12 +269,12 @@
         <bpmn:outgoing>flow_8t67b9qu</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_q4clk2mm" sourceRef="task_8roaa04t" targetRef="task_tr18rw6w" />
-      <bpmn:task id="task_u43pt3y6" name="8.6 People: check every browser" dai:notes="Do: go through the core journey by hand on every browser in NFR-7, using real iOS and Android devices. Include full screen, audible sound, rotation and screen lock.&#10;Design: NFR-7 (task_pocn2rbr), T-4 (task_kynyapw1), Browser audio and timer limits (task_ganx2yk6).&#10;Done when: results are recorded and no critical or high issue is open." dai:agentStatus="todo">
+      <bpmn:task id="task_u43pt3y6" name="8.6 People: check every browser" dai:notes="Do: go through the core journey by hand on every browser in NFR-7, using real iOS and Android devices, following TESTING.md. Include full screen, audible sound, rotation and screen lock. Include a mid-range Android phone and a laptop slower than the reference one.&#10;Design: NFR-7 (task_pocn2rbr), T-4 (task_kynyapw1), Browser audio and timer limits (task_ganx2yk6).&#10;Done when: results are recorded and no critical or high issue is open." dai:agentStatus="todo">
         <bpmn:incoming>flow_8t67b9qu</bpmn:incoming>
         <bpmn:outgoing>flow_coqxkh0e</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_8t67b9qu" sourceRef="task_tr18rw6w" targetRef="task_u43pt3y6" />
-      <bpmn:task id="task_6in02bxb" name="8.7 People: final user test" dai:notes="Do: run T-11 again with new participants on staging.&#10;Design: T-11 (task_pzvfn884), A fire worth sitting beside (task_a4iyj6ll).&#10;Done when: both user-test targets are met." dai:agentStatus="todo">
+      <bpmn:task id="task_6in02bxb" name="8.7 People: final user test" dai:notes="Skipped by decision of the owner on 2026-12-24: one round of 3 to 5 friends in step 4.8 replaces both user tests.&#10;Design: T-11 (task_pzvfn884), A fire worth sitting beside (task_a4iyj6ll)." dai:agentStatus="skipped">
         <bpmn:incoming>flow_coqxkh0e</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_coqxkh0e" sourceRef="task_u43pt3y6" targetRef="task_6in02bxb" />
