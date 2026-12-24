@@ -186,8 +186,13 @@
     <bpmn:sequenceFlow id="flow_beqhpsao" sourceRef="task_46rl2490" targetRef="task_50dw27q1" />
     <bpmn:task id="task_4rhlue4h" name="6.7 Test the core journey" dai:notes="T-4 and all of T-6 are automated and pass locally in Chromium, Firefox and WebKit. Still to do: run them in CI, which waits for 0.3, and the hand checks of full screen and sound on real devices." dai:agentStatus="in_progress" dai:planRef="task_0w8i3re5">
       <bpmn:incoming>flow_er4r2moa</bpmn:incoming>
+      <bpmn:outgoing>flow_aputf05c</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_er4r2moa" sourceRef="task_50dw27q1" targetRef="task_4rhlue4h" />
+    <bpmn:task id="task_5pd85qie" name="7.2 Add headers and caching" dai:notes="wrangler.jsonc added for fireplace.by.dai.studio (Wrangler does not read YAML). The build writes the headers and cache rules; the production browser tests now run on Cloudflare&#39;s local server and pass with every header and no policy violations. Still to do: check on a deployed site. Nothing has been deployed." dai:agentStatus="in_progress" dai:planRef="task_g152gg9m">
+      <bpmn:incoming>flow_aputf05c</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_aputf05c" sourceRef="task_4rhlue4h" targetRef="task_5pd85qie" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
@@ -453,6 +458,13 @@
       <bpmndi:BPMNEdge id="flow_er4r2moa_di" bpmnElement="flow_er4r2moa">
         <di:waypoint x="728" y="660" />
         <di:waypoint x="808" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_5pd85qie_di" bpmnElement="task_5pd85qie">
+        <dc:Bounds x="988" y="620" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_aputf05c_di" bpmnElement="flow_aputf05c">
+        <di:waypoint x="908" y="660" />
+        <di:waypoint x="988" y="660" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
