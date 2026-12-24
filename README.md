@@ -1,0 +1,45 @@
+# Virtual fireplace
+
+A low-poly, cartoon-style fireplace to relax beside, in your browser. Built with TypeScript, three.js and WebGL 2.
+
+- `design-v1.dai`: what to build
+- `plan-v1.dai`: the steps, in order
+- `progress-v1.dai`: what has been done
+
+## Getting started
+
+Needs Node.js 24 or newer.
+
+```sh
+npm ci
+npx playwright install chromium firefox webkit
+npm run dev
+```
+
+## Commands
+
+| Command                 | Does                                                                 |
+| ----------------------- | -------------------------------------------------------------------- |
+| `npm run dev`           | Start the development server                                         |
+| `npm run check`         | Run every check below, in order; run it before each change is merged |
+| `npm run typecheck`     | Check types                                                          |
+| `npm run lint`          | Check style and lint rules (`npm run format` fixes what it can)      |
+| `npm test`              | Run unit tests                                                       |
+| `npm run build`         | Build the static site into `dist/`                                   |
+| `npm run size`          | Check the built files against the download limits                    |
+| `npm run e2e`           | Build, then test in Chromium, Firefox and WebKit                     |
+| `npm run e2e:approve`   | Replace the approved pictures after an intended change of look       |
+| `npm run audit:runtime` | Check shipped dependencies for known vulnerabilities                 |
+
+## Measuring speed on a device
+
+1. Run `npm run build:test`, then `npm run preview -- --outDir dist-test --host`.
+2. On the device, open the network address it prints, with `/?measure=300` added.
+3. Keep the page in view for 5 minutes. The frame times then appear on the page.
+
+## Layout
+
+- `src/core`: state and coordination
+- `src/scene`: everything drawn with three.js
+- `src/audio`, `src/ui`: sound and controls
+- `e2e`: browser tests

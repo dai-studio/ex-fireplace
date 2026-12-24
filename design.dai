@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:dai="https://dai.studio/schema/dai/1.0" id="Definitions_1" targetNamespace="https://dai.studio/workflow">
+  <bpmn:process id="Process_1" name="Untitled Workflow" isExecutable="false">
+    <bpmn:extensionElements>
+      <dai:workflowMeta description="" version="0.1.0">
+        <dai:taskTypeEntry type="dai.types.software.dependency" stepType="dependency" description="An external library, package, service, API, or resource the project relies on. Documents the source, version, type, and license for dependency management and compliance." />
+        <dai:taskTypeEntry type="dai.types.ai.context" stepType="context" description="Background knowledge, grounding data, or reference material that informs downstream steps. Does not produce output itself — it shapes how the AI reasons." />
+      </dai:workflowMeta>
+    </bpmn:extensionElements>
+    <bpmn:task id="task_yoec9f4w" name="WebGL" dai:type="dai.types.software.dependency" dai:stepType="dependency" />
+    <bpmn:task id="task_393tfx34" name="TypeScript" dai:type="dai.types.software.dependency" dai:stepType="dependency" />
+    <bpmn:task id="task_u6d6d9vg" name="threejs" dai:type="dai.types.software.dependency" dai:stepType="dependency" />
+    <bpmn:task id="task_3p6be06x" name="Fireplace" dai:type="dai.types.ai.context" dai:stepType="context" dai:content="Build a virtual fireplace in WebGL. design and animation should be low-polygon and cartoon-like yet warm and inviting. Make it a relaxing experience, a fireplace in your web browser to relax besides." />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="task_yoec9f4w_di" bpmnElement="task_yoec9f4w">
+        <dc:Bounds x="-145" y="-156" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_393tfx34_di" bpmnElement="task_393tfx34">
+        <dc:Bounds x="-22" y="-154" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_u6d6d9vg_di" bpmnElement="task_u6d6d9vg">
+        <dc:Bounds x="107" y="-154" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_3p6be06x_di" bpmnElement="task_3p6be06x">
+        <dc:Bounds x="-140" y="-44" width="100" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

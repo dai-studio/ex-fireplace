@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fireplace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A low-poly fireplace to relax beside, in your browser." />
+    <meta name="theme-color" content="#1A1014" />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23E8481F' d='M8 0l5 8-2 7H5L3 9z'/%3E%3Cpath fill='%23FFC247' d='M8 6l3 5-2 4H7l-2-3z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --background: #1a1014;
+        --text: #ffe9d0;
+        --panel: #241619;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--background);
+        color: var(--text);
+        font: 1rem / 1.5 system-ui, sans-serif;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+      }
+      #fire {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      #fire.lit {
+        opacity: 1;
+      }
+      #fire[hidden] {
+        display: none;
+      }
+      #still svg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .message {
+        position: fixed;
+        inset: auto 1rem max(1rem, env(safe-area-inset-bottom));
+        width: fit-content;
+        margin: 0 auto;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        background: var(--panel);
+        text-align: center;
+      }
+      .message button {
+        min-height: 2.75rem;
+        margin-left: 0.75rem;
+        padding: 0 1.25rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: var(--text);
+        color: var(--background);
+        font: inherit;
+        cursor: pointer;
+      }
+      .message button:focus-visible {
+        outline: 3px solid var(--text);
+        outline-offset: 3px;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    </style>
+    <noscript>
+      <style>
+        #still {
+          display: block;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <main>
+      <h1 class="visually-hidden">Fireplace</h1>
+      <div id="stage">
+        <canvas
+          id="fire"
+          role="img"
+          aria-label="A low-poly cartoon fireplace burning in a cosy room"
+        ></canvas>
+      </div>
+      <div id="still" hidden>
+        <svg viewBox="-161 -168 322 182" role="img" aria-label="A still drawing of a low-poly fireplace">
+          <defs>
+            <radialGradient id="still-glow">
+              <stop offset="0" stop-color="#FFB070" stop-opacity="0.38" />
+              <stop offset="0.35" stop-color="#E8481F" stop-opacity="0.08" />
+              <stop offset="1" stop-color="#1A1014" stop-opacity="0.8" />
+            </radialGradient>
+          </defs>
+          <path fill="#4A2C2F" d="M-3000 -3000L3000 -3000L3000 0L-3000 0z" />
+          <path fill="#5A3420" d="M-3000 -14L3000 -14L3000 0L-3000 0z" />
+          <path fill="#5A3420" d="M-3000 0L3000 0L3000 3000L-3000 3000z" />
+          <path fill="#1A1014" opacity="0.6" d="M-3000 9L3000 9L3000 10L-3000 10z" />
+          <path fill="#1A1014" opacity="0.6" d="M-3000 20L3000 20L3000 21L-3000 21z" />
+          <path fill="#1A1014" opacity="0.6" d="M-3000 36L3000 36L3000 37L-3000 37z" />
+          <path fill="#1A1014" opacity="0.6" d="M-3000 60L3000 60L3000 61L-3000 61z" />
+          <path fill="#241619" d="M-128 -142L128 -142L128 0L-128 0z" />
+          <path fill="#1A1014" d="M-80 -110L80 -110L80 0L-80 0z" />
+          <path fill="#5B4746" opacity="0.2" d="M-61 -105L-33 -105L-33 -90L-61 -90z" />
+          <path fill="#5B4746" opacity="0.12" d="M-30 -105L-2 -105L-2 -90L-30 -90z" />
+          <path fill="#5B4746" opacity="0.12" d="M1 -105L29 -105L29 -90L1 -90z" />
+          <path fill="#5B4746" opacity="0.2" d="M32 -105L60 -105L60 -90L32 -90z" />
+          <path fill="#5B4746" opacity="0.4" d="M-61 -88L-43 -88L-43 -73L-61 -73z" />
+          <path fill="#5B4746" opacity="0.2" d="M-40 -88L-12 -88L-12 -73L-40 -73z" />
+          <path fill="#5B4746" opacity="0.2" d="M-9 -88L19 -88L19 -73L-9 -73z" />
+          <path fill="#5B4746" opacity="0.2" d="M22 -88L50 -88L50 -73L22 -73z" />
+          <path fill="#5B4746" opacity="0.4" d="M53 -88L61 -88L61 -73L53 -73z" />
+          <path fill="#5B4746" opacity="0.65" d="M-61 -71L-33 -71L-33 -56L-61 -56z" />
+          <path fill="#5B4746" opacity="0.35" d="M-30 -71L-2 -71L-2 -56L-30 -56z" />
+          <path fill="#5B4746" opacity="0.35" d="M1 -71L29 -71L29 -56L1 -56z" />
+          <path fill="#5B4746" opacity="0.65" d="M32 -71L60 -71L60 -56L32 -56z" />
+          <path fill="#5B4746" opacity="0.75" d="M-61 -54L-43 -54L-43 -39L-61 -39z" />
+          <path fill="#5B4746" opacity="0.55" d="M-40 -54L-12 -54L-12 -39L-40 -39z" />
+          <path fill="#5B4746" opacity="0.55" d="M-9 -54L19 -54L19 -39L-9 -39z" />
+          <path fill="#5B4746" opacity="0.55" d="M22 -54L50 -54L50 -39L22 -39z" />
+          <path fill="#5B4746" opacity="0.75" d="M53 -54L61 -54L61 -39L53 -39z" />
+          <path fill="#5B4746" opacity="0.8" d="M-61 -37L-33 -37L-33 -22L-61 -22z" />
+          <path fill="#5B4746" opacity="0.7" d="M-30 -37L-2 -37L-2 -22L-30 -22z" />
+          <path fill="#5B4746" opacity="0.7" d="M1 -37L29 -37L29 -22L1 -22z" />
+          <path fill="#5B4746" opacity="0.8" d="M32 -37L60 -37L60 -22L32 -22z" />
+          <path fill="#5B4746" opacity="0.8" d="M-61 -20L-43 -20L-43 -5L-61 -5z" />
+          <path fill="#5B4746" opacity="0.7" d="M-40 -20L-12 -20L-12 -5L-40 -5z" />
+          <path fill="#5B4746" opacity="0.7" d="M-9 -20L19 -20L19 -5L-9 -5z" />
+          <path fill="#5B4746" opacity="0.7" d="M22 -20L50 -20L50 -5L22 -5z" />
+          <path fill="#5B4746" opacity="0.8" d="M53 -20L61 -20L61 -5L53 -5z" />
+          <path fill="#5B4746" opacity="0.2" d="M-80 -109L-64 -103L-64 -89L-80 -93z" />
+          <path fill="#5B4746" opacity="0.35" d="M-80 -91L-64 -86L-64 -72L-80 -75z" />
+          <path fill="#5B4746" opacity="0.55" d="M-80 -72L-64 -69L-64 -55L-80 -56z" />
+          <path fill="#5B4746" opacity="0.7" d="M-80 -54L-64 -52L-64 -38L-80 -38z" />
+          <path fill="#5B4746" opacity="0.8" d="M-80 -36L-64 -35L-64 -21L-80 -20z" />
+          <path fill="#5B4746" opacity="0.85" d="M-80 -18L-64 -18L-64 -4L-80 -2z" />
+          <path fill="#5B4746" opacity="0.2" d="M80 -109L64 -103L64 -89L80 -93z" />
+          <path fill="#5B4746" opacity="0.35" d="M80 -91L64 -86L64 -72L80 -75z" />
+          <path fill="#5B4746" opacity="0.55" d="M80 -72L64 -69L64 -55L80 -56z" />
+          <path fill="#5B4746" opacity="0.7" d="M80 -54L64 -52L64 -38L80 -38z" />
+          <path fill="#5B4746" opacity="0.8" d="M80 -36L64 -35L64 -21L80 -20z" />
+          <path fill="#5B4746" opacity="0.85" d="M80 -18L64 -18L64 -4L80 -2z" />
+          <path fill="#1A1014" opacity="0.6" d="M-62 -108L62 -108L58 -92L50 -96L42 -78L34 -70L28 -50L24 -20L-22 -20L-30 -48L-33 -66L-45 -76L-49 -94L-59 -90z" />
+          <path fill="#5B4746" d="M-124 -106L-109 -107L-107 -104L-105 -91L-109 -89L-124 -88L-126 -91L-127 -104z" />
+          <path fill="#FFB070" opacity="0.14" d="M-124 -106L-109 -107L-107 -104L-119 -98L-127 -104z" />
+          <path fill="#1A1014" opacity="0.18" d="M-105 -91L-109 -89L-124 -88L-119 -98z" />
+          <path fill="#8A6F68" d="M-100 -108L-84 -107L-80 -104L-82 -91L-84 -88L-100 -87L-102 -91L-103 -104z" />
+          <path fill="#FFB070" opacity="0.14" d="M-100 -108L-84 -107L-80 -104L-93 -96L-103 -104z" />
+          <path fill="#1A1014" opacity="0.18" d="M-82 -91L-84 -88L-100 -87L-93 -96z" />
+          <path fill="#8A6F68" d="M-124 -85L-84 -86L-81 -82L-81 -69L-84 -66L-124 -66L-126 -69L-128 -82z" />
+          <path fill="#FFB070" opacity="0.14" d="M-124 -85L-84 -86L-81 -82L-103 -77L-128 -82z" />
+          <path fill="#1A1014" opacity="0.18" d="M-81 -69L-84 -66L-124 -66L-103 -77z" />
+          <path fill="#8A6F68" d="M-124 -63L-109 -64L-107 -60L-106 -47L-109 -43L-124 -44L-127 -47L-127 -60z" />
+          <path fill="#FFB070" opacity="0.14" d="M-124 -63L-109 -64L-107 -60L-117 -55L-127 -60z" />
+          <path fill="#1A1014" opacity="0.18" d="M-106 -47L-109 -43L-124 -44L-117 -55z" />
+          <path fill="#8A6F68" d="M-100 -62L-84 -63L-81 -60L-81 -47L-84 -43L-100 -43L-103 -47L-102 -60z" />
+          <path fill="#FFB070" opacity="0.14" d="M-100 -62L-84 -63L-81 -60L-95 -54L-102 -60z" />
+          <path fill="#1A1014" opacity="0.18" d="M-81 -47L-84 -43L-100 -43L-95 -54z" />
+          <path fill="#5B4746" d="M-124 -42L-84 -41L-82 -38L-80 -25L-84 -21L-124 -22L-126 -25L-127 -38z" />
+          <path fill="#FFB070" opacity="0.14" d="M-124 -42L-84 -41L-82 -38L-101 -32L-127 -38z" />
+          <path fill="#1A1014" opacity="0.18" d="M-80 -25L-84 -21L-124 -22L-101 -32z" />
+          <path fill="#8A6F68" d="M-124 -18L-109 -20L-107 -16L-106 -3L-109 1L-124 -1L-126 -3L-127 -16z" />
+          <path fill="#FFB070" opacity="0.14" d="M-124 -18L-109 -20L-107 -16L-116 -9L-127 -16z" />
+          <path fill="#1A1014" opacity="0.18" d="M-106 -3L-109 1L-124 -1L-116 -9z" />
+          <path fill="#5B4746" d="M-100 -19L-84 -19L-80 -16L-82 -3L-84 0L-100 -1L-104 -3L-104 -16z" />
+          <path fill="#FFB070" opacity="0.14" d="M-100 -19L-84 -19L-80 -16L-90 -12L-104 -16z" />
+          <path fill="#1A1014" opacity="0.18" d="M-82 -3L-84 0L-100 -1L-90 -12z" />
+          <path fill="#8A6F68" d="M84 -107L124 -106L127 -104L126 -91L124 -88L84 -88L80 -91L81 -104z" />
+          <path fill="#FFB070" opacity="0.14" d="M84 -107L124 -106L127 -104L105 -97L81 -104z" />
+          <path fill="#1A1014" opacity="0.18" d="M126 -91L124 -88L84 -88L105 -97z" />
+          <path fill="#5B4746" d="M84 -84L99 -85L102 -82L101 -69L99 -67L84 -65L80 -69L82 -82z" />
+          <path fill="#FFB070" opacity="0.14" d="M84 -84L99 -85L102 -82L89 -77L82 -82z" />
+          <path fill="#1A1014" opacity="0.18" d="M101 -69L99 -67L84 -65L89 -77z" />
+          <path fill="#8A6F68" d="M108 -85L124 -85L127 -82L128 -69L124 -65L108 -66L106 -69L106 -82z" />
+          <path fill="#FFB070" opacity="0.14" d="M108 -85L124 -85L127 -82L113 -74L106 -82z" />
+          <path fill="#1A1014" opacity="0.18" d="M128 -69L124 -65L108 -66L113 -74z" />
+          <path fill="#8A6F68" d="M84 -62L124 -63L127 -60L126 -47L124 -43L84 -45L80 -47L81 -60z" />
+          <path fill="#FFB070" opacity="0.14" d="M84 -62L124 -63L127 -60L99 -55L81 -60z" />
+          <path fill="#1A1014" opacity="0.18" d="M126 -47L124 -43L84 -45L99 -55z" />
+          <path fill="#8A6F68" d="M84 -42L99 -41L102 -38L103 -25L99 -21L84 -23L81 -25L81 -38z" />
+          <path fill="#FFB070" opacity="0.14" d="M84 -42L99 -41L102 -38L92 -30L81 -38z" />
+          <path fill="#1A1014" opacity="0.18" d="M103 -25L99 -21L84 -23L92 -30z" />
+          <path fill="#8A6F68" d="M108 -41L124 -42L128 -38L128 -25L124 -22L108 -22L104 -25L104 -38z" />
+          <path fill="#FFB070" opacity="0.14" d="M108 -41L124 -42L128 -38L115 -33L104 -38z" />
+          <path fill="#1A1014" opacity="0.18" d="M128 -25L124 -22L108 -22L115 -33z" />
+          <path fill="#8A6F68" d="M84 -20L124 -20L128 -16L127 -3L124 -1L84 0L80 -3L81 -16z" />
+          <path fill="#FFB070" opacity="0.14" d="M84 -20L124 -20L128 -16L111 -8L81 -16z" />
+          <path fill="#1A1014" opacity="0.18" d="M127 -3L124 -1L84 0L111 -8z" />
+          <path fill="#5B4746" d="M-122 -140L-97 -141L-93 -136L-93 -117L-97 -111L-122 -112L-126 -117L-127 -136z" />
+          <path fill="#FFB070" opacity="0.14" d="M-122 -140L-97 -141L-93 -136L-113 -125L-127 -136z" />
+          <path fill="#1A1014" opacity="0.18" d="M-93 -117L-97 -111L-122 -112L-113 -125z" />
+          <path fill="#8A6F68" d="M-85 -140L-61 -140L-55 -136L-55 -117L-61 -111L-85 -112L-90 -117L-91 -136z" />
+          <path fill="#FFB070" opacity="0.14" d="M-85 -140L-61 -140L-55 -136L-78 -131L-91 -136z" />
+          <path fill="#1A1014" opacity="0.18" d="M-55 -117L-61 -111L-85 -112L-78 -131z" />
+          <path fill="#5B4746" d="M-49 -141L-24 -141L-19 -136L-18 -117L-24 -112L-49 -111L-52 -117L-52 -136z" />
+          <path fill="#FFB070" opacity="0.14" d="M-49 -141L-24 -141L-19 -136L-38 -129L-52 -136z" />
+          <path fill="#1A1014" opacity="0.18" d="M-18 -117L-24 -112L-49 -111L-38 -129z" />
+          <path fill="#8A6F68" d="M-12 -141L12 -142L17 -135L18 -114L12 -107L-12 -107L-17 -114L-17 -135z" />
+          <path fill="#FFB070" opacity="0.14" d="M-12 -141L12 -142L17 -135L3 -129L-17 -135z" />
+          <path fill="#1A1014" opacity="0.18" d="M18 -114L12 -107L-12 -107L3 -129z" />
+          <path fill="#5B4746" d="M24 -140L49 -140L55 -136L55 -117L49 -112L24 -113L20 -117L19 -136z" />
+          <path fill="#FFB070" opacity="0.14" d="M24 -140L49 -140L55 -136L40 -124L19 -136z" />
+          <path fill="#1A1014" opacity="0.18" d="M55 -117L49 -112L24 -113L40 -124z" />
+          <path fill="#8A6F68" d="M61 -141L85 -141L92 -136L91 -117L85 -113L61 -113L55 -117L57 -136z" />
+          <path fill="#FFB070" opacity="0.14" d="M61 -141L85 -141L92 -136L76 -130L57 -136z" />
+          <path fill="#1A1014" opacity="0.18" d="M91 -117L85 -113L61 -113L76 -130z" />
+          <path fill="#5B4746" d="M97 -140L122 -140L128 -136L127 -117L122 -112L97 -113L91 -117L94 -136z" />
+          <path fill="#FFB070" opacity="0.14" d="M97 -140L122 -140L128 -136L111 -127L94 -136z" />
+          <path fill="#1A1014" opacity="0.18" d="M127 -117L122 -112L97 -113L111 -127z" />
+          <path fill="#7A4526" d="M-146 -156L-60 -157L40 -156L146 -157L145 -144L130 -141L-130 -141L-145 -144z" />
+          <path fill="#C98F56" opacity="0.35" d="M-146 -156L-60 -157L40 -156L146 -157L146 -154L-146 -153z" />
+          <path fill="#C98F56" d="M161 -24L171 -23L178 -17L177 -7L171 0L161 -1L154 -7L155 -17z" />
+          <path fill="#5A3420" opacity="0.25" d="M161 -24L171 -23L178 -17L166 -12z" />
+          <path fill="#C98F56" d="M186 -24L196 -23L203 -17L202 -7L196 0L186 -1L179 -7L180 -17z" />
+          <path fill="#5A3420" opacity="0.25" d="M186 -24L196 -23L203 -17L191 -12z" />
+          <path fill="#C98F56" d="M211 -24L221 -23L228 -17L227 -7L221 0L211 -1L204 -7L205 -17z" />
+          <path fill="#5A3420" opacity="0.25" d="M211 -24L221 -23L228 -17L216 -12z" />
+          <path fill="#C98F56" d="M173 -45L183 -44L190 -38L189 -28L183 -21L173 -22L166 -28L167 -38z" />
+          <path fill="#5A3420" opacity="0.25" d="M173 -45L183 -44L190 -38L178 -33z" />
+          <path fill="#C98F56" d="M198 -45L208 -44L215 -38L214 -28L208 -21L198 -22L191 -28L192 -38z" />
+          <path fill="#5A3420" opacity="0.25" d="M198 -45L208 -44L215 -38L203 -33z" />
+          <path fill="#C98F56" d="M186 -66L196 -65L203 -59L202 -49L196 -42L186 -43L179 -49L180 -59z" />
+          <path fill="#5A3420" opacity="0.25" d="M186 -66L196 -65L203 -59L191 -54z" />
+          <path fill="#8A6F68" d="M-131 -4L-89 -4L-94 6L-139 6z" />
+          <path fill="#5B4746" d="M-139 6L-94 6L-95 12L-138 12z" />
+          <path fill="#8A6F68" d="M-87 -4L-45 -4L-48 6L-92 6z" />
+          <path fill="#5B4746" d="M-92 6L-48 6L-49 12L-91 12z" />
+          <path fill="#8A6F68" d="M-43 -4L-1 -4L-1 6L-46 6z" />
+          <path fill="#5B4746" d="M-46 6L-1 6L-2 12L-45 12z" />
+          <path fill="#8A6F68" d="M1 -4L43 -4L46 6L1 6z" />
+          <path fill="#5B4746" d="M1 6L46 6L45 12L2 12z" />
+          <path fill="#8A6F68" d="M45 -4L87 -4L92 6L48 6z" />
+          <path fill="#5B4746" d="M48 6L92 6L91 12L49 12z" />
+          <path fill="#8A6F68" d="M89 -4L131 -4L139 6L94 6z" />
+          <path fill="#5B4746" d="M94 6L139 6L138 12L95 12z" />
+          <rect x="-3000" y="-3000" width="6000" height="6000" fill="#1A1014" opacity="0.18" />
+          <circle cy="-35" r="330" fill="url(#still-glow)" />
+          <path fill="#1A1014" opacity="0.8" fill-rule="evenodd" d="M-3000-3000H3000V3000H-3000zM-330-35a330 330 0 0 0 660 0a330 330 0 0 0-660 0z" />
+          <path fill="#E8481F" d="M-47 -12C-49 -29 -36 -35 -37 -54C-31 -37 -15 -29 -17 -12z" />
+          <path fill="#E8481F" d="M18 -12C16 -28 31 -34 39 -52C40 -36 50 -28 48 -12z" />
+          <path fill="#E8481F" d="M-33 -12C-36 -38 -19 -48 -20 -78C-13 -52 8 -38 5 -12z" />
+          <path fill="#E8481F" d="M-3 -12C-6 -36 14 -45 25 -72C26 -48 38 -36 35 -12z" />
+          <path fill="#E8481F" d="M-20 -12C-23 -32 -4 -40 2 -62C6 -42 23 -32 20 -12z" />
+          <path fill="#FF8A2B" d="M-44 -12C-46 -25 -35 -30 -36 -44C-31 -31 -18 -25 -20 -12z" />
+          <path fill="#FF8A2B" d="M21 -12C19 -24 32 -29 38 -42C39 -30 47 -24 45 -12z" />
+          <path fill="#FF8A2B" d="M-29 -12C-31 -32 -18 -40 -19 -62C-13 -42 3 -32 1 -12z" />
+          <path fill="#FF8A2B" d="M1 -12C-1 -30 14 -37 23 -58C24 -39 33 -30 31 -12z" />
+          <path fill="#FF8A2B" d="M-16 -12C-18 -27 -3 -33 2 -50C5 -35 18 -27 16 -12z" />
+          <path fill="#FFC247" d="M-41 -12C-42 -21 -34 -24 -35 -34C-31 -25 -22 -21 -23 -12z" />
+          <path fill="#FFC247" d="M24 -12C23 -20 32 -23 36 -33C37 -24 43 -20 42 -12z" />
+          <path fill="#FFC247" d="M-25 -12C-27 -26 -17 -31 -17 -46C-13 -33 -1 -26 -3 -12z" />
+          <path fill="#FFC247" d="M5 -12C3 -24 15 -29 21 -43C22 -31 29 -24 27 -12z" />
+          <path fill="#FFC247" d="M-12 -12C-13 -22 -2 -26 1 -38C4 -28 13 -22 12 -12z" />
+          <path fill="#FFF1B8" d="M-9 -12C-10 -19 -3 -21 -1 -29C1 -22 8 -19 7 -12z" />
+          <path fill="#5A3420" d="M-65 -14L-25 -41L-19 -31L-59 -4z" />
+          <path fill="#7A4526" opacity="0.8" d="M-65 -14L-25 -41L-22 -36L-62 -9z" />
+          <path fill="#5A3420" d="M65 -14L27 -39L21 -29L59 -4z" />
+          <path fill="#7A4526" opacity="0.8" d="M65 -14L27 -39L24 -34L62 -9z" />
+          <path fill="#5A3420" d="M-58 -18L56 -19L56 -3L-58 -2z" />
+          <path fill="#7A4526" opacity="0.8" d="M-58 -18L56 -19L56 -11L-58 -10z" />
+          <path fill="#FF8A2B" d="M-47 -2L-45 -6L-42 -5L-41 -1L-44 0z" />
+          <path fill="#FFC247" d="M-40 -2L-38 -6L-35 -5L-35 -1L-37 0z" />
+          <path fill="#FFC247" d="M-35 -2L-33 -6L-30 -6L-29 -1L-32 0z" />
+          <path fill="#FF8A2B" d="M-27 -2L-25 -6L-22 -5L-21 -1L-24 0z" />
+          <path fill="#C98F56" d="M-21 -2L-19 -7L-15 -6L-14 -1L-17 0z" />
+          <path fill="#C98F56" d="M-11 -2L-9 -7L-5 -6L-4 -1L-7 0z" />
+          <path fill="#FF8A2B" d="M-3 -2L-1 -7L3 -6L5 -1L1 0z" />
+          <path fill="#E8481F" d="M4 -2L6 -6L9 -6L10 -1L7 0z" />
+          <path fill="#E8481F" d="M13 -2L15 -7L19 -6L20 -1L16 0z" />
+          <path fill="#FF8A2B" d="M21 -2L23 -5L25 -5L26 -1L24 0z" />
+          <path fill="#E8481F" d="M27 -2L29 -7L32 -6L33 -1L30 0z" />
+          <path fill="#C98F56" d="M34 -2L36 -6L39 -6L40 -1L37 0z" />
+          <path fill="#E8481F" d="M44 -2L45 -5L48 -5L49 -1L46 0z" />
+        </svg>
+      </div>
+      <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+      <noscript><p class="message">The fire needs JavaScript to burn.</p></noscript>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
