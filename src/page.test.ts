@@ -35,3 +35,21 @@ test('controls.css uses the shared colours', () => {
   expect(mixed.length).toBeGreaterThan(0);
   expect(new Set(mixed)).toEqual(new Set([text?.join(' ')]));
 });
+
+test('the preview cards for Open Graph and Twitter tell the same story', () => {
+  const found = html.matchAll(
+    /<meta\s+(?:property|name)="((?:og|twitter):[^"]+)"\s+content="([^"]+)"/g,
+  );
+  const meta = Object.fromEntries([...found].map(([, name, content]) => [name, content]));
+  const home = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+
+  expect(home).toBe('https://fireplace.by.dai.studio/');
+  expect(meta['og:url']).toBe(home);
+  expect(meta['og:site_name']).toBe(strings.title);
+  expect(meta['og:image']).toBe(`${home}og-image.jpg`);
+  expect(meta['twitter:card']).toBe('summary_large_image');
+  for (const part of ['title', 'description', 'image', 'image:alt']) {
+    expect(meta[`og:${part}`]).toBeTruthy();
+    expect(meta[`twitter:${part}`]).toBe(meta[`og:${part}`]);
+  }
+});
