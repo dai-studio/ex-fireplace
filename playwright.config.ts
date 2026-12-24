@@ -21,7 +21,16 @@ export default defineConfig({
   snapshotPathTemplate: 'e2e/pictures/{arg}{ext}',
   projects: [
     { name: 'chromium', testIgnore: visual, use: { ...devices['Desktop Chrome'], viewport } },
-    { name: 'firefox', testIgnore: visual, use: { ...devices['Desktop Firefox'], viewport } },
+    {
+      name: 'firefox',
+      testIgnore: visual,
+      use: {
+        ...devices['Desktop Firefox'],
+        viewport,
+        // Firefox tests the graphics driver at every start, and on CI machines that can fail.
+        launchOptions: { firefoxUserPrefs: { 'webgl.force-enabled': true } },
+      },
+    },
     { name: 'webkit', testIgnore: visual, use: { ...devices['Desktop Safari'], viewport } },
     {
       name: 'visual',

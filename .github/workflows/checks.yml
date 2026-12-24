@@ -66,6 +66,25 @@ jobs:
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=tests
           pactl set-default-sink tests
+      - name: Temporary Firefox probe
+        if: matrix.browser == 'firefox'
+        run: |
+          cat > probe.mjs <<'JS'
+          import { firefox } from '@playwright/test';
+          for (const force of [false, true]) for (let i = 0; i < 20; i++) {
+            const b = await firefox.launch({ firefoxUserPrefs: force ? { 'webgl.force-enabled': true } : {} });
+            const p = await b.newPage();
+            console.log(process.argv[2], 'force', force, await p.evaluate(() => new Promise((r) => {
+              const c = document.createElement('canvas'); let e = '';
+              c.addEventListener('webglcontextcreationerror', (x) => { e = x.statusMessage; });
+              r(c.getContext('webgl2') ? 'ok' : 'NONE ' + e.replace(/\s+/g, ' '));
+            })));
+            await b.close();
+          }
+          JS
+          xvfb-run -a node probe.mjs display
+          node probe.mjs no-display
+          rm probe.mjs
       # Without a display, Firefox on Linux turns WebGL 2 off, even when headless.
       - run: xvfb-run -a npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
