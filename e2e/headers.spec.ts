@@ -7,7 +7,7 @@ test('sends the security and cache headers', async ({ request }) => {
   const page = await request.get('/');
   const headers = page.headers();
   const policy = headers['content-security-policy'] ?? '';
-  for (const part of ["default-src 'none'", "script-src 'self'", "connect-src 'none'"]) {
+  for (const part of ["default-src 'none'", "script-src 'self'", "connect-src 'self'"]) {
     expect(policy).toContain(part);
   }
   expect(policy).toContain("frame-ancestors 'none'");
@@ -92,4 +92,18 @@ test('tells search engines and language models about the site', async ({ request
     expect(file.headers()['content-type']).toContain('text/plain');
     expect(await file.text()).toContain(text);
   }
+});
+
+// Lighthouse reads robots.txt from inside the page, so the policy must allow that.
+test('lets a scanner in the page read robots.txt', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Uses the protocol of Chromium.');
+  await page.goto('/');
+  const client = await page.context().newCDPSession(page);
+  const { frameTree } = await client.send('Page.getFrameTree');
+  const { resource } = await client.send('Network.loadNetworkResource', {
+    frameId: frameTree.frame.id,
+    url: new URL('/robots.txt', page.url()).href,
+    options: { disableCache: true, includeCredentials: false },
+  });
+  expect(resource).toMatchObject({ success: true, httpStatusCode: 200 });
 });
