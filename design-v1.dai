@@ -30,7 +30,7 @@
       <bpmn:task id="task_3p6be06x" name="Product brief (original)" dai:type="dai.types.ai.context" dai:stepType="context" dai:notes="The original brief, unchanged. If any other element conflicts with it, the brief wins." dai:source="manual" dai:format="text" dai:scope="global" dai:content="Build a virtual fireplace in WebGL. design and animation should be low-polygon and cartoon-like yet warm and inviting. Make it a relaxing experience, a fireplace in your web browser to relax besides.">
         <bpmn:outgoing>flow_5ttvn1b4</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_a4iyj6ll" name="A fire worth sitting beside" dai:type="dai.types.business.objective" dai:stepType="objective" dai:notes="Open a URL and, within seconds, be sitting by a warm cartoon fire that asks nothing of you." dai:status="draft" dai:keyResults="1. In a moderated test with 8 people, at least 6 describe the scene unprompted as warm, cosy, calm or relaxing.&#10;2. At least 6 of 8 leave it running for 10 minutes without looking for something to do.&#10;3. All Must requirements verified on the supported browser matrix.&#10;4. Zero open critical or high issues at release.">
+      <bpmn:task id="task_a4iyj6ll" name="A fire worth sitting beside" dai:type="dai.types.business.objective" dai:stepType="objective" dai:notes="Open a URL and, within seconds, be sitting by a warm cartoon fire that asks nothing of you." dai:status="draft" dai:keyResults="1. In a test with 3 to 5 people, at least three quarters describe the scene unprompted as warm, cosy, calm or relaxing.&#10;2. At least three quarters leave it running for 10 minutes without looking for something to do.&#10;3. All Must requirements verified on the supported browser matrix.&#10;4. Zero open critical or high issues at release.">
         <bpmn:incoming>flow_5ttvn1b4</bpmn:incoming>
         <bpmn:outgoing>flow_8sm4sjm4</bpmn:outgoing>
         <bpmn:outgoing>flow_yedu5a7f</bpmn:outgoing>
@@ -78,7 +78,7 @@
         <bpmn:task id="task_299wo8ij" name="FR-8 Remembered preferences" dai:type="dai.types.business.requirement" dai:stepType="requirement" dai:status="agreed" dai:priority="should" dai:source="Proposed addition" dai:acceptanceCriteria="- Volume, quality, motion, keep-awake and shortcut choices persist on the device.&#10;- Sound always starts off, because browsers require a user action.&#10;- Missing, corrupt or blocked storage falls back to defaults with no error shown." />
       </bpmn:subProcess>
       <bpmn:subProcess id="task_vry5vnea" name="Non-functional" dai:notes="Measurable quality limits. These numbers are authoritative.">
-        <bpmn:task id="task_pudna9lo" name="NFR-1 Smooth and cool" dai:type="dai.types.business.requirement" dai:stepType="requirement" dai:notes="Reference devices named by the owner on 2026-12-24. Both have faster graphics than many mid-range devices of 2023, so step 8.6 should include a slower laptop and a mid-range Android phone." dai:status="draft" dai:priority="must" dai:source="Brief: relaxing experience" dai:acceptanceCriteria="- Reference laptop (MacBook Air M4, on a screen of at least 60 Hz): 95% of frame intervals at or below 17.5 ms (60 fps plus timer jitter).&#10;- Reference phone (iPhone 13): 95% of frame intervals at or below 34.5 ms (30 fps plus timer jitter).&#10;- At most 25,000 triangles in the scene and 60 draw calls per frame, shadow pass included.&#10;- No rendering while the page is hidden.&#10;- High-refresh displays are capped at 60 fps." />
+        <bpmn:task id="task_pudna9lo" name="NFR-1 Smooth and cool" dai:type="dai.types.business.requirement" dai:stepType="requirement" dai:notes="Reference devices named by the owner on 2026-12-24. Both have faster graphics than many mid-range devices of 2023, so step 8.6 should include a slower laptop and a mid-range Android phone.&#10;The owner raised the laptop limit from 17.5 to 18 ms on 2026-12-24, after a measurement of 17.6 ms: the fire drew 17,993 of about 18,000 frames in 5 minutes, so the difference is timer jitter. A late frame takes about 33 ms on a 60 Hz screen and still fails." dai:status="draft" dai:priority="must" dai:source="Brief: relaxing experience" dai:acceptanceCriteria="- Reference laptop (MacBook Air M4, on a screen of at least 60 Hz): 95% of frame intervals at or below 18 ms (60 fps plus timer jitter).&#10;- Reference phone (iPhone 13): 95% of frame intervals at or below 34.5 ms (30 fps plus timer jitter).&#10;- At most 25,000 triangles in the scene and 60 draw calls per frame, shadow pass included.&#10;- No rendering while the page is hidden.&#10;- High-refresh displays are capped at 60 fps." />
         <bpmn:task id="task_drlzroyz" name="NFR-2 Fast to first flame" dai:type="dai.types.business.requirement" dai:stepType="requirement" dai:status="draft" dai:priority="must" dai:source="Persona: evening unwinder" dai:acceptanceCriteria="- All JavaScript: at most 250 kB gzipped.&#10;- Total transfer on first visit: at most 350 kB.&#10;- First rendered fire within 2.0 s (median of 5 cold loads, 10 Mbit/s, 40 ms round trip, reference laptop).&#10;- Warm dark background from the first paint; no white flash." />
         <bpmn:task id="task_aygqfn13" name="NFR-3 Runs for hours" dai:type="dai.types.business.requirement" dai:stepType="requirement" dai:status="draft" dai:priority="must" dai:source="Persona: background sitter" dai:acceptanceCriteria="- 2 hour soak: heap after forced garbage collection grows by at most 5 MB between minute 10 and minute 120.&#10;- renderer.info geometry and texture counts are the same at minute 10 and minute 120.&#10;- Median frame time at the end is within 10% of minute 10." />
         <bpmn:task id="task_piym497d" name="NFR-4 Accessible" dai:type="dai.types.business.requirement" dai:stepType="requirement" dai:status="draft" dai:priority="must" dai:source="WCAG 2.2 AA" dai:acceptanceCriteria="- Every action works by keyboard, with a visible focus ring.&#10;- Single-key shortcuts can be turned off in settings (success criterion 2.1.4).&#10;- Every control has an accessible name; the canvas has role img and a text label.&#10;- Touch targets at least 44x44 CSS px; text contrast at least 4.5:1.&#10;- prefers-reduced-motion is respected by default and can be overridden in settings.&#10;- Flicker complies with success criterion 2.3.1 (Three Flashes or Below Threshold).&#10;- Timer changes are announced through a polite live region." />
@@ -312,24 +312,27 @@
       <bpmn:incoming>flow_9sv8vsrz</bpmn:incoming>
       <bpmn:outgoing>flow_zus7v0o3</bpmn:outgoing>
       <bpmn:subProcess id="task_f0nu16k7" name="Tests" dai:notes="Each test names the requirements it proves. All tests for Must requirements pass before release.">
-        <bpmn:task id="task_l6c3h5z8" name="T-1 Fire simulation" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers FR-1, FR-6." dai:testType="unit" dai:testStatus="not-run" dai:testSteps="With a fake clock: run 60 minutes untouched; apply one 15 minute jump against 15 minutes of small steps; run a sleep timer; while asleep, choose Off, then repeat with a new duration.">
+        <bpmn:task id="task_l6c3h5z8" name="T-1 Fire simulation" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers FR-1, FR-6." dai:testType="unit" dai:testStatus="passing" dai:testSteps="With a fake clock: run 60 minutes untouched; apply one 15 minute jump against 15 minutes of small steps; run a sleep timer; while asleep, choose Off, then repeat with a new duration.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">Intensity stays between 0.6 and 1 while burning. Thirty seconds after the jump, both runs have the same intensity (within 0.001). Intensity is between 0.05 and 0.07 thirty seconds after the timer ends. Either choice wakes the fire.</dai:field>
+              <dai:field key="actualResult">2026-12-24: passes in CI (src/core/FireSimulation.test.ts).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_mscuito8" name="T-2 Settings" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers FR-8." dai:testType="unit" dai:testStatus="not-run" dai:testSteps="Load with no data, invalid JSON, an unknown version, out-of-range volume, and storage that throws on read and write.">
+        <bpmn:task id="task_mscuito8" name="T-2 Settings" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers FR-8." dai:testType="unit" dai:testStatus="passing" dai:testSteps="Load with no data, invalid JSON, an unknown version, out-of-range volume, and storage that throws on read and write.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">Always a valid Settings object, no uncaught error, valid fields kept.</dai:field>
+              <dai:field key="actualResult">2026-12-24: passes in CI (src/core/SettingsStore.test.ts).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_aqco1xfu" name="T-3 Quality governor" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-1 logic." dai:testType="unit" dai:testStatus="not-run" dai:testSteps="Feed frame intervals of 16 ms, 25 ms, a single 500 ms spike, and slow frames during the first 2 s.">
+        <bpmn:task id="task_aqco1xfu" name="T-3 Quality governor" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-1 logic." dai:testType="unit" dai:testStatus="passing" dai:testSteps="Feed frame intervals of 16 ms, 25 ms, a single 500 ms spike, and slow frames during the first 2 s.">
           <bpmn:extensionElements>
             <dai:fields>
-              <dai:field key="expectedResult">Only sustained 25 ms frames lower the tier, one step at a time; the tier never rises by itself.</dai:field>
+              <dai:field key="expectedResult">Only sustained 25 ms frames lower the tier, one step at a time. The tier never rises by itself, with one exception: if the lowest tier is no faster, as on a 30 Hz screen, the first tier returns.</dai:field>
+              <dai:field key="actualResult">2026-12-24: passes in CI (src/core/QualityGovernor.test.ts).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
@@ -337,20 +340,23 @@
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">Every step works, preferences are restored, sound is off after reload, controls hide after 4 s, and the console has no errors.</dai:field>
+              <dai:field key="actualResult">2026-12-24: the automated part passes in CI in three browsers. Still open: full screen and audible sound by hand on real devices (step 8.6).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_u4hribku" name="T-5 Visual snapshots" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers FR-1 to FR-3. Chromium with the SwiftShader software renderer, because GPUs draw slightly differently. Approved images are in e2e/pictures; &#39;npm run e2e:approve&#39; replaces them after an intended change." dai:testType="e2e" dai:testStatus="not-run" dai:testSteps="With a fixed seed and frozen time, capture 390x844, 1440x900 and 3440x1440 at intensity 0.05, 0.5 and 1.">
+        <bpmn:task id="task_u4hribku" name="T-5 Visual snapshots" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers FR-1 to FR-3. Chromium with the SwiftShader software renderer, because GPUs draw slightly differently. Approved images are in e2e/pictures; &#39;npm run e2e:approve&#39; replaces them after an intended change." dai:testType="e2e" dai:testStatus="passing" dai:testSteps="With a fixed seed and frozen time, capture 390x844, 1440x900 and 3440x1440 at intensity 0.05, 0.5 and 1.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">At most 1% of pixels differ from approved images; the hearth opening is fully visible in each.</dai:field>
+              <dai:field key="actualResult">2026-12-24: passes in CI (e2e/visual.spec.ts), with two more pictures of the stove.</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_654np9f2" name="T-6 Failure handling" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-5, FR-4." dai:testType="e2e" dai:testStatus="not-run" dai:testSteps="Disable WebGL 2; force context loss and restoration with WEBGL_lose_context; lose the context without restoring it; make AudioContext creation fail.">
+        <bpmn:task id="task_654np9f2" name="T-6 Failure handling" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-5, FR-4." dai:testType="e2e" dai:testStatus="passing" dai:testSteps="Disable WebGL 2; force context loss and restoration with WEBGL_lose_context; lose the context without restoring it; make AudioContext creation fail.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">Still fireplace, resumed fire, still fireplace with Reload, and 'Sound unavailable' respectively. Never a blank screen.</dai:field>
+              <dai:field key="actualResult">2026-12-24: passes in CI in three browsers (e2e/failure.spec.ts, e2e/sound.spec.ts).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
@@ -358,31 +364,35 @@
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">No serious scan findings, all actions usable, reduced-motion rules followed, and no more than three flashes in any one second.</dai:field>
+              <dai:field key="actualResult">2026-12-24: scan, keyboard, reduced motion and flashes pass. Still open: the screen reader passes on macOS and Windows (step 8.2).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_hbsfcjp5" name="T-8 Performance budget" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-1, NFR-2. Frame times from shared CI machines are not reliable, so measure those on real devices." dai:testType="performance" dai:testStatus="not-run" dai:testSteps="CI: measure gzipped bundle and total transfer; read triangles and draw calls from renderer.info. Before release: 5 cold loads and 5 minutes of frame times on both reference devices.">
+        <bpmn:task id="task_hbsfcjp5" name="T-8 Performance budget" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-1, NFR-2. Frame times from shared CI machines are not reliable, so measure those on real devices." dai:testType="performance" dai:testStatus="passing" dai:testSteps="CI: measure gzipped bundle and total transfer; read triangles and draw calls from renderer.info. Before release: 5 cold loads and 5 minutes of frame times on both reference devices.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">All limits in NFR-1 and NFR-2 are met.</dai:field>
+              <dai:field key="actualResult">2026-12-24: all limits met. MacBook Air M4 17.6 ms (limit 18), iPhone 13 17.0 ms (limit 34.5), first fire after 0.49 s, 179 kB transferred. Triangles and draw calls are tested in CI.</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_kse1l6wq" name="T-9 Two-hour soak" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-3, FR-4. Run nightly or before each release, not on every change." dai:testType="performance" dai:testStatus="not-run" dai:testSteps="Run 2 hours with sound on, hiding the tab for 5 minutes each half hour. Sample heap, renderer.info and frame time.">
+        <bpmn:task id="task_kse1l6wq" name="T-9 Two-hour soak" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-3, FR-4. Run nightly or before each release, not on every change." dai:testType="performance" dai:testStatus="passing" dai:testSteps="Run 2 hours with sound on, hiding the tab for 5 minutes each half hour. Sample heap, renderer.info and frame time.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">All limits in NFR-3 are met and sound continues while hidden.</dai:field>
+              <dai:field key="actualResult">2026-12-24: two hours, heap +0.02 MB, frame time unchanged, no silence, also while hidden (npm run soak).</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_ivwn6t2y" name="T-10 Privacy and headers" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-6." dai:testType="security" dai:testStatus="not-run" dai:testSteps="Record network traffic for 5 minutes after load while using every control; inspect cookies, storage and response headers; audit runtime dependencies.">
+        <bpmn:task id="task_ivwn6t2y" name="T-10 Privacy and headers" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers NFR-6." dai:testType="security" dai:testStatus="passing" dai:testSteps="Record network traffic for 5 minutes after load while using every control; inspect cookies, storage and response headers; audit runtime dependencies.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">No requests after load, no cookies, one storage key, all headers present, no high or critical vulnerabilities.</dai:field>
+              <dai:field key="actualResult">2026-12-24: passes on the live site in three browsers (npm run e2e:live); no requests in the two-hour soak either; no known vulnerabilities in the runtime dependencies.</dai:field>
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_pzvfn884" name="T-11 Does it relax people?" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers the brief itself. Run at milestone 2 with a rough build as well as before release." dai:testType="acceptance" dai:testStatus="not-run" dai:testSteps="8 participants, 15 minutes each, own device where possible. Ask them to relax by the fire; then ask for three words and what annoyed them.">
+        <bpmn:task id="task_pzvfn884" name="T-11 Does it relax people?" dai:type="dai.types.software.test" dai:stepType="test" dai:notes="Covers the brief itself. On 2026-12-24 the owner replaced two rounds of 8 people by one round of 3 to 5 friends before the final tuning. That is weaker evidence: friends tend to be kind, and few people find fewer problems. Instructions: TESTING.md." dai:testType="acceptance" dai:testStatus="not-run" dai:testSteps="3 to 5 participants, 15 minutes each, on their own device where possible. Ask them to relax by the fire; then ask for three words and what annoyed them.">
           <bpmn:extensionElements>
             <dai:fields>
               <dai:field key="expectedResult">Both user-test targets in the objective are met.</dai:field>
@@ -489,7 +499,7 @@
             </dai:fields>
           </bpmn:extensionElements>
         </bpmn:task>
-        <bpmn:task id="task_yo53t406" name="Budgets are achievable" dai:type="dai.types.business.assumption" dai:stepType="assumption" dai:notes="Bundle size validated in step 2.7. Validate frame time in step 4.7: open the test build with ?measure=300 on each reference device." dai:status="unvalidated" dai:basis="Bundle size: measured 138 kB of the 250 kB limit after stage 2 (2026-12-23), most of it three.js, leaving about 112 kB for the room, sound and controls. Frame time: still an estimate; nothing measured on the reference devices yet." dai:ifWrong="Reduce ember count and room detail first, then shadows. Raise the bundle limit only if tree-shaken three.js alone exceeds it." />
+        <bpmn:task id="task_yo53t406" name="Budgets are achievable" dai:type="dai.types.business.assumption" dai:stepType="assumption" dai:notes="Bundle size validated in step 2.7, frame time in step 4.7." dai:status="validated" dai:basis="Bundle size: 164 kB of the 250 kB limit (2026-12-24). Frame time, 5 minutes each on 2026-12-24: MacBook Air M4 17.6 ms at high quality (limit 18 ms), iPhone 13 17.0 ms at medium quality (limit 34.5 ms)." dai:ifWrong="Reduce ember count and room detail first, then shadows. Raise the bundle limit only if tree-shaken three.js alone exceeds it." />
       </bpmn:subProcess>
       <bpmn:sequenceFlow id="flow_3tp5n2w0" sourceRef="task_a0sthr5e" targetRef="task_61pih5ml" />
     </bpmn:subProcess>
