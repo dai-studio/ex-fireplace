@@ -31,6 +31,10 @@ npm run dev
 | `npm run e2e:approve`   | Replace the approved pictures after an intended change of look       |
 | `npm run audit:runtime` | Check shipped dependencies for known vulnerabilities                 |
 
+## Changes
+
+Every change goes through a pull request to `main`. GitHub Actions runs all checks on it (`.github/workflows/checks.yml`). To make them block a merge, require the check named `All checks` in the branch protection of `main`.
+
 ## Hosting
 
 The site is static and runs on Cloudflare at https://fireplace.by.dai.studio. `wrangler.jsonc` holds the build command and the domain; the build writes the security and cache headers to `dist/_headers`.
