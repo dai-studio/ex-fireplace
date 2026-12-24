@@ -176,7 +176,7 @@
         <bpmn:outgoing>flow_7zqz7rd3</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_d3ty9uka" sourceRef="task_za134rmu" targetRef="task_ja96vruw" />
-      <bpmn:task id="task_h5b7hk47" name="5.4 Keep sound while hidden" dai:notes="Do: schedule crackles 3 s ahead from a 1 s timer, keep the simulation updated while hidden, and resume interrupted audio on return.&#10;Design: Sound continues in hidden tabs (task_gf425r06), Browser audio and timer limits (task_ganx2yk6), Pause while hidden (task_5q0snyvc).&#10;Done when: sound plays without gaps for 15 minutes in a hidden tab in Chrome, Firefox and Safari." dai:agentStatus="in_progress">
+      <bpmn:task id="task_h5b7hk47" name="5.4 Keep sound while hidden" dai:notes="Do: schedule crackles 3 s ahead from a 1 s timer, keep the simulation updated while hidden, and resume interrupted audio on return.&#10;Design: Sound continues in hidden tabs (task_gf425r06), Browser audio and timer limits (task_ganx2yk6), Pause while hidden (task_5q0snyvc).&#10;Done when: sound plays without gaps for 15 minutes in a hidden tab in Chrome, Firefox and Safari." dai:agentStatus="done">
         <bpmn:incoming>flow_7zqz7rd3</bpmn:incoming>
         <bpmn:outgoing>flow_bvzjd3n4</bpmn:outgoing>
       </bpmn:task>
@@ -238,7 +238,7 @@
         <bpmn:outgoing>flow_v7kf1fd5</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_zlpszs5x" sourceRef="task_g152gg9m" targetRef="task_m2wdk6tk" />
-      <bpmn:task id="task_7txair12" name="7.4 Rehearse rollback" dai:notes="Do: write a short runbook, release two builds, then return to the first on the live site (there is no staging site). Set up the external uptime check.&#10;Design: Production (task_703ko1zs).&#10;Done when: rollback takes under 5 minutes, and a simulated outage raises an alert." dai:agentStatus="in_progress">
+      <bpmn:task id="task_7txair12" name="7.4 Rehearse rollback" dai:notes="Do: write a short runbook, release two builds, then return to the first on the live site (there is no staging site). Set up the external uptime check.&#10;Design: Production (task_703ko1zs).&#10;Done when: rollback takes under 5 minutes, and a simulated outage raises an alert." dai:agentStatus="done">
         <bpmn:incoming>flow_v7kf1fd5</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_v7kf1fd5" sourceRef="task_m2wdk6tk" targetRef="task_7txair12" />
