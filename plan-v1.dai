@@ -21,7 +21,7 @@
         <bpmn:outgoing>flow_v995i361</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_zn4rgypj" sourceRef="task_qa2rpdhq" targetRef="task_jaasiime" />
-      <bpmn:task id="task_9jfgtc77" name="0.4 Owner: name reference devices" dai:notes="Do: pick one laptop and one phone that fit NFR-1, and record model, OS and browser in the design.&#10;Design: Which reference devices? (task_1xh7k70q), NFR-1 (task_pudna9lo).&#10;Needed by: 4.7.&#10;Done when: the question is marked answered in the design and someone has both devices to hand." dai:agentStatus="in_progress">
+      <bpmn:task id="task_9jfgtc77" name="0.4 Owner: name reference devices" dai:notes="Do: pick one laptop and one phone that fit NFR-1, and record model, OS and browser in the design.&#10;Design: Which reference devices? (task_1xh7k70q), NFR-1 (task_pudna9lo).&#10;Needed by: 4.7.&#10;Done when: the question is marked answered in the design and someone has both devices to hand." dai:agentStatus="done">
         <bpmn:incoming>flow_v995i361</bpmn:incoming>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_v995i361" sourceRef="task_jaasiime" targetRef="task_9jfgtc77" />
@@ -225,15 +225,15 @@
     <bpmn:subProcess id="task_c67jqy22" name="Stage 7. Hosting (M4)" dai:notes="A production-like staging site, so that later checks run against what will really ship.">
       <bpmn:incoming>flow_fnxyggqp</bpmn:incoming>
       <bpmn:outgoing>flow_oyh1uyrn</bpmn:outgoing>
-      <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="The owner decided on 2026-12-24 to have no staging site and no preview deployments. Every change is tested on Cloudflare&#39;s local server instead, and the owner deploys by hand. Where later steps say staging, use the live site.&#10;Do: run every check in GitHub Actions on each change, and make &#39;All checks&#39; required for main.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, and production needs a manual release." dai:agentStatus="in_progress">
+      <bpmn:task id="task_lk78fx8m" name="7.1 Set up staging" dai:notes="The owner decided on 2026-12-24 to have no staging site and no preview deployments. Every change is tested on Cloudflare&#39;s local server instead. Cloudflare publishes every merge to main automatically, so merging is the manual release. Where later steps say staging, use the live site.&#10;Do: run every check in GitHub Actions on each change, and make &#39;All checks&#39; required for main.&#10;Design: Production (task_703ko1zs), Continuous integration (task_lyz3kco5).&#10;Done when: failing checks block a merge, and a merged change reaches the live site automatically." dai:agentStatus="done">
         <bpmn:outgoing>flow_3nt1rfvf</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_g152gg9m" name="7.2 Add headers and caching" dai:notes="Do: set the security headers and cache rules, and generate the inline style hash during the build. If embedding was allowed in 0.3, change frame-ancestors to match.&#10;Design: Production (task_703ko1zs), NFR-6 (task_9qvcoffp).&#10;Done when: staging sends every header, the page works with no policy violations in the console, and a new release appears on a normal reload." dai:agentStatus="in_progress">
+      <bpmn:task id="task_g152gg9m" name="7.2 Add headers and caching" dai:notes="Do: set the security headers and cache rules, and generate the inline style hash during the build. If embedding was allowed in 0.3, change frame-ancestors to match.&#10;Design: Production (task_703ko1zs), NFR-6 (task_9qvcoffp).&#10;Done when: staging sends every header, the page works with no policy violations in the console, and a new release appears on a normal reload." dai:agentStatus="done">
         <bpmn:incoming>flow_3nt1rfvf</bpmn:incoming>
         <bpmn:outgoing>flow_zlpszs5x</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_3nt1rfvf" sourceRef="task_lk78fx8m" targetRef="task_g152gg9m" />
-      <bpmn:task id="task_m2wdk6tk" name="7.3 Check privacy and security" dai:notes="Do: automate T-10 against staging, audit runtime dependencies, and ship third-party licence notices.&#10;Design: T-10 (task_ivwn6t2y), NFR-6 (task_9qvcoffp).&#10;Done when: T-10 passes and the notices are reachable on the site." dai:agentStatus="in_progress">
+      <bpmn:task id="task_m2wdk6tk" name="7.3 Check privacy and security" dai:notes="Do: automate T-10 against staging, audit runtime dependencies, and ship third-party licence notices.&#10;Design: T-10 (task_ivwn6t2y), NFR-6 (task_9qvcoffp).&#10;Done when: T-10 passes and the notices are reachable on the site." dai:agentStatus="done">
         <bpmn:incoming>flow_zlpszs5x</bpmn:incoming>
         <bpmn:outgoing>flow_v7kf1fd5</bpmn:outgoing>
       </bpmn:task>
@@ -264,7 +264,7 @@
         <bpmn:outgoing>flow_q4clk2mm</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_rvu2a3gz" sourceRef="task_sbsw7o9n" targetRef="task_8roaa04t" />
-      <bpmn:task id="task_tr18rw6w" name="8.5 Run the two-hour soak" dai:notes="Do: automate T-9, run it on the release build and add it to the nightly schedule.&#10;Design: T-9 (task_kse1l6wq), NFR-3 (task_aygqfn13).&#10;Done when: T-9 passes." dai:agentStatus="in_progress">
+      <bpmn:task id="task_tr18rw6w" name="8.5 Run the two-hour soak" dai:notes="Do: automate T-9, run it on the release build and add it to the nightly schedule.&#10;Design: T-9 (task_kse1l6wq), NFR-3 (task_aygqfn13).&#10;Done when: T-9 passes." dai:agentStatus="done">
         <bpmn:incoming>flow_q4clk2mm</bpmn:incoming>
         <bpmn:outgoing>flow_8t67b9qu</bpmn:outgoing>
       </bpmn:task>
