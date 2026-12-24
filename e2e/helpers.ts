@@ -13,9 +13,6 @@ export async function preferLowQuality(page: Page) {
 
 /** Accessibility problems on the page as it is now. */
 export async function findViolations(page: Page) {
-  const { violations } = await new AxeBuilder({ page })
-    // A brand name in its own colour, which the contrast rule of WCAG exempts.
-    .exclude('#built-with b')
-    .analyze();
+  const { violations } = await new AxeBuilder({ page }).analyze();
   return violations;
 }

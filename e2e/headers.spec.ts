@@ -81,3 +81,15 @@ test('serves the picture for preview cards at the size the page promises', async
   const frame = bytes.indexOf(Buffer.from([0xff, 0xc0]));
   expect([bytes.readUInt16BE(frame + 7), bytes.readUInt16BE(frame + 5)]).toEqual([1200, 630]);
 });
+
+test('tells search engines and language models about the site', async ({ request }) => {
+  for (const [path, text] of [
+    ['/robots.txt', 'User-agent: *\nAllow: /\n'],
+    ['/llms.txt', '# Fireplace\n'],
+  ] as const) {
+    const file = await request.get(path);
+    expect(file.ok()).toBe(true);
+    expect(file.headers()['content-type']).toContain('text/plain');
+    expect(await file.text()).toContain(text);
+  }
+});
