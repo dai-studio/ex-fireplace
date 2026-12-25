@@ -427,7 +427,7 @@
           <bpmn:outgoing>flow_hppu1tt8</bpmn:outgoing>
         </bpmn:task>
         <bpmn:sequenceFlow id="flow_0ssxucar" sourceRef="task_kxgs28q2" targetRef="task_vxb08eux" />
-        <bpmn:task id="task_p737r3q3" name="M4 Release 1.0" dai:type="dai.types.business.milestone" dai:stepType="milestone" dai:status="in-progress" dai:deliverables="Tuning, accessibility, device testing, production hosting.&#10;Exit: every item in the Release checklist.">
+        <bpmn:task id="task_p737r3q3" name="M4 Release 1.0" dai:type="dai.types.business.milestone" dai:stepType="milestone" dai:status="achieved" dai:deliverables="Tuning, accessibility, device testing, production hosting.&#10;Exit: every item in the Release checklist.">
           <bpmn:incoming>flow_hppu1tt8</bpmn:incoming>
         </bpmn:task>
         <bpmn:sequenceFlow id="flow_hppu1tt8" sourceRef="task_vxb08eux" targetRef="task_p737r3q3" />
