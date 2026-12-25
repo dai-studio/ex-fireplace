@@ -33,6 +33,7 @@ test('the badge shows how the site was built, in order, with links in new tabs',
       'https://dai.studio/blog/ex-fireplace-v1-progress',
       'https://dai.studio',
       'https://about.dai.studio',
+      'https://github.com/dai-studio/ex-fireplace',
     ].map((href) => [href, '_blank']),
   );
   expect(await findViolations(page)).toEqual([]);
