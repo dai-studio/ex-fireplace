@@ -47,6 +47,7 @@ export const strings = {
   progressText: 'Progress tracked during implementation',
   makerSite: 'Visit DAI Studio',
   makerDocs: 'Docs and blog',
+  source: 'Source code, under the BSD 2-Clause licence',
   close: 'Close',
   noScript: 'The fire needs JavaScript to burn.',
 } as const;

@@ -95,6 +95,7 @@ function createDialog(): HTMLDialogElement {
         {},
         createLink('https://dai.studio', strings.makerSite),
         createLink('https://about.dai.studio', strings.makerDocs),
+        createLink('https://github.com/dai-studio/ex-fireplace', strings.source),
       ),
     ),
   );
