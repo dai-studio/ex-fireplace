@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The "Built with DAI Studio" badge opens a dialog that shows how the site was built, from the first sketch to the finished work, with links to the documents.
+- The "Built with DAI Studio" badge opens a dialog that shows how the site was built, from the first sketch to the finished work, with links to the documents and the source code.
 
 ## 1.0.0 (2026-12-24)
 
