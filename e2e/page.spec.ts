@@ -34,6 +34,9 @@ test.describe('without JavaScript', () => {
     await page.goto('/');
     await expect(page.locator('body')).toHaveCSS('background-color', background);
     // Playwright's text search skips <noscript>, so select the element.
+    await expect(
+      page.getByRole('link', { name: `${strings.builtWith} ${strings.maker}` }),
+    ).toHaveAttribute('href', 'https://dai.studio');
     const message = page.locator('noscript p');
     await expect(message).toBeVisible();
     await expect(message).toHaveText(strings.noScript);
@@ -50,7 +53,7 @@ for (const [width, height] of [
   }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    const credit = page.getByRole('link', { name: `${strings.builtWith} ${strings.maker}` });
+    const credit = page.getByRole('button', { name: `${strings.builtWith} ${strings.maker}` });
     await expect(credit).toBeVisible();
     await expect(credit).toHaveAttribute('href', 'https://dai.studio');
     await expect(credit).toHaveAttribute('target', '_blank');

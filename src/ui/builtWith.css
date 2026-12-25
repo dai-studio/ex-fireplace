@@ -1,0 +1,186 @@
+#built {
+  box-sizing: border-box;
+  width: 58rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--panel);
+  color: var(--text);
+}
+
+#built::backdrop {
+  background: var(--background);
+  opacity: 0.75;
+}
+
+#built > div {
+  padding: 1.25rem 1.5rem;
+}
+
+#built header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#built h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+#built p {
+  margin: 0.25rem 0 1.25rem;
+}
+
+#built button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+#built button svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#built ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#built li {
+  position: relative;
+  display: grid;
+}
+
+/* The arrow from the stage before, in the gap. */
+#built li + li::before {
+  position: absolute;
+  top: 50%;
+  left: -1.125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--text);
+  border-width: 2px 2px 0 0;
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* From a first ember to a full flame. */
+#built li {
+  color: #c98f56;
+}
+
+#built li:nth-child(2) {
+  color: #ff8a2b;
+}
+
+#built li:nth-child(3) {
+  color: #ffc247;
+}
+
+#built li:nth-child(4) {
+  color: #fff1b8;
+}
+
+#built li a {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid rgb(255 233 208 / 20%);
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+#built li svg {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+#built li span {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+#built footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+
+#built footer a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+}
+
+#built :focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  #built li a:hover {
+    border-color: currentcolor;
+    background: rgb(255 233 208 / 8%);
+  }
+
+  #built button:hover {
+    background: rgb(255 233 208 / 12%);
+  }
+}
+
+@media (max-width: 720px) {
+  #built > div {
+    padding: 1rem;
+  }
+
+  #built ol {
+    grid-template-columns: 1fr;
+  }
+
+  #built li + li::before {
+    top: -1.25rem;
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  #built li a {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: 1rem;
+    padding: 0.75rem;
+  }
+
+  #built li svg {
+    grid-row: 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+
+  #built li strong {
+    align-self: end;
+  }
+}
