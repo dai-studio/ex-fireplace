@@ -281,10 +281,10 @@
     </bpmn:subProcess>
     <bpmn:subProcess id="task_8t4s223f" name="Stage 9. Release 1.0 (M4)" dai:notes="Ends milestone M4 (task_p737r3q3).">
       <bpmn:incoming>flow_vpjddwi1</bpmn:incoming>
-      <bpmn:task id="task_s8kdsmsm" name="9.1 Prepare the release" dai:notes="Do: set version 1.0.0, write release notes, rerun the full CI suite on the exact release build, and update the design&#39;s test and requirement statuses.&#10;Design: Release checklist (task_gsdihu1n), Requirements (task_s9coo38m), Tests (task_f0nu16k7).&#10;Done when: every Must requirement is marked verified with evidence." dai:agentStatus="in_progress">
+      <bpmn:task id="task_s8kdsmsm" name="9.1 Prepare the release" dai:notes="Do: set version 1.0.0, write release notes, rerun the full CI suite on the exact release build, and update the design&#39;s test and requirement statuses.&#10;Design: Release checklist (task_gsdihu1n), Requirements (task_s9coo38m), Tests (task_f0nu16k7).&#10;Done when: every Must requirement is marked verified with evidence." dai:agentStatus="done">
         <bpmn:outgoing>flow_rdlow78v</bpmn:outgoing>
       </bpmn:task>
-      <bpmn:task id="task_awnglc5x" name="9.2 Owner: sign off" dai:notes="Do: review the release checklist, any items moved to v1.1, and the result against the original brief.&#10;Design: Release checklist (task_gsdihu1n), M4 Release 1.0 (task_p737r3q3), Product brief (task_3p6be06x).&#10;Done when: every item is ticked and the owner approves going live." dai:agentStatus="todo">
+      <bpmn:task id="task_awnglc5x" name="9.2 Owner: sign off" dai:notes="Do: review the release checklist, any items moved to v1.1, and the result against the original brief.&#10;Design: Release checklist (task_gsdihu1n), M4 Release 1.0 (task_p737r3q3), Product brief (task_3p6be06x).&#10;Done when: every item is ticked and the owner approves going live." dai:agentStatus="done">
         <bpmn:incoming>flow_rdlow78v</bpmn:incoming>
         <bpmn:outgoing>flow_2vo433zp</bpmn:outgoing>
       </bpmn:task>
