@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The "Built with DAI Studio" badge opens a dialog that shows how the site was built, from the first sketch to the finished work, with links to the documents.
+
 ## 1.0.0 (2026-12-24)
 
 The first release: a low-poly cartoon fireplace to relax beside, at https://fireplace.by.dai.studio.
