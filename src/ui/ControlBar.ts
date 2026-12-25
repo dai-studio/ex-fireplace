@@ -1,6 +1,7 @@
 import { wakeLockSupported } from '../core/wakeLock';
 import { strings } from '../strings';
 import type { Settings } from '../types';
+import { create } from './create';
 import { icons } from './icons';
 import { watchIdle } from './idle';
 
@@ -23,22 +24,14 @@ export interface ControlBar {
   dispose(): void;
 }
 
-function create<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  properties: Partial<HTMLElementTagNameMap[K]> = {},
-  ...children: (Node | string)[]
-): HTMLElementTagNameMap[K] {
-  const element = Object.assign(document.createElement(tag), properties);
-  element.append(...children);
-  return element;
-}
-
 function createButton(id: string, icon: string, label: string): HTMLButtonElement {
   const button = create('button', { type: 'button', id, innerHTML: icon });
   button.ariaLabel = label;
   button.title = label;
   return button;
 }
+
+const isDialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** A labelled group of radio buttons. Choosing the current one again counts too. */
 function createChoice<T extends string | number>(
@@ -217,6 +210,8 @@ export function createControlBar(
       if (!shortcuts || event.repeat || event.defaultPrevented) return;
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       if (event.target instanceof HTMLInputElement) return;
+      // Full screen would cover the dialog.
+      if (isDialogOpen()) return;
       const key = event.key.toLowerCase();
       if (key === 'm') void actions.toggleSound();
       if (key === 'f' && document.fullscreenEnabled) actions.toggleFullscreen();
@@ -244,7 +239,7 @@ export function createControlBar(
 
   const stopWatching = watchIdle(
     HIDE_AFTER_MS,
-    () => bar.querySelector(':popover-open, :focus-visible') !== null,
+    () => isDialogOpen() || bar.querySelector(':popover-open, :focus-visible') !== null,
     (idle) => document.documentElement.classList.toggle('idle', idle),
   );
 
