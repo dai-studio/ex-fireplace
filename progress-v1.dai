@@ -271,8 +271,13 @@
     <bpmn:sequenceFlow id="flow_qr3w9345" sourceRef="task_rtb2ufqn" targetRef="task_b925v26q" />
     <bpmn:task id="task_k0nodwpz" name="9.2 Owner: sign off" dai:notes="2026-12-24: asked to sign off on 1.0, the owner answered &#34;I have tested everything&#34;. Taken as the sign-off; merging the release pull request confirms it." dai:agentStatus="done" dai:planRef="task_awnglc5x">
       <bpmn:incoming>flow_kfkr6hrl</bpmn:incoming>
+      <bpmn:outgoing>flow_id1txori</bpmn:outgoing>
     </bpmn:task>
     <bpmn:sequenceFlow id="flow_kfkr6hrl" sourceRef="task_b925v26q" targetRef="task_k0nodwpz" />
+    <bpmn:task id="task_zqq8h9z2" name="9.3 Release 1.0" dai:notes="2026-12-24: the owner merged pull request 11 (commit 989f83a) and Cloudflare deployed it. The tests of the live site pass in Chromium, Firefox and WebKit (31 passed, 2 skipped because they run only in Chromium). The owner chose not to make a v1.0.0 tag." dai:agentStatus="done" dai:planRef="task_sdle2kfz">
+      <bpmn:incoming>flow_id1txori</bpmn:incoming>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="flow_id1txori" sourceRef="task_k0nodwpz" targetRef="task_zqq8h9z2" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
@@ -661,6 +666,13 @@
       <bpmndi:BPMNEdge id="flow_kfkr6hrl_di" bpmnElement="flow_kfkr6hrl">
         <di:waypoint x="908" y="940" />
         <di:waypoint x="988" y="940" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="task_zqq8h9z2_di" bpmnElement="task_zqq8h9z2">
+        <dc:Bounds x="1168" y="900" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_id1txori_di" bpmnElement="flow_id1txori">
+        <di:waypoint x="1088" y="940" />
+        <di:waypoint x="1168" y="940" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

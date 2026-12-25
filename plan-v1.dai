@@ -289,7 +289,7 @@
         <bpmn:outgoing>flow_2vo433zp</bpmn:outgoing>
       </bpmn:task>
       <bpmn:sequenceFlow id="flow_rdlow78v" sourceRef="task_s8kdsmsm" targetRef="task_awnglc5x" />
-      <bpmn:task id="task_sdle2kfz" name="9.3 Release and check" dai:notes="Do: publish the approved build, tag it, and check production: fire, sound, headers, still scene and uptime check. Roll back if anything critical fails.&#10;Design: Production (task_703ko1zs).&#10;Done when: production passes the checks. This completes M4." dai:agentStatus="todo">
+      <bpmn:task id="task_sdle2kfz" name="9.3 Release and check" dai:notes="Do: publish the approved build, tag it, and check production: fire, sound, headers, still scene and uptime check. Roll back if anything critical fails.&#10;Design: Production (task_703ko1zs).&#10;Done when: production passes the checks. This completes M4." dai:agentStatus="done">
         <bpmn:incoming>flow_2vo433zp</bpmn:incoming>
         <bpmn:outgoing>flow_lcvux72t</bpmn:outgoing>
       </bpmn:task>
