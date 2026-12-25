@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import html from '../index.html?raw';
 import { palette } from './palette';
 import { strings } from './strings';
+import builtWith from './ui/builtWith.css?raw';
 import controls from './ui/controls.css?raw';
 
 test('index.html uses the shared colours and strings', () => {
@@ -26,12 +27,15 @@ test('index.html has no inline style attributes, which the security policy block
   expect(html).not.toMatch(/\sstyle=/);
 });
 
-test('controls.css uses the shared colours', () => {
+test.each([
+  ['controls.css', controls],
+  ['builtWith.css', builtWith],
+])('%s uses the shared colours', (_, css) => {
   const colors = Object.values(palette).map((color) => color.toLowerCase());
-  const used = controls.match(/#[0-9a-f]{6}\b/gi) ?? [];
+  const used = css.match(/#[0-9a-f]{6}\b/gi) ?? [];
   expect(used.filter((color) => !colors.includes(color))).toEqual([]);
   const text = palette.uiText.match(/[0-9A-F]{2}/g)?.map((pair) => Number.parseInt(pair, 16));
-  const mixed = controls.match(/(?<=rgb\()[\d ]+(?= \/)/g) ?? [];
+  const mixed = css.match(/(?<=rgb\()[\d ]+(?= \/)/g) ?? [];
   expect(mixed.length).toBeGreaterThan(0);
   expect(new Set(mixed)).toEqual(new Set([text?.join(' ')]));
 });

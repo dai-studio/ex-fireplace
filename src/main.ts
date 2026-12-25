@@ -1,12 +1,16 @@
 import './ui/controls.css';
+import './ui/builtWith.css';
 import { createApp } from './core/App';
 import { readTestOptions } from './core/testOptions';
+import { setUpBuiltWith } from './ui/builtWith';
 import { createStillFireplace } from './ui/StillFireplace';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#fire');
 const announcer = document.querySelector('#announcer');
-if (!canvas || !announcer) throw new Error('The page is incomplete');
+const badge = document.querySelector<HTMLAnchorElement>('#built-with');
+if (!canvas || !announcer || !badge) throw new Error('The page is incomplete');
 
+setUpBuiltWith(badge);
 const still = createStillFireplace(canvas);
 const options = readTestOptions(window.location.search);
 const announce = (text: string) => {
