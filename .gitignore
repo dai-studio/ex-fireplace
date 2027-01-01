@@ -6,3 +6,7 @@ test-results/
 playwright-report/
 .DS_Store
 *.local
+.env*
+.envrc
+.dev.vars*
+!.env.example
